@@ -82,7 +82,7 @@ def flops_per_step():
 def report(name, losses, val_loss, first_ms, step_ms, dispatch_ms, extra=None):
     toks = CFG["batch"] * CFG["seq"]
     from common import meta
-    res = dict(cfg=CFG, _meta=meta({"device_batches": os.environ.get("DEVICE_BATCHES") == "1"}), losses=[float(x) for x in losses], val_loss=float(val_loss),
+    res = dict(cfg=CFG, _meta=meta({"device_batches": os.environ.get("DEVICE_BATCHES", "")}), losses=[float(x) for x in losses], val_loss=float(val_loss),
                first_step_ms=first_ms, step_ms=step_ms, dispatch_ms_per_step=dispatch_ms,
                tokens_per_s=toks / (step_ms * 1e-3),
                tflops=flops_per_step() / (step_ms * 1e-3) / 1e12,

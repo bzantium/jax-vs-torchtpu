@@ -98,9 +98,12 @@ def exp_chain():
     a = torch.tensor(1.0001, dtype=torch.bfloat16, device=DEV)
     b = torch.tensor(0.0001, dtype=torch.bfloat16, device=DEV)
     for variant in ["tensor", "const"]:
-        f = maybe_compile(chain_tensor if variant == "tensor" else chain_const)
         args = (a, b) if variant == "tensor" else ()
         for name, shape in CHAIN_SHAPES.items():
+            # a fresh compile per shape, like JAX's per-shape jit (no recompile from the small shape)
+            if MODE == "compile":
+                torch._dynamo.reset()
+            f = maybe_compile(chain_tensor if variant == "tensor" else chain_const)
             x = torch.ones(shape, dtype=torch.bfloat16, device=DEV)
             out = [x]
             def run():
@@ -314,6 +317,8 @@ if __name__ == "__main__":
     import torch_tpu  # noqa: F401
     print("torch", torch.__version__, "torch_tpu", getattr(torch_tpu, "__version__", "?"), "mode", MODE,
           "allow_excess_precision", set_excess_precision(), flush=True)
+    if len(sys.argv) < 2 or any(n not in EXPS and n != "all" for n in sys.argv[1:]):
+        sys.exit(f"usage: MODE=strict|fuse|compile python bench_torch.py all | {' '.join(EXPS)}")
     names = [n for n in EXPS if n != "dump"] if sys.argv[1] == "all" else sys.argv[1:]
     for n in names:
         print("==", n, flush=True)

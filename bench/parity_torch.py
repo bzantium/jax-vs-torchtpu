@@ -6,10 +6,10 @@ import os
 os.environ.setdefault("DTYPE", "fp32")
 from common import cold_compile_cache  # noqa: E402  (before torch is imported)
 cold_compile_cache()
+import train_torch as T   # reads MODE and sets the eager mode; must come before `import torch`,
+                          # which autoloads torch_tpu and fixes the eager mode for the process
 import numpy as np
 import torch
-
-import train_torch as T   # reads MODE and sets the eager mode before torch_tpu loads
 from train_common import CFG, OUT, batches, fixed_grads, init_params, load_data
 
 MODE = T.MODE

@@ -41,14 +41,19 @@ def loss_of(model, x):
 
 
 def profile(run, trace_dir, n=5):
-    acts = [torch.profiler.ProfilerActivity.CPU]
-    if hasattr(torch.profiler.ProfilerActivity, "TPU"):
-        acts.append(torch.profiler.ProfilerActivity.TPU)
-    with torch.profiler.profile(activities=acts, on_trace_ready=torch.profiler.tensorboard_trace_handler(trace_dir)) as prof:
-        for _ in range(n):
-            run()
-            sync()
-            prof.step()
+    """n profiled calls; returns True, or the error (so a failed profile keeps the timings)."""
+    try:
+        acts = [torch.profiler.ProfilerActivity.CPU]
+        if hasattr(torch.profiler.ProfilerActivity, "TPU"):
+            acts.append(torch.profiler.ProfilerActivity.TPU)
+        with torch.profiler.profile(activities=acts, on_trace_ready=torch.profiler.tensorboard_trace_handler(trace_dir)) as prof:
+            for _ in range(n):
+                run()
+                sync()
+                prof.step()
+        return True
+    except Exception as e:  # noqa: BLE001
+        return repr(e)[:300]
 
 
 def peak_mem():
@@ -119,9 +124,9 @@ def main():
                 derive(r, n, wl)
                 if n in PROFILE_TOKENS:
                     d = os.path.join(OUT, f"trace_torch_{MODE}_{wl}_{n}")
-                    profile(run, d)
+                    ok = profile(run, d)
                     r["trace"] = d
-                    r["trace_stats"] = trace_summary(d, 5)
+                    r["trace_stats"] = trace_summary(d, 5) if ok is True else {"error": ok}
                 if wl == "fwd" and n == ERR_TOKENS:
                     bf = lambda k: torch.from_numpy(a[k]).to(torch.bfloat16).float().numpy()
                     ref = reference_fwd(bf("x"), bf("w1"), bf("w2"), bf("g"))

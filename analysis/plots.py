@@ -42,6 +42,7 @@ def programs_per_step(tokens=16384):
     t = pk.current()
     r = [x for x in rows("mlp.tsv") if x["workload"] == "train" and int(x["tokens"]) == tokens
          and x["framework"] in NAME and x["framework"] != "JAX eager"]
+    r = [x for x in r if num(x["ms_pipe"]) is not None and num(x["modules_per_step"]) is not None]
     r.sort(key=lambda x: num(x["ms_pipe"]))
     fig, ax = pk.figure(
         (8, 3.6), title="One program per step is what wins",

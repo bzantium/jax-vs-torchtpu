@@ -184,10 +184,12 @@ def main():
     losses = torch.stack(losses).cpu().tolist()
 
     trace_dir = os.path.join(OUT, f"trace_train_torch_{MODE}{TAG}")
+    import shutil
+    shutil.rmtree(trace_dir, ignore_errors=True)   # never read a trace left by an earlier run
     extra["trace_ok"] = profile(lambda i: train_step(get(i)), trace_dir)
     import trace_stats
-    tf = trace_stats.find_trace(trace_dir)
-    extra["trace_stats"] = trace_stats.stats(tf, 5) if tf else {"error": "no trace"}
+    tf = trace_stats.find_trace(trace_dir) if extra["trace_ok"] is True else None
+    extra["trace_stats"] = trace_stats.stats(tf, 5) if tf else {"error": f"no trace: {extra['trace_ok']}"}
     extra["trace"] = trace_dir
 
     with torch.no_grad():
