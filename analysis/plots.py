@@ -1,24 +1,24 @@
-"""Figures for the README and the blog post, from results/*.tsv and results/train_losses.json.
+"""Figures for the README and the blog post, drawn with plotkit (github.com/bzantium/plotkit).
 
-  python analysis/plots.py                    # light set: docs/figures/<name>.png
-  PLOTS_THEME=brand_dark PLOTS_SUFFIX=-dark python analysis/plots.py   # dark set
-  (scripts/figures.sh runs both)
+  uv run python analysis/plots.py      # docs/figures/<name>.png and <name>-dark.png
 
-Color roles (validated with the dataviz palette checker, light and dark): JAX jit = slot 1 (the
-story series), torch SingleTraceTrainer = slot 2, torch.compile = slot 3; strict and fuse are
-neutral gray "baselines" and always carry a direct label, since gray is under 3:1 on the light
-surface. At most three hues per figure.
+Inputs: results/mlp.tsv, results/train_losses.json, results/timeline_block.json (made by
+analysis/timeline.py from the E6 profiles). Color roles are fixed across figures: JAX jit = indigo
+(the story), TorchTPU SingleTraceTrainer = orange; other TorchTPU modes are the gray baseline role
+and are always direct-labeled.
 """
 import csv
 import json
 import os
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import matplotlib.pyplot as plt  # noqa: E402
-import plot_style as S  # noqa: E402
+import numpy as np
+import plotkit as pk
 
-RES = os.path.join(S.ROOT, "results")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RES = os.path.join(ROOT, "results")
+OUT = os.path.join(ROOT, "docs", "figures")
+NAME = {"JAX jit": "JAX jit", "torch trainer": "TorchTPU SingleTraceTrainer", "torch.compile": "torch.compile",
+        "torch fuse": "TorchTPU DeferAndFuse", "torch strict": "TorchTPU strict eager", "JAX eager": "JAX eager"}
 
 
 def rows(name):
@@ -33,108 +33,147 @@ def num(v):
         return None
 
 
-COLOR = {"JAX jit": S.BLUE, "torch trainer": S.ORANGE, "torch.compile": S.AQUA,
-         "torch fuse": S.GRAY, "torch strict": S.GRAY}
-NAME = {"JAX jit": "JAX jit", "torch trainer": "TorchTPU SingleTraceTrainer", "torch.compile": "torch.compile",
-        "torch fuse": "TorchTPU DeferAndFuse", "torch strict": "TorchTPU strict eager"}
+def role(fw, t):
+    return {"JAX jit": t.blue, "torch trainer": t.orange}.get(fw, t.gray)
 
 
-# ---------------------------------------------------------------- 1. programs per step vs step time
-def fig_programs(tokens=16384):
-    """MLP train step at one size: horizontal bars of pipelined step time, labeled with the number
-    of XLA programs per step. One measure, one axis; color only marks the two one-program modes."""
-    r = [x for x in rows("mlp.tsv") if x["workload"] == "train" and int(x["tokens"]) == tokens and x["framework"] in NAME]
-    r.sort(key=lambda x: num(x["ms_pipe"]) or 1e9)
-    fig, ax = plt.subplots(figsize=(8, 3.9))
-    fig.subplots_adjust(left=0.30, right=0.86, top=0.74, bottom=0.16)
-    S.header(fig, "One program per step is what wins",
-             f"MLP train step (fwd + bwd + SGD), bf16, {tokens:,} tokens, v5e-1. ms per step, calls queued back to back.")
-    ys = list(range(len(r)))[::-1]
+# ---------------------------------------------------------------- 1. programs per step
+def programs_per_step(tokens=16384):
+    t = pk.current()
+    r = [x for x in rows("mlp.tsv") if x["workload"] == "train" and int(x["tokens"]) == tokens
+         and x["framework"] in NAME and x["framework"] != "JAX eager"]
+    r.sort(key=lambda x: num(x["ms_pipe"]))
+    fig, ax = pk.figure(
+        (8, 3.6), title="One program per step is what wins",
+        subtitle=f"MLP train step (fwd + bwd + SGD), bf16, {tokens:,} tokens on one TPU v5e chip. ms per step, calls queued",
+        note="Programs: XLA modules per step on the device timeline of a profile. Source: results/mlp.tsv",
+        left=2.5, right=0.3, bottom=0.15,
+    )  # fmt: skip
+    n = len(r)
     vmax = max(num(x["ms_pipe"]) for x in r)
-    ax.set_xlim(0, vmax * 1.12)
-    ax.set_ylim(-0.6, len(r) - 0.4)
-    for y, x in zip(ys, r):
-        v = num(x["ms_pipe"])
-        c = S.BLUE if x["framework"] == "JAX jit" else (S.ORANGE if x["framework"] == "torch trainer" else S.GRAY)
-        ax.barh(y, v, height=0.56, color=c, zorder=3)
-        mods = num(x["modules_per_step"])
-        ax.annotate(f"{v:.2f} ms  ·  {mods:.0f} program{'s' if mods != 1 else ''}", (v, y), xytext=(6, 0),
-                    textcoords="offset points", va="center", fontsize=9, color=S.INK)
-    ax.set_yticks(ys)
-    ax.set_yticklabels([NAME[x["framework"]] for x in r])
-    for side in ("top", "right", "bottom"):
-        ax.spines[side].set_visible(False)
-    ax.spines["left"].set_color(S.AXIS)
-    ax.tick_params(axis="both", length=0, pad=6)
-    ax.grid(axis="x", color=S.GRID, linewidth=1)
-    ax.set_axisbelow(True)
-    ax.set_xlabel("ms per step (lower is better)", color=S.INK2)
-    S.footer(fig, "Programs per step: XLA modules on the device timeline of a profile. Source: results/mlp.tsv")
-    S.save(fig, "programs_per_step")
+    ax.set_ylim(n - 0.5, -0.5)
+    ax.set_xlim(0, vmax * 1.45)
+    pk.bare_axes(ax)
+    ax.set_xticks([])
+    ax.set_yticks(range(n), [NAME[x["framework"]] for x in r], color=t.ink, fontsize=9.5)
+    h = pk.bar_width(ax, 22, "y")
+    for i, x in enumerate(r):
+        v, mods = num(x["ms_pipe"]), num(x["modules_per_step"])
+        pk.bar(ax, i, v, h, role(x["framework"], t), horizontal=True)
+        pk.value_label(ax, f"{v:.2f} ms  ·  {mods:.0f} program{'s' if mods != 1 else ''}", (v, i), 8, 0,
+                       ha="left", va="center", size=9.5)  # fmt: skip
+    return fig
 
 
 # ---------------------------------------------------------------- 2. MLP sweep
-def fig_mlp_sweep():
-    """Achieved TFLOP/s of the MLP train step over token counts (pipelined), three modes."""
+def mlp_sweep():
+    t = pk.current()
     r = [x for x in rows("mlp.tsv") if x["workload"] == "train"]
-    show = ["JAX jit", "torch trainer", "torch strict"]
     toks = sorted({int(x["tokens"]) for x in r})
-    fig, ax = plt.subplots(figsize=(8, 4.3))
-    fig.subplots_adjust(left=0.09, right=0.80, top=0.76, bottom=0.15)
-    S.header(fig, "Small steps are host-bound, large steps compiler-bound",
-             "MLP train step, bf16, v5e-1: achieved TFLOP/s by tokens per step (calls queued back to back). Peak 197.")
+    show = ["JAX jit", "torch trainer", "torch strict"]
+    fig, ax = pk.figure(
+        (8, 4.4), title="Small steps are host-bound; big steps show the compiler",
+        subtitle="MLP train step, bf16, one TPU v5e chip: TFLOP/s by tokens per step, calls queued. Peak 197",
+        note="torch.compile and DeferAndFuse fall between trainer and strict eager (results/mlp.tsv).",
+        right=1.9,
+    )  # fmt: skip
+    pk.style_axes(ax, "TFLOP/s")
+    pk.category_axis(ax, [f"{n:,}" for n in toks], "tokens per step")
+    ax.set_ylim(0, 200)
     for fw in show:
         ys = []
         for n in toks:
             m = [x for x in r if x["framework"] == fw and int(x["tokens"]) == n]
             ys.append(num(m[0]["tflops_pipe"]) if m else None)
-        S.line(ax, ys, COLOR[fw], NAME[fw], end_label=f"{NAME[fw]}  {ys[-1]:.0f}" if ys and ys[-1] else None)
-    ax.set_xticks(range(len(toks)))
-    ax.set_xticklabels([f"{n:,}" for n in toks])
-    ax.set_xlim(-0.3, len(toks) - 0.7)
-    ax.set_ylim(0, 200)
-    S.style_axes(ax, "TFLOP/s")
-    ax.set_xlabel("tokens per step", color=S.INK2)
-    ax.legend(loc="upper left", frameon=False, fontsize=9)
-    S.footer(fig, "torch.compile and DeferAndFuse are in results/mlp.tsv; they fall between trainer and strict. Source: results/mlp.tsv")
-    S.save(fig, "mlp_sweep")
+        last = next((y for y in reversed(ys) if y is not None), None)
+        pk.line(ax, range(len(toks)), ys, role(fw, t), NAME[fw], f"{NAME[fw]}  {last:.0f}" if last else None)
+    pk.legend(ax, [(NAME[f], role(f, t)) for f in show], kind="line", loc="lower right")
+    return fig
 
 
-# ---------------------------------------------------------------- 3. GPT loss curves
+# ---------------------------------------------------------------- 3. GPT loss band
 def smooth(xs, w=25):
-    out, acc = [], 0.0
-    for i, x in enumerate(xs):
-        acc += x
-        if i >= w:
-            acc -= xs[i - w]
-        out.append(acc / min(i + 1, w))
+    c = np.cumsum(np.insert(np.asarray(xs, float), 0, 0.0))
+    out = np.empty(len(xs))
+    for i in range(len(xs)):
+        lo = max(0, i + 1 - w)
+        out[i] = (c[i + 1] - c[lo]) / (i + 1 - lo)
     return out
 
 
-def fig_loss():
-    """bf16 GPT training, JAX jit vs torch SingleTraceTrainer, three batch orders each."""
+def loss_curves():
+    t = pk.current()
     L = json.load(open(os.path.join(RES, "train_losses.json")))
-    fig, ax = plt.subplots(figsize=(8, 4.3))
-    fig.subplots_adjust(left=0.09, right=0.97, top=0.76, bottom=0.15)
-    S.header(fig, "Same model, same data: the curves overlap",
-             "Char-level GPT, bf16, 1000 steps on v5e-1. Training loss (25-step mean), three batch orders per framework.")
-    for fw, key, c in [("JAX jit", "jax_seed", S.BLUE), ("TorchTPU SingleTraceTrainer", "torch_trainer_seed", S.ORANGE)]:
-        first = True
-        for name, ls in sorted(L.items()):
-            if name.startswith(key) and name[len(key):].isdigit():
-                ax.plot(range(len(ls)), smooth(ls), color=c, lw=2 if first else 1.3, alpha=1 if first else 0.55,
-                        label=fw if first else None, zorder=3)
-                first = False
+    groups = [("JAX jit", "jax_seed", t.blue), ("TorchTPU SingleTraceTrainer", "torch_trainer_seed", t.orange)]
+    fig, ax = pk.figure(
+        (8, 4.4), title="Same model, same data: the curves overlap",
+        subtitle="Char-level GPT, bf16, one TPU v5e chip. Loss (25-step mean): mean and range of 3 batch orders",
+        note="Source: results/train_losses.json, results/train.tsv", right=0.8,
+    )  # fmt: skip
+    pk.style_axes(ax, "Training loss", "Step", yfmt="{:.1f}", xfmt="{:,.0f}")
+    entries, ends = [], []
+    for lab, key, c in groups:
+        runs = [smooth(v) for k, v in sorted(L.items()) if k.startswith(key) and k[len(key):].isdigit()]
+        if not runs:
+            continue
+        r = np.array(runs)
+        x = np.arange(r.shape[1])
+        pk.band(ax, x, r.min(0), r.max(0), c)
+        pk.line(ax, x, r.mean(0), c, lab, markers=False)
+        ends.append((r.mean(0)[-1], x[-1]))
+        entries.append((f"{lab} ({len(runs)} runs)", c))
+    # end values, nudged apart when they are close (text in ink; the legend carries identity)
+    ends.sort()
+    for j, (v, xe) in enumerate(ends):
+        dy = 0 if len(ends) == 1 else (-7 if j == 0 else 7)
+        pk.value_label(ax, f"{v:.2f}", (xe, v), 10, dy, ha="left", va="center", size=9.5)
+    ax.set_xlim(0, 1000)
     ax.set_ylim(1.2, 3.6)
-    S.style_axes(ax, "training loss")
-    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.1f}"))
-    ax.set_xlabel("step", color=S.INK2)
-    ax.legend(loc="upper right", frameon=False, fontsize=9)
-    S.footer(fig, "Thicker line: batch order 1; thinner: orders 11 and 12. Source: results/train_losses.json, results/train.tsv")
-    S.save(fig, "loss_curves")
+    pk.legend(ax, entries, kind="line", loc="upper right")
+    return fig
+
+
+# ---------------------------------------------------------------- 4. trace timeline
+def timeline():
+    t = pk.current()
+    path = os.path.join(RES, "timeline_block.json")
+    if not os.path.exists(path):
+        return None
+    T = json.load(open(path))
+    order = [k for k in ["JAX jit", "torch.compile", "torch fuse", "torch strict"] if k in T]
+    xmax = max(T[k]["programs"][-1][1] for k in order)
+    fig, ax = pk.figure(
+        (9, 3.9), title="What one train step launches on the TPU",
+        subtitle="Transformer block train step (B=8, S=512, d=1024, bf16) on one TPU v5e chip: XLA programs over two steps",
+        note="From torch.profiler / jax.profiler traces, one sync per step (gap between steps = host sync). Source: results/timeline_block.json",
+        left=1.9, right=1.25, top=1.3, bottom=0.6,
+    )  # fmt: skip
+    n = len(order)
+    ax.set_ylim(n - 0.45, -0.6)
+    ax.set_xlim(0, xmax * 1.01)
+    pk.style_axes(ax, None, "Time (ms)", grid=None, yfmt=None)
+    ax.set_yticks(range(n), [NAME[k] for k in order])
+    ax.tick_params(axis="y", labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=9.5, pad=10)
+    for i, k in enumerate(order):
+        d = T[k]
+        c = t.blue if k == "JAX jit" else t.orange
+        pk.boundaries(ax, d["step_starts"], [f"step {j + 1}" for j in range(len(d["step_starts"]))],
+                      ymin=i - 0.42, ymax=i + 0.3)  # fmt: skip
+        for a, b in d["programs"]:
+            pk.span(ax, i, a, b, c, thick_px=18)
+        ax.annotate(f"{d['programs_per_step']:.0f} / step", (1, i), xycoords=("axes fraction", "data"),
+                    xytext=(10, 0), textcoords="offset points", ha="left", va="center",
+                    fontsize=9, color=t.ink, fontfamily=pk.MONO)  # fmt: skip
+    pk.legend(ax, [("JAX program", t.blue), ("TorchTPU program", t.orange)],
+              loc="lower left", bbox_to_anchor=(0, 1.02), ncol=2, fontsize=9)  # fmt: skip
+    return fig
 
 
 if __name__ == "__main__":
-    fig_programs()
-    fig_mlp_sweep()
-    fig_loss()
+    for fn, name in [(programs_per_step, "programs_per_step"), (mlp_sweep, "mlp_sweep"),
+                     (loss_curves, "loss_curves"), (timeline, "timeline_block")]:
+        if fn is timeline and not os.path.exists(os.path.join(RES, "timeline_block.json")):
+            print("skip", name, "(no results/timeline_block.json)")
+            continue
+        for p in pk.render_both(fn, name, OUT):
+            print("wrote", p)
