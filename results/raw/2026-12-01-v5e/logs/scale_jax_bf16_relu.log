@@ -1,0 +1,64 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+step 50 loss 3.1252
+step 100 loss 2.7035
+step 150 loss 2.5365
+step 200 loss 2.5343
+step 250 loss 2.5023
+saved /content/jvt/results/raw/2026-12-01-v5e/train_scale/train_jax_seed1_s1024_bf16attn_relu.json {
+ "_meta": {
+  "git_sha": "712c316",
+  "python": "3.13.18",
+  "time": "2026-12-01T14:34:15",
+  "env": {
+   "ATTN": "bf16",
+   "GPT_HEADS": "12",
+   "ACT": "relu",
+   "GPT_D": "768",
+   "RUN_TAG": "_seed1_s1024_bf16attn_relu",
+   "GPT_SEQ": "1024",
+   "GPT_BATCH": "16",
+   "GPT_LAYERS": "6",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "device_batches": false
+ },
+ "val_loss": 2.4999653697013855,
+ "first_step_ms": 5626.748986000166,
+ "step_ms": 65.50160623906037,
+ "dispatch_ms_per_step": 44.3395301986267,
+ "tokens_per_s": 250131.27067760026,
+ "tflops": 78.04518266936066,
+ "mfu": 0.39616843994599316,
+ "attn": "bf16",
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train_scale/trace_train_jax_seed1_s1024_bf16attn_relu",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 65.46748368760001,
+  "step_span_ms": 65.6882101564,
+  "busy_pct": 99.66397856133625,
+  "gaps_in_step_ms": 0.22072646879999774,
+  "gap_between_ms": 0.6973375975000053,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    65.4666
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ },
+ "loss@0,100,500,last": [
+  4.97136926651001,
+  2.7034659385681152,
+  2.4856512546539307
+ ]
+}

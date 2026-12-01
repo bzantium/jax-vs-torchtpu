@@ -1,0 +1,32 @@
+{
+ "trainer/train/65536": {
+  "ms": 18.53923350063269,
+  "p10": 18.491992000781465,
+  "p90": 18.61493689903,
+  "host_ms": 0.2872000004572328,
+  "ms_pipe": 17.8661217500121,
+  "peak_mem_bytes": 843684352,
+  "first_ms": 2052.9691819992877,
+  "tflops_pipe": 184.62512063233677,
+  "tflops": 177.92185870119337,
+  "pct_peak_flops": 90.31566431532657,
+  "min_gbps": 75.1114617523145,
+  "pct_peak_bw": 9.171118651076252,
+  "intensity": 2368.7710843373493,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 16.74383189506599,
+  "pct_of_roofline": 90.31566431532659
+ },
+ "_meta": {
+  "git_sha": "712c316",
+  "python": "3.13.18",
+  "time": "2026-12-01T14:35:33",
+  "env": {
+   "MLP_WLS": "train",
+   "ACT": "relu",
+   "MODE": "trainer",
+   "MLP_TOKENS": "65536",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_3doc1grh"
+  }
+ }
+}

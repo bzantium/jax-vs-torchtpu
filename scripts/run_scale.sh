@@ -2,7 +2,7 @@
 # Draft review round 6: does the one-program comparison hold at another size, and is the MLP
 # sweep's remaining JAX lead the GELU?
 #   GPT at seq 1024, d 768, 12 heads, batch 16 (the same 16,384 tokens per step), 300 steps:
-#     JAX default attention, JAX with bf16 scores, trainer SDPA, trainer written-out; and the
+#     JAX default attention, JAX with bf16 scores, JAX splash, trainer SDPA, trainer written-out; and the
 #     bf16-score pair with ReLU
 #   MLP train step at 16,384 and 65,536 tokens with ReLU: JAX jit and the trainer
 #   GIT_SHA=... bash scripts/run_scale.sh RUN_NAME
@@ -18,6 +18,7 @@ BENCH_OUT=$T RUN_TAG=_seed1_s1024 python train_jax.py > $L/scale_jax.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_s1024_bf16attn ATTN=bf16 python train_jax.py > $L/scale_jax_bf16.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_s1024 MODE=trainer python train_torch.py > $L/scale_trainer.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_s1024_manualattn ATTN=manual MODE=trainer python train_torch.py > $L/scale_trainer_manual.log 2>&1
+BENCH_OUT=$T RUN_TAG=_seed1_s1024_splash ATTN=splash python train_jax.py > $L/scale_jax_splash.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_s1024_bf16attn_relu ATTN=bf16 ACT=relu python train_jax.py > $L/scale_jax_bf16_relu.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_s1024_relu ACT=relu MODE=trainer python train_torch.py > $L/scale_trainer_relu.log 2>&1
 unset GPT_SEQ GPT_BATCH GPT_D GPT_HEADS GPT_LAYERS STEPS

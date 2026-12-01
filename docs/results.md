@@ -461,6 +461,20 @@ Source: `results/mlp.tsv`, built from `results/raw/2026-12-01-v5e/` (mlp/mlp_*.j
 - Small-N train sits below the v5e ridge (intensity 232 FLOP/B at 256 tokens against a ridge of
   240), so it is memory-bound in principle as well as host-bound in practice.
 
+- **The one-program gap is the GELU** (`scripts/run_scale.sh`, E21, `results/mlp_relu.tsv`):
+  with ReLU instead of GELU, the trainer is within 1% of JAX queued (16,384 tokens: 4.561
+  against 4.517 ms; 65,536: 17.866 against 17.809), against 9% with GELU (4.943 against 4.527;
+  19.641 against 18.018).
+
+<!-- AUTO:mlp_relu -->
+| framework | tokens | ms | ms_pipe | modules_per_step | device_ms |
+|---|---|---|---|---|---|
+| JAX jit | 16384 | 4.879 | 4.517 | 1.0 | 4.488 |
+| torch trainer | 16384 | 5.159 | 4.561 | 1.0 | 4.516 |
+| JAX jit | 65536 | 18.25 | 17.809 |  |  |
+| torch trainer | 65536 | 18.539 | 17.866 |  |  |
+<!-- /AUTO:mlp_relu -->
+
 ### Forward
 
 Source: `results/mlp.tsv`, built from `results/raw/2026-12-01-v5e/` (mlp/mlp_*.json, mlp_mem/ for peak memory).
@@ -634,6 +648,32 @@ autograd.Function) or torch.compile (the backend fails on the reshape after it),
 - At these sequence lengths (256 and 512) the fused kernel doesn't beat XLA's attention in JAX;
   it is built for long sequences. In TorchTPU it doesn't change the program count, which is what
   sets the time in these modes.
+
+### A larger GPT: seq 1024
+
+`scripts/run_scale.sh` (E20): seq 1024, d 768, 12 heads, 6 layers, batch 16 (16,384 tokens per
+step, like the main GPT), bf16, 300 steps, one batch order. `results/train_scale.tsv`:
+
+<!-- AUTO:train_scale -->
+| framework | dtype | data_seed | variant | step_ms | first_step_s | host_ms_per_step | tflops | mfu_pct | val_loss | loss_last100 | loss_step0 | modules_per_step | device_ms | busy_pct |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| JAX jit | bf16 | 1 | s1024 | 81.54 | 5.9 | 55.2 | 62.7 | 31.8 | 2.5032 | 2.5051 | 4.9391 | 2.0 | 81.5 | 99.5 |
+| torch trainer | bf16 | 1 | s1024 | 62.11 | 13.4 | 1.72 | 82.3 | 41.8 | 2.5031 | 2.5024 | 4.9391 | 1.0 | 61.933 | 100.0 |
+| JAX jit | bf16 | 1 | s1024_bf16attn | 65.45 | 5.4 | 44.3 | 78.1 | 39.6 | 2.5071 | 2.5075 | 4.9391 | 2.0 | 65.409 | 99.4 |
+| JAX jit | bf16 | 1 | s1024_bf16attn_relu | 65.5 | 5.6 | 44.34 | 78.0 | 39.6 | 2.5 | 2.5027 | 4.9714 | 2.0 | 65.467 | 99.7 |
+| torch trainer | bf16 | 1 | s1024_manualattn | 78.64 | 14.5 | 1.72 | 65.0 | 33.0 | 2.5095 | 2.505 | 4.9391 | 1.0 | 78.445 | 100.0 |
+| torch trainer | bf16 | 1 | s1024_relu | 60.45 | 13.1 | 1.63 | 84.6 | 42.9 | 2.5045 | 2.4945 | 4.9715 | 1.0 | 60.272 | 100.0 |
+| JAX jit | bf16 | 1 | s1024_splash | 46.73 | 5.9 | 31.63 | 109.4 | 55.5 | 2.507 | 2.5034 | 4.9391 | 2.0 | 46.688 | 99.6 |
+<!-- /AUTO:train_scale -->
+
+- **The order changes with the attention kernel.** JAX's default attention (fp32 scores) takes
+  81.5 ms, its written-out bf16 attention 65.5 ms and Pallas splash 46.7 ms. SingleTraceTrainer
+  takes 62.1 ms with SDPA and 78.6 ms with attention written out. So with each side's best
+  attention JAX is 25% faster (46.7 against 62.1 ms), because splash can't run inside the
+  trainer; with attention written out on both sides JAX is 17% faster; and with SDPA against
+  JAX's written-out bf16 attention the trainer is 5% faster.
+- **GELU:** with ReLU the trainer goes from 62.1 to 60.5 ms and JAX stays at 65.5 ms.
+- Losses after 300 steps are 2.49-2.51 in every run (step 0: 4.939 with GELU, 4.971 with ReLU).
 
 ## Checks
 
