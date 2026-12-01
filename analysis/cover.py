@@ -6,6 +6,7 @@ differ in layout and surface (plotkit's rule: don't reuse the last post's night 
   split        indigo | ink   one block against the 438 programs of strict eager
   hero_number  paper          438, the number the reader will repeat
   isometric    mint           four stacks of the same height (same math), cut into 1, 5, 154, 438
+                              (above 40 programs one slab per 4, so the slabs stay visible)
                               (chosen: the post's cover.png)
 
 Program counts come from results/train.tsv (the GPT step, bf16, batch order 1). JAX's count
@@ -91,19 +92,14 @@ def isometric():
     for k, (name, m) in enumerate(stacks):
         x, y = 104 + k * 14.5, 18 + k * 2.6
         col = s.accent2 if k == 0 else s.accent
-        if m <= 40:   # few programs: separate slabs with a gap
-            gap = 1.0 if m > 1 else 0
-            h = (H - gap * (m - 1)) / m
-            for i in range(m):
-                pk.iso_box(ax, x, y + i * (h + gap), w, d, h, top=pk.shade(col, 0.4),
-                           left=pk.shade(col, -0.15), right=col, zorder=3 + k)  # fmt: skip
-        else:         # many programs: one block with a seam per program on its two faces
-            pk.iso_box(ax, x, y, w, d, H, top=pk.shade(col, 0.4), left=pk.shade(col, -0.15),
-                       right=col, zorder=3 + k)  # fmt: skip
-            for i in range(1, m):
-                yy = y + H * i / m
-                ax.plot([x - d * c30, x, x + w * c30], [yy + d / 2, yy, yy + w / 2],
-                        color=pk.shade(col, -0.55), lw=0.28, alpha=0.85, zorder=3.5 + k)  # fmt: skip
+        # one slab per program; above 40 programs one slab per 4 (a slab under 1 px wouldn't show),
+        # always with a visible gap, so the stack reads finer as the count grows
+        slabs = m if m <= 40 else -(-m // 4)
+        gap = 0 if slabs == 1 else (1.0 if slabs <= 10 else max(0.09, 0.3 * H / slabs))
+        h = (H - gap * (slabs - 1)) / slabs
+        for i in range(slabs):
+            pk.iso_box(ax, x, y + i * (h + gap), w, d, h, top=pk.shade(col, 0.4),
+                       left=pk.shade(col, -0.15), right=col, zorder=3 + k)  # fmt: skip
         pk.cover_label(ax, s, x, y - 4.5, name, size=8.5, ha="center", color=s.ink)
         pk.cover_label(ax, s, x, y + H + w + 4, f"{m}", size=12, ha="center", color=s.ink,
                        weight="bold")  # fmt: skip
