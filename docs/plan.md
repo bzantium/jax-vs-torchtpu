@@ -27,3 +27,4 @@ T5 throughput across sizes, T6 numerics. Retroactive for E1-E16 (they ran before
 | E19 | device-resident batches in the trainer | SingleTraceTrainer caveat | T4 | DEVICE_BATCHES=index | ms/step, device ms | 1 | 0.05 | done; cause parked |
 | E20 | H5 at another size: does the one-program ranking and the 10% bound hold? | defaults table bound; guidance | T4 | GPT seq 1024, d 768, batch 16, 300 steps: JAX default, bf16, trainer SDPA, written-out, ReLU pair | ms/step | 1 | 0.3 | done (A larger GPT); + JAX splash |
 | E21 | is the MLP sweep's one-program gap the GELU? | "At large sizes the compiler decides" | T5 | MLP train 16,384 and 65,536 tokens, ReLU, JAX jit and trainer | ms, ms_pipe | 1 | 0.1 | done (MLP sweep train) |
+| E22 | does compiled autograd bring torch.compile's step to fewer programs? | torch.compile section (breaks) | T3 | block and GPT with COMPILED_AUTOGRAD=1 | programs, ms | 1 | 0.1 | done (Checks): no change |

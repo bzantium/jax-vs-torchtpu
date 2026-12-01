@@ -543,6 +543,7 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
 | JAX jit | bf16 | 11 | bf16attn_gelusig | 11.64 | 7.5 | 7.91 | 100.0 | 50.8 | nan | nan | 4.9037 | 2.0 | 11.601 | 96.8 |
 | JAX jit | bf16 | 1 | bf16attn_relu | 10.25 | 6.5 | 6.97 | 113.6 | 57.7 | 1.5733 | 1.3301 | 4.8991 | 2.0 | 10.219 | 97.9 |
 | JAX jit | bf16 | 11 | bf16attn_relu | 10.25 | 6.9 | 6.97 | 113.6 | 57.7 | 1.5509 | 1.318 | 4.8978 | 2.0 | 10.218 | 96.8 |
+| torch.compile | bf16 | 1 | cautograd | 40.95 | 14.7 | 16.89 | 28.4 | 14.4 | 1.6444 | 1.4392 | 4.9055 | 5.0 | 39.927 | 99.9 |
 | JAX jit | bf16 | 1 | devbatch | 12.8 | 6.1 | 9.99 | 91.0 | 46.2 | 1.6795 | 1.5036 | 4.9055 | 3.0 | 12.756 | 96.2 |
 | torch trainer | bf16 | 1 | devbatch | 22.67 | 3.9 | 7.95 | 51.4 | 26.1 | 1.662 | 1.4931 | 4.9055 | 2.0 | 11.065 | 90.8 |
 | torch trainer | bf16 | 1 | devbatchidx | 23.5 | 14.2 | 8.18 | 49.5 | 25.2 | 1.662 | 1.4931 | 4.9055 | 3.0 | 11.068 | 90.7 |
@@ -560,6 +561,7 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
 | torch trainer | bf16 | 1 | manualattn | 12.09 | 17.5 | 1.78 | 96.3 | 48.9 | 1.5957 | 1.3715 | 4.9055 | 1.0 | 11.87 | 100.0 |
 | torch trainer | bf16 | 11 | manualattn | 12.09 | 17.8 | 1.88 | 96.3 | 48.9 | 1.6455 | 1.474 | 4.9037 | 1.0 | 11.871 | 100.0 |
 | torch.compile | bf16 | 1 | manualattn | 21.42 | 12.4 | 8.1 | 54.4 | 27.6 | 1.6325 | 1.434 | 4.9055 | 5.0 | 19.784 | 99.8 |
+| torch.compile | bf16 | 1 | manualattn_cautograd | 21.63 | 16.2 | 8.72 | 53.8 | 27.3 | 1.6325 | 1.434 | 4.9055 | 5.0 | 19.916 | 99.8 |
 | torch trainer | bf16 | 1 | relu | 9.88 | 13.0 | 1.63 | 117.9 | 59.8 | 1.5497 | 1.3117 | 4.8991 | 1.0 | 9.675 | 100.0 |
 | torch trainer | bf16 | 11 | relu | 9.89 | 12.9 | 1.91 | 117.8 | 59.8 | 1.5881 | 1.3451 | 4.8978 | 1.0 | 9.672 | 100.0 |
 | JAX jit | bf16 | 1 | splash | 14.39 | 6.1 | 9.78 | 80.9 | 41.1 | 1.637 | 1.4436 | 4.9055 | 2.0 | 14.355 | 97.6 |
@@ -685,6 +687,12 @@ step, like the main GPT), bf16, 300 steps, one batch order. `results/train_scale
   (`torch/optim/optimizer.py:78`, logged three times); and `loss.backward()` breaks because
   "torch.autograd.grad() consumes grad_fns that are needed by tensors returned from this compiled
   function".
+- **Compiled autograd doesn't remove the breaks** (`scripts/run_compiled_autograd.sh`,
+  `COMPILED_AUTOGRAD=1`, logs `logs/ca_*.log`): with `torch._dynamo.config.compiled_autograd =
+  True`, Dynamo breaks at `loss.backward()` with "torch.autograd.grad() inside torch.compile is not
+  supported when compiled autograd is enabled", and still at `zero_grad` and the optimizer step.
+  Programs per step are unchanged (block 4, GPT 5); GPT 40.95 ms (SDPA, against 42.31) and
+  21.63 ms (written-out attention, against 21.42); block 3.19 ms queued (3.19).
 - **The launch-barrier flag** JAX adds at import (`--xla_tpu_use_enhanced_launch_barrier=true`)
   doesn't change the comparison. GPT ms per step, default against flipped: JAX 12.69 / 12.69 (off),
   trainer 11.24 / 11.22 (on), DeferAndFuse 32.78 / 32.51, strict eager 43.51 / 43.30. Transformer
