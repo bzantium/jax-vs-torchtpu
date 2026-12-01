@@ -10,6 +10,13 @@ from jax.experimental.pallas.ops.tpu.splash_attention import splash_attention_ma
 
 @functools.lru_cache(maxsize=None)
 def _kernel(seq, heads):
+    # Built outside any trace: the kernel holds mask metadata arrays, which would otherwise be
+    # tracers cached across jit calls (UnexpectedTracerError).
+    with jax.ensure_compile_time_eval():
+        return _make(seq, heads)
+
+
+def _make(seq, heads):
     b = min(512, seq)
     sizes = sk.BlockSizes(block_q=b, block_kv=b, block_kv_compute=b, block_q_dkv=b, block_kv_dkv=b,
                           block_kv_dkv_compute=b, block_q_dq=None, block_kv_dq=None, use_fused_bwd_kernel=True)

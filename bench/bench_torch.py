@@ -222,6 +222,7 @@ class Block(torch.nn.Module):
             a = s.softmax(-1) @ v
         elif ATTN == "splash":
             a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
+            a = a.contiguous()   # its output strides make a later reshape fail under torch.compile
         else:
             a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
         x = x + self.wo(a.transpose(1, 2).reshape(B, S, D))
