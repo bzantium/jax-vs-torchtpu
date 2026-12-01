@@ -145,6 +145,11 @@ def exp_fusion():
     """What the compiler sees: primitives (eager dispatches) vs. fusions in one program."""
     params = mlp_params()
     x = jnp.ones((2048, D_MODEL), jnp.bfloat16)
+    out = [None]
+    f = jax.jit(mlp_block)
+    def run_jit():
+        out[0] = f(params, x)
+    first = first_call(run_jit, sync_on(out))   # before .lower().compile() below fills the cache
     jaxpr = jax.make_jaxpr(mlp_block)(params, x)
     hlo = jax.jit(mlp_block).lower(params, x).compile().as_text()
     os.makedirs(OUT, exist_ok=True)
@@ -152,14 +157,10 @@ def exp_fusion():
     res = {"jaxpr_primitives": len(jaxpr.jaxpr.eqns),
            "hlo_fusion_ops": sum(1 for l in hlo.splitlines() if " = " in l and "fusion(" in l and "ENTRY" not in l),
            "hlo_convolution_or_dot": sum(1 for l in hlo.splitlines() if (" convolution(" in l or " dot(" in l))}
-    out = [None]
-    f = jax.jit(mlp_block)
-    def run_jit():
-        out[0] = f(params, x)
     def run_eager():
         with eager_ctx():
             out[0] = mlp_block(params, x)
-    res["jit_first_ms"] = first_call(run_jit, sync_on(out))
+    res["jit_first_ms"] = first
     res["jit_ms"] = timeit(run_jit, sync_on(out))
     res["jit_ms_pipe"] = timeit_pipelined(run_jit, sync_on(out))
     res["eager_ms"] = timeit(run_eager, sync_on(out), warmup=2, iters=10)

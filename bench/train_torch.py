@@ -77,13 +77,15 @@ def profile(run, trace_dir, n=5):
 
 
 def main():
+    from bench_torch import set_excess_precision
     import torch_tpu  # noqa: F401
+    excess = set_excess_precision()
     print("torch", torch.__version__, "mode", MODE, "attn", ATTN, flush=True)
     train, val = load_data()
     N = CFG["steps"]
     tb, vb = batches(train, N, seed=CFG["data_seed"]), batches(val, CFG["eval_batches"], seed=2)
     model = GPT(init_params()).to(DEV, torch.bfloat16 if CFG["dtype"] == "bf16" else torch.float32)
-    extra = {"attn": ATTN}
+    extra = {"attn": ATTN, "allow_excess_precision": excess}
 
     if MODE == "trainer":
         topt = torch.tpu.optimizers.AdamW(lr=CFG["lr"], weight_decay=CFG["wd"], beta1=CFG["b1"],

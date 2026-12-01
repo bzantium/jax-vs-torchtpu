@@ -25,7 +25,8 @@ import sys
 
 
 def load(path):
-    d = json.load(gzip.open(path) if path.endswith(".gz") else open(path))
+    with (gzip.open(path) if path.endswith(".gz") else open(path)) as f:
+        d = json.load(f)
     return d["traceEvents"] if isinstance(d, dict) else d
 
 

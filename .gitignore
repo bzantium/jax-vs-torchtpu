@@ -7,3 +7,4 @@ bench/data/
 *.pt.trace.json
 *.trace.json.gz
 *.npz
+.venv/

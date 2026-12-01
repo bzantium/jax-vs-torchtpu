@@ -89,4 +89,6 @@ for m in strict fuse compile trainer; do
   BENCH_OUT=$RAW/parity MODE=$m python parity_torch.py > $L/parity_torch_$m.log 2>&1
 done
 python ../analysis/parity.py $RAW/parity > $L/parity_summary.log 2>&1
+# ---- 6. XLA allow_excess_precision flipped on each side ----------------------------------
+cd ..; bash scripts/run_excess.sh "$RUN"; cd bench
 step ALL_DONE

@@ -54,6 +54,19 @@ def profile(run, trace_dir, n=5):
     return trace_stats.stats(f, n) if f else {"error": "no trace file"}
 
 
+def set_excess_precision():
+    """ALLOW_EXCESS_PRECISION=1|0 sets torch.tpu.allow_excess_precision (TorchTPU default: False,
+    while XLA/JAX default to True). Returns the effective value."""
+    import torch_tpu  # noqa: F401
+    v = os.environ.get("ALLOW_EXCESS_PRECISION")
+    if v is not None:
+        torch.tpu.allow_excess_precision = v == "1"
+    try:
+        return bool(torch.tpu.allow_excess_precision)
+    except Exception as e:
+        return repr(e)[:100]
+
+
 def maybe_compile(fn):
     return torch.compile(fn, backend="tpu") if MODE == "compile" else fn
 
@@ -174,8 +187,9 @@ def exp_recompile():
         t = time.perf_counter()
         with torch.no_grad():
             for x in xs:
-                f(x)
+                y = f(x)   # keep the output: DeferAndFuse skips work whose result is never used
                 sync()
+                del y
         passes.append((time.perf_counter() - t) * 1e3)
     save(f"torch_{MODE}_recompile", {"shapes": len(xs), "first_pass_ms": passes[0], "second_pass_ms": passes[1],
                                      "recompile_limit": torch._dynamo.config.recompile_limit})
@@ -267,7 +281,8 @@ EXPS = {"chain": exp_chain, "matmul": exp_matmul, "precision": exp_precision, "f
 
 if __name__ == "__main__":
     import torch_tpu  # noqa: F401
-    print("torch", torch.__version__, "torch_tpu", getattr(torch_tpu, "__version__", "?"), "mode", MODE, flush=True)
+    print("torch", torch.__version__, "torch_tpu", getattr(torch_tpu, "__version__", "?"), "mode", MODE,
+          "allow_excess_precision", set_excess_precision(), flush=True)
     names = [n for n in EXPS if n != "dump"] if sys.argv[1] == "all" else sys.argv[1:]
     for n in names:
         print("==", n, flush=True)
