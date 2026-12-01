@@ -14,6 +14,8 @@ MODE = os.environ.get("MODE", "strict")
 if MODE == "fuse":
     os.environ["TORCH_TPU_DEFER_AND_FUSE"] = "1"
 
+from common import cold_compile_cache  # noqa: E402  (before torch is imported)
+cold_compile_cache()
 import numpy as np
 import torch
 import torch.nn.functional as F

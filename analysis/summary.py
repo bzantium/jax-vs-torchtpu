@@ -156,7 +156,10 @@ def mlp_peaks(raw):
         for k, r in d.items():
             if not k.startswith("_") and isinstance(r, dict) and r.get("peak_mem_bytes"):
                 mode, wl, n = k.split("/")
-                out[(label(fw, mode), wl, int(n))] = r["peak_mem_bytes"]
+                xm = r.get("xla_mem") or {}
+                plan = (xm.get("argument_size_in_bytes", 0) + xm.get("output_size_in_bytes", 0)
+                        + xm.get("temp_size_in_bytes", 0) - xm.get("alias_size_in_bytes", 0)) if xm else None
+                out[(label(fw, mode), wl, int(n))] = (r["peak_mem_bytes"], plan)
     return out
 
 
@@ -171,20 +174,22 @@ def mlp(raw):
                 continue
             mode, wl, n = k.split("/")
             if "error" in r:
-                rows.append([label(fw, mode), wl, int(n)] + ["err"] + [""] * 15)
+                rows.append([label(fw, mode), wl, int(n)] + ["err"] + [""] * 15)  # 19 columns, as the header
                 continue
             t = r.get("trace_stats") or {}
             rows.append([label(fw, mode), wl, int(n), tr(r, "ms"), tr(r, "p10"), tr(r, "p90"), tr(r, "ms_pipe"),
                          tr(r, "host_ms"), tr(r, "first_ms", 0), tr(r, "tflops", 1), tr(r, "tflops_pipe", 1),
                          tr(r, "pct_of_roofline", 1), tr(r, "intensity", 0),
-                         (round(peaks[(label(fw, mode), wl, int(n))] / 2**20)
+                         (round(peaks[(label(fw, mode), wl, int(n))][0] / 2**20)
                           if (label(fw, mode), wl, int(n)) in peaks else ""),
+                         (round(peaks[(label(fw, mode), wl, int(n))][1] / 2**20)
+                          if peaks.get((label(fw, mode), wl, int(n)), (0, None))[1] else ""),
                          tr(t, "modules_per_step", 1), tr(t, "device_ms_per_step"), tr(t, "busy_pct", 1),
                          f"{r['rel_err_vs_f64']:.2e}" if r.get("rel_err_vs_f64") is not None else ""])
     order = ["JAX jit", "torch trainer", "torch.compile", "torch fuse", "torch strict", "JAX eager"]
     rows.sort(key=lambda r: (r[1], r[2], order.index(r[0]) if r[0] in order else 99))
     return write("mlp.tsv", ["framework", "workload", "tokens", "ms", "p10", "p90", "ms_pipe", "host_ms", "first_ms",
-                             "tflops", "tflops_pipe", "pct_of_roofline", "intensity_upper", "peak_mib",
+                             "tflops", "tflops_pipe", "pct_of_roofline", "intensity_upper", "peak_mib", "xla_plan_mib",
                              "modules_per_step", "device_ms", "busy_pct", "fwd_rel_err"], rows)
 
 
@@ -322,8 +327,8 @@ def refresh_docs():
             table = fn()
         except Exception as e:
             table = f"(table unavailable: {e!r})"
-        s = re.sub(rf"(<!-- AUTO:{name} -->\n).*?(\n<!-- /AUTO:{name} -->)",
-                   lambda m: m.group(1) + table + m.group(2), s, flags=re.S)
+        s = re.sub(rf"(<!-- AUTO:{name} -->).*?(<!-- /AUTO:{name} -->)",
+                   lambda m: m.group(1) + "\n" + table + "\n" + m.group(2), s, flags=re.S)
     open(p, "w").write(s)
 
 

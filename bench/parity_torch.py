@@ -4,6 +4,8 @@ trainer mode, torch.tpu.optimizers.AdamW (use_bfloat16_moments=False) on the sam
 import os
 
 os.environ.setdefault("DTYPE", "fp32")
+from common import cold_compile_cache  # noqa: E402  (before torch is imported)
+cold_compile_cache()
 import numpy as np
 import torch
 

@@ -44,20 +44,36 @@ def timeit(fn, sync, warmup=3, iters=20):
     return statistics.median(times)
 
 
-def timeit_pipelined(fn, sync, k=PIPELINE_K, reps=5, warmup=3):
+def timeit_pipelined(fn, sync, k=PIPELINE_K, reps=5, warmup=3, keep=None):
     """ms per call when k calls are issued back to back with one sync at the end (throughput).
-    Median over reps. This is how a training loop that doesn't read results every step runs."""
+    Median over reps. This is how a training loop that doesn't read results every step runs.
+    keep() returns the call's result; every queued result is held until after the sync, because
+    DeferAndFuse skips work whose result is dropped (a later call overwriting out[0] would do that)."""
     for _ in range(warmup):
         fn()
     sync()
     per = []
     for _ in range(reps):
+        held = []
         t = time.perf_counter()
         for _ in range(k):
             fn()
+            if keep is not None:
+                held.append(keep())
         sync()
         per.append((time.perf_counter() - t) * 1e3 / k)
+        del held
     return statistics.median(per)
+
+
+def cold_compile_cache():
+    """Point PyTorch's on-disk compile caches (Inductor/FX graph, AOT autograd) at a fresh directory
+    so torch.compile first-call times are cold in every process (they persist across processes
+    otherwise). Call before importing torch."""
+    import tempfile
+    os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", tempfile.mkdtemp(prefix="inductor_"))
+    os.environ.setdefault("TORCHINDUCTOR_FX_GRAPH_CACHE", "0")
+    os.environ.setdefault("TORCHINDUCTOR_AUTOGRAD_CACHE", "0")
 
 
 def first_call(fn, sync):
@@ -72,7 +88,7 @@ def meta(extra=None):
     """Provenance stored next to every result: code version, host, relevant env vars."""
     env = {k: v for k, v in os.environ.items()
            if k.startswith(("TORCH_TPU_", "XLA_", "LIBTPU_", "JAX_")) or k in
-           ("MODE", "DTYPE", "ATTN", "ALLOW_EXCESS_PRECISION", "EAGER_STYLE", "RECOMPILE_LIMIT", "PIPELINE_K", "DATA_SEED", "RUN_TAG")}
+           ("MODE", "DTYPE", "ATTN", "ALLOW_EXCESS_PRECISION", "TORCHINDUCTOR_CACHE_DIR", "EAGER_STYLE", "RECOMPILE_LIMIT", "PIPELINE_K", "DATA_SEED", "RUN_TAG")}
     m = {"git_sha": os.environ.get("GIT_SHA", "unknown"), "python": platform.python_version(),
          "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "env": env}
     m.update(extra or {})

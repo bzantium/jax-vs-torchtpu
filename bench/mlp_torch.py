@@ -7,6 +7,8 @@ MODE = os.environ.get("MODE", "strict")
 if MODE == "fuse":
     os.environ["TORCH_TPU_DEFER_AND_FUSE"] = "1"
 
+from common import cold_compile_cache  # noqa: E402  (before torch is imported)
+cold_compile_cache()
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -111,7 +113,7 @@ def main():
                 run, out = build(wl, a, x)
                 run(); sync()
                 first = (time.perf_counter() - t) * 1e3
-                r = time_calls(run, sync, iters=20, before_pipe=peak_mem)
+                r = time_calls(run, sync, iters=20, before_pipe=peak_mem, keep=lambda: out[0])
                 r["first_ms"] = first
                 derive(r, n, wl)
                 if n in PROFILE_TOKENS:

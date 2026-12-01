@@ -169,11 +169,23 @@ def timeline():
     return fig
 
 
+ALT = {
+    "programs_per_step": "MLP train step at 16,384 tokens: JAX jit and SingleTraceTrainer run one XLA program "
+                         "per step and are fastest; DeferAndFuse, torch.compile and strict eager run 12, 5 and "
+                         "29 programs and are 1.3 to 2.1 times slower",
+    "mlp_sweep": "MLP train throughput by tokens per step: JAX jit reaches 183 TFLOP/s and SingleTraceTrainer "
+                 "168, strict eager stays under 90; at 256 tokens every mode is far below peak",
+    "loss_curves": "bf16 GPT training loss over 1,000 steps: JAX jit and SingleTraceTrainer curves overlap "
+                   "within the spread of three batch orders",
+    "timeline_block": "Device timeline of a transformer-block train step: JAX jit launches one XLA program per "
+                      "step, torch.compile 4, DeferAndFuse 24 and strict eager 65",
+}
+
 if __name__ == "__main__":
     for fn, name in [(programs_per_step, "programs_per_step"), (mlp_sweep, "mlp_sweep"),
                      (loss_curves, "loss_curves"), (timeline, "timeline_block")]:
         if fn is timeline and not os.path.exists(os.path.join(RES, "timeline_block.json")):
             print("skip", name, "(no results/timeline_block.json)")
             continue
-        for p in pk.render_both(fn, name, OUT):
+        for p in pk.render_both(fn, name, OUT, alt=ALT[name]):
             print("wrote", p)
