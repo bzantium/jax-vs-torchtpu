@@ -1,48 +1,49 @@
 {
  "compile/fwd/1024": {
-  "ms": 0.44583499993677833,
-  "p10": 0.43613200014078757,
-  "p90": 0.49568100012038485,
-  "host_ms": 0.11551499983397662,
-  "ms_pipe": 0.15700799999649462,
-  "first_ms": 335.3424159995484,
-  "tflops_pipe": 109.42034281300036,
-  "tflops": 38.534141972784084,
-  "pct_peak_flops": 19.56047815877365,
-  "min_gbps": 47.0387475253712,
-  "pct_peak_bw": 5.74343681628464,
+  "ms": 0.4461149992494029,
+  "p10": 0.43376799894758733,
+  "p90": 0.47745110059622675,
+  "host_ms": 0.11213499965379015,
+  "ms_pipe": 0.15578649999952177,
+  "peak_mem_bytes": 22637056,
+  "first_ms": 2549.632013999144,
+  "tflops_pipe": 110.27829230422878,
+  "tflops": 38.50995643030488,
+  "pct_peak_flops": 19.5482012336573,
+  "min_gbps": 47.009224158087015,
+  "pct_peak_bw": 5.7398320095344335,
   "intensity": 819.2,
   "ridge": 240.53724053724054,
   "roofline_ms": 0.08720745778680203,
-  "pct_of_roofline": 19.560478158773645,
-  "peak_mem_bytes": 41510400,
+  "pct_of_roofline": 19.5482012336573,
   "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp/trace_torch_compile_fwd_1024",
   "trace_stats": {
    "steps": 5,
    "uneven_steps": false,
    "modules_per_step": 1.0,
    "unique_modules": 1,
-   "device_ms_per_step": 0.14226660156249998,
-   "step_span_ms": 0.14226660156249998,
+   "device_ms_per_step": 0.1422375,
+   "step_span_ms": 0.1422375,
    "busy_pct": 100.0,
    "gaps_in_step_ms": 0.0,
-   "gap_between_ms": 0.37004736328125,
+   "gap_between_ms": 0.378189208984375,
    "top_modules": [
     [
-     "tt_jit_mlp_torch_L34C0_forward_add",
+     "tt_jit_mlp_torch_L36C0_forward_add",
      1.0,
-     0.1423
+     0.1422
     ]
    ]
   },
   "rel_err_vs_f64": 0.004009000584611731
  },
  "_meta": {
-  "git_sha": "11f880d",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T11:56:26",
+  "time": "2026-12-01T12:47:41",
   "env": {
-   "MODE": "compile"
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_9yfjucx5"
   }
  }
 }

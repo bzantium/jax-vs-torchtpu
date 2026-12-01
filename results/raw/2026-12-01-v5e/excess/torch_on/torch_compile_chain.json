@@ -1,67 +1,68 @@
 {
  "tensor/small": {
-  "first_ms": 336.9573459995081,
-  "ms": 0.2820949998749711,
-  "ms_pipe": 0.07996500003173423
+  "first_ms": 483.8139849998697,
+  "ms": 0.24540999947930686,
+  "ms_pipe": 0.08831349996398785
  },
  "tensor/large": {
-  "first_ms": 117.21870200017293,
-  "ms": 1.0478399999556132,
-  "ms_pipe": 0.7304589500108705,
+  "first_ms": 665.5669720003061,
+  "ms": 0.6562449998455122,
+  "ms_pipe": 0.38375995000023977,
   "trace": {
    "steps": 3,
    "uneven_steps": false,
    "modules_per_step": 1.0,
    "unique_modules": 1,
-   "device_ms_per_step": 0.7104567057291667,
-   "step_span_ms": 0.7104567057291667,
+   "device_ms_per_step": 0.3636930338541667,
+   "step_span_ms": 0.3636930338541667,
    "busy_pct": 100.0,
    "gaps_in_step_ms": 0.0,
-   "gap_between_ms": 0.43901904296875,
+   "gap_between_ms": 0.42067138671875,
    "top_modules": [
     [
-     "tt_jit_bench_torch_L76C0_chain_tensor_add",
+     "tt_jit_bench_torch_L91C0_chain_tensor_add",
      1.0,
-     0.7105
+     0.3637
     ]
    ]
   }
  },
  "const/small": {
-  "first_ms": 112.96943200068199,
-  "ms": 0.325405000239698,
-  "ms_pipe": 0.08944699998210126
+  "first_ms": 371.09014299858245,
+  "ms": 0.3195750005033915,
+  "ms_pipe": 0.10763799991764245
  },
  "const/large": {
-  "first_ms": 109.97117300030368,
-  "ms": 0.43812500007334165,
-  "ms_pipe": 0.11651400000118883,
+  "first_ms": 469.1226260001713,
+  "ms": 0.4036644986626925,
+  "ms_pipe": 0.11765500003093621,
   "trace": {
    "steps": 3,
    "uneven_steps": false,
    "modules_per_step": 1.0,
    "unique_modules": 1,
-   "device_ms_per_step": 0.10214583333333332,
-   "step_span_ms": 0.10214583333333332,
+   "device_ms_per_step": 0.10216145833333333,
+   "step_span_ms": 0.10216145833333333,
    "busy_pct": 100.0,
    "gaps_in_step_ms": 0.0,
-   "gap_between_ms": 0.47106494140625,
+   "gap_between_ms": 0.3705361328125,
    "top_modules": [
     [
-     "tt_jit_bench_torch_L38C0_chain_add",
+     "tt_jit_bench_torch_L85C0_chain_const_add",
      1.0,
-     0.1021
+     0.1022
     ]
    ]
   }
  },
  "_meta": {
-  "git_sha": "b1adf60",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T12:17:20",
+  "time": "2026-12-01T12:46:12",
   "env": {
    "MODE": "compile",
-   "ALLOW_EXCESS_PRECISION": "1"
+   "ALLOW_EXCESS_PRECISION": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_6x0ge9dc"
   }
  }
 }

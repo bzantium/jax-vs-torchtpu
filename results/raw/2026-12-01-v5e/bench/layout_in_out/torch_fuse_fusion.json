@@ -1,0 +1,34 @@
+{
+ "first_ms": 2689.8850300003687,
+ "ms": 0.7498600007238565,
+ "ms_pipe": 0.30313345005197334,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.218996484375,
+  "step_span_ms": 0.218996484375,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.796103515625,
+  "top_modules": [
+   [
+    "tt_jit_add",
+    1.0,
+    0.219
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "layout-test",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:05:15",
+  "env": {
+   "MODE": "fuse",
+   "WEIGHT_LAYOUT": "in_out",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_82jivmtg"
+  }
+ }
+}

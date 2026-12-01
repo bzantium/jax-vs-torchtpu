@@ -56,10 +56,11 @@ class GPT(torch.nn.Module):
                 a = s.softmax(-1) @ v
             elif ATTN == "splash":
                 a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
-                a = a.contiguous()   # its output strides make a later reshape fail under torch.compile
+                # splash's real output strides differ from what it reports to Dynamo, so a reshape after a
+                # transpose fails under torch.compile; make the transposed tensor contiguous first
             else:
                 a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-            a = a.transpose(1, 2).reshape(B, T, d)
+            a = a.transpose(1, 2).contiguous().reshape(B, T, d) if ATTN == "splash" else a.transpose(1, 2).reshape(B, T, d)
             x = x + a @ p[f"l{l}_wo"]
             x = x + F.gelu(rms(x, p[f"l{l}_g2"]) @ p[f"l{l}_w1"], approximate="tanh") @ p[f"l{l}_w2"]
         logits = rms(x, p["gf"]) @ p["head"]

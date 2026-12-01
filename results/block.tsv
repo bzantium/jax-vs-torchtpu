@@ -1,9 +1,12 @@
 framework	attention	first_ms	step_ms	step_ms_pipe	modules_per_step	device_ms	step_span_ms	busy_pct	gaps_in_step_ms	gap_between_ms
-JAX jit	jax	2912.0	2.432	2.069	1.0	2.039	2.039	100.0	0.0	0.464
+JAX jit	jax.nn.dot_product_attention	2912.0	2.432	2.069	1.0	2.039	2.039	100.0	0.0	0.464
+JAX jit	splash	3231.0	2.525	2.194	1.0	2.162	2.162	100.0	0.0	0.431
 torch strict	sdpa	804.0	6.309	5.83	65.0	5.427	7.794	69.6	2.367	0.467
 torch strict	manual	1160.0	7.058	6.47	73.0	6.286	6.901	91.1	0.614	0.475
+torch strict	splash	1141.0	6.271	5.59	60.0	5.439	6.506	83.6	1.068	0.417
 torch fuse	sdpa	3619.0	5.901	3.497	24.0	3.264	3.665	89.1	0.401	3.409
 torch fuse	manual	3864.0	6.444	3.867	29.0	3.609	3.732	96.7	0.123	3.756
-torch.compile	sdpa	4965.0	3.827	3.205	4.0	3.108	3.129	99.3	0.02	1.014
+torch fuse	splash	4429.0	5.902	3.504	24.0	3.261	3.514	92.8	0.252	3.393
+torch.compile	sdpa	5330.0	3.922	3.19	4.0	3.108	3.128	99.3	0.02	0.806
 torch.compile	manual	5513.0	3.326	2.708	4.0	2.636	2.655	99.3	0.019	0.754
 torch fuse, repeated-op heuristic off	sdpa	3408.0	6.1	4.494	24.0	3.264	3.556	91.8	0.292	3.336

@@ -1,28 +1,35 @@
 {
  "jit/fwd/256": {
-  "ms": 0.20641000037358026,
-  "p10": 0.1989199998206459,
-  "p90": 0.22525799968207139,
-  "host_ms": 0.07405499991364195,
-  "ms_pipe": 0.08092349999060389,
-  "first_ms": 399.1798619999827,
-  "tflops_pipe": 53.07441344601621,
-  "tflops": 20.80794190313727,
-  "pct_peak_flops": 10.562407057430086,
-  "min_gbps": 86.36108700032558,
-  "pct_peak_bw": 10.54469926743902,
+  "ms": 0.19881449952663388,
+  "p10": 0.1795119986127247,
+  "p90": 0.2147909000996151,
+  "host_ms": 0.0607149995630607,
+  "ms_pipe": 0.05215949995545088,
+  "peak_mem_bytes": 25896448,
+  "first_ms": 365.5798540003161,
+  "tflops_pipe": 82.34295381796808,
+  "tflops": 21.60288764766189,
+  "pct_peak_flops": 10.965932816072026,
+  "min_gbps": 89.66042236578421,
+  "pct_peak_bw": 10.947548518410771,
   "intensity": 240.94117647058823,
   "ridge": 240.53724053724054,
   "roofline_ms": 0.021801864446700507,
-  "pct_of_roofline": 10.562407057430084,
-  "peak_mem_bytes": 25896448,
+  "pct_of_roofline": 10.965932816072025,
   "xla_flops": 4313317376.0,
-  "xla_bytes": 52439552.0
+  "xla_bytes": 52439552.0,
+  "xla_mem": {
+   "argument_size_in_bytes": 17303552,
+   "output_size_in_bytes": 524288,
+   "temp_size_in_bytes": 0,
+   "alias_size_in_bytes": 0,
+   "generated_code_size_in_bytes": 323072
+  }
  },
  "_meta": {
-  "git_sha": "11f880d",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T11:55:25",
+  "time": "2026-12-01T12:46:35",
   "env": {
    "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
   }

@@ -1,0 +1,169 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796129764.017131  179360 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796129764.904830  179360 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796129764.907687  179360 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796129764.915701  179360 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796129765.776192  179360 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu mode compile attn splash
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+W1201 12:56:08.042000 179360 torch/_logging/_internal.py:1394] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+Traceback (most recent call last):
+  File "/content/jvt/bench/train_torch.py", line 186, in <module>
+    main()
+    ~~~~^^
+  File "/content/jvt/bench/train_torch.py", line 149, in main
+    step(0)
+    ~~~~^^^
+  File "/content/jvt/bench/train_torch.py", line 144, in step
+    loss = train_step(get(i))
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1278, in compile_wrapper
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/output_graph.py", line 3260, in _call_user_compiler
+    raise BackendCompilerFailed(
+        self.compiler_fn, e, inspect.currentframe()
+    ).with_traceback(e.__traceback__) from None
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+    compiled_fn = compiler_fn(gm, example_inputs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+    compiled_gm = compiler_fn(gm, example_inputs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 3002, in __call__
+    return self.compiler_fn(model_, inputs_, **self.kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/_backend.py", line 812, in __call__
+    result = aot_autograd(
+    ...<4 lines>...
+        keep_inference_input_mutations=False,
+    )(graph_module, example_inputs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/backends/common.py", line 150, in __call__
+    cg = aot_module_simplified(
+        gm,
+        example_inputs,
+        **self.kwargs,  # pyrefly: ignore [bad-argument-type]
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/aot_autograd.py", line 1250, in aot_module_simplified
+    compiled_fn, _ = aot_stage2_compile(
+                     ~~~~~~~~~~~~~~~~~~^
+        aot_state,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        inference_compiler,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 357, in aot_stage2_compile
+    return aot_stage2_autograd(
+        aot_state,
+    ...<3 lines>...
+        bw_compiler,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2511, in aot_stage2_autograd
+    fwd_output_strides, compiled_fw_func = _aot_stage2b_fw_compile(
+                                           ~~~~~~~~~~~~~~~~~~~~~~~^
+        fw_module,
+        ^^^^^^^^^^
+    ...<5 lines>...
+        fw_compiler,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2292, in _aot_stage2b_fw_compile
+    return _aot_stage2b_compile_forward_or_inference(
+        fw_module,
+    ...<6 lines>...
+        num_fw_outs_saved_for_bw=num_fw_outs_saved_for_bw,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/_aot_autograd/graph_compile.py", line 2843, in _aot_stage2b_compile_forward_or_inference
+    compiled_fw_func = compiler(fw_module, adjusted_flat_args)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/_aot_autograd/schemas.py", line 1504, in __call__
+    output_code = self.compiler_fn(gm, example_inputs)
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/_backend.py", line 922, in _compile_graph_module
+    executable = compiler_instance(
+        graph_module, example_inputs, is_fwd, module_name=module_name
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/split_compiler.py", line 803, in __call__
+    executable = self._compile_graph(
+        graph_module,
+    ...<3 lines>...
+        module_name=module_name,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/split_compiler.py", line 738, in _compile_graph
+    submod_compiler.run(*example_inputs)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/interpreter.py", line 197, in run
+    self.env[node] = self.run_node(node)
+                     ~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/split_compiler.py", line 412, in run_node
+    compiled_submod_real = self.compile_submod(
+        comp_mod, new_args, kwargs, submod_name=str(n.target)
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/split_compiler.py", line 375, in compile_submod
+    compiled_submod_real = self.compiler_fn(
+        input_mod, args, module_name=full_submod_name
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/compiler.py", line 568, in __call__
+    return self._compile(
+           ~~~~~~~~~~~~~^
+        graph_module,
+        ^^^^^^^^^^^^^
+    ...<6 lines>...
+        module_name,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/compile/compiler.py", line 407, in _compile
+    exported_mlir = torch_tpu_export.fx_to_mlir(
+        graph_module,
+    ...<6 lines>...
+        module_name=module_name,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/export/export.py", line 534, in fx_to_mlir
+    fx_outputs = EagerLikeFxInterpreter(module).run(*mapped_args)
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/interpreter.py", line 197, in run
+    self.env[node] = self.run_node(node)
+                     ~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/export/export.py", line 207, in run_node
+    return dispatch_fx_node(node)
+  File "/content/jvt/bench/train_torch.py", line 62, in forward
+    x = x + a @ p[f"l{l}_wo"]
+     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/interpreter.py", line 294, in run_node
+    return getattr(self, n.op)(n.target, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/interpreter.py", line 377, in call_function
+    return target(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+torch._dynamo.exc.BackendCompilerFailed: backend='tpu' raised:
+RuntimeError: view(): cannot create a view of shape [64, 256, 384] from the input tensor of shape [64, 256, 6, 64] and strides [98304, 64, 16384, 1]; consider creating a new tensor using reshape() instead of taking a view
+
+While executing %view_default_4 : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%transpose_int_3, [64, 256, 384]), kwargs = {})
+Original traceback:
+  File "/content/jvt/bench/train_torch.py", line 118, in torch_dynamo_resume_in_eager_step_at_117
+    loss = model(batch)
+  File "/content/jvt/bench/train_torch.py", line 61, in forward
+    a = a.transpose(1, 2).reshape(B, T, d)
+
+Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+
+While executing %submod_0 : [num_users=131] = call_module[target=submod_0](args = (%primals_3, %primals_4, %primals_5, %primals_6, %primals_7, %primals_8, %primals_9, %primals_10, %primals_11, %primals_12, %primals_13, %primals_14, %primals_15, %primals_16, %primals_17, %primals_18, %primals_19, %primals_20, %primals_21, %primals_22, %primals_23, %primals_24, %primals_25, %primals_26, %primals_27, %primals_28, %primals_29, %primals_30, %primals_31, %primals_32, %primals_33, %primals_34, %primals_35, %primals_36, %primals_37, %primals_38, %primals_39, %primals_40, %primals_41, %primals_1, %primals_2), kwargs = {})
+Original traceback:
+None
+Use tlparse to see full graph. (https://github.com/pytorch/tlparse?tab=readme-ov-file#tlparse-parse-structured-pt2-logs)
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+I0000 00:00:1796129771.206773  179360 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796129771.206793  179360 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+peak_compilation_memory_bytes=unknown
+

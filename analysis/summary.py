@@ -88,8 +88,11 @@ def micro(raw):
             for n in [k for k in mm[0] if not k.startswith("_")]:
                 tf = [x[n]["tflops"] for x in mm if n in x]
                 tp = [x[n]["tflops_pipe"] for x in mm if n in x and "tflops_pipe" in x[n]]
+                # DeferAndFuse merges queued identical matmuls into one deferred region and computes
+                # fewer of them (above-peak TFLOP/s), so its queued number is not a measurement.
+                pipe = "" if (m == "fuse" or not tp) else round(st.median(tp), 1)
                 rows.append([n, label(fw, m), round(st.median(tf), 1), round(min(tf), 1), round(max(tf), 1),
-                             round(st.median(tp), 1) if tp else "", len(tf)])
+                             pipe, len(tf)])
         pr = [load(os.path.join(r, f"{fname}_precision.json")) for r in reps]
         pr = [x for x in pr if x and "error" not in x]
         if pr:
@@ -113,6 +116,16 @@ def micro(raw):
         if "ms" in d:
             rows.append([label("torch", m), tr(d, "first_ms", 1), tr(d, "ms"), tr(d, "ms_pipe"),
                          tr(d.get("trace"), "modules_per_step", 1), tr(d.get("trace"), "device_ms_per_step")])
+    for src, lab in [(os.path.join(b, "layout_out_in", "jax_fusion.json"), "JAX jit, weights (out, in)")] + \
+                    [(os.path.join(b, "layout_in_out", f"torch_{m}_fusion.json"), f"{label('torch', m)}, weights (in, out)")
+                     for m in ["strict", "fuse", "compile"]]:
+        d = load(src) or {}
+        if "jit_ms" in d:
+            rows.append([lab, tr(d, "jit_first_ms", 1), tr(d, "jit_ms"), tr(d, "jit_ms_pipe"),
+                         tr(d.get("trace_jit"), "modules_per_step", 1), tr(d.get("trace_jit"), "device_ms_per_step")])
+        elif "ms" in d:
+            rows.append([lab, tr(d, "first_ms", 1), tr(d, "ms"), tr(d, "ms_pipe"),
+                         tr(d.get("trace"), "modules_per_step", 1), tr(d.get("trace"), "device_ms_per_step")])
     out["fusion"] = write("fusion.tsv", ["framework", "first_ms", "ms", "ms_pipe", "modules_per_call", "device_ms"], rows)
     for src, lab in [(os.path.join(b, "jax_recompile.json"), "JAX jit")] + \
                     [(os.path.join(b, f"torch_{m}_recompile.json"), label("torch", m)) for m in ["strict", "fuse", "compile"]] + \
@@ -121,10 +134,12 @@ def micro(raw):
         if "first_pass_ms" in d:
             rrow.append([lab, d["shapes"], round(d["first_pass_ms"]), round(d["second_pass_ms"], 2)])
     out["recompile"] = write("recompile.tsv", ["framework", "shapes", "first_pass_ms", "second_pass_ms"], rrow)
-    blocks = [(os.path.join(b, "jax_block.json"), "JAX jit", "jax")]
+    blocks = [(os.path.join(b, "jax_block.json"), "JAX jit", "jax.nn.dot_product_attention"),
+              (os.path.join(b, "jax_block_splash.json"), "JAX jit", "splash")]
     for m in ["strict", "fuse", "compile"]:
         blocks += [(os.path.join(b, f"torch_{m}_block.json"), label("torch", m), "sdpa"),
-                   (os.path.join(b, f"torch_{m}_block_manualattn.json"), label("torch", m), "manual")]
+                   (os.path.join(b, f"torch_{m}_block_manualattn.json"), label("torch", m), "manual"),
+                   (os.path.join(b, f"torch_{m}_block_splashattn.json"), label("torch", m), "splash")]
     blocks += [(os.path.join(b, "fuse_detect0", "torch_fuse_block.json"), "torch fuse, repeated-op heuristic off", "sdpa")]
     for src, lab, attn in blocks:
         d = load(src) or {}
@@ -284,6 +299,24 @@ def probes(raw):
     return write("fuse_probe.tsv", ["case", "repeated_op_heuristic", "modules_per_call", "ms", "module_sequence"], rows)
 
 
+# ------------------------------------------------------------------------ provenance
+def env(raw):
+    """results/env.tsv: for every raw JSON, the git SHA, time and non-default env vars it ran with."""
+    rows = []
+    for f in sorted(glob.glob(os.path.join(raw, "**", "*.json"), recursive=True)):
+        d = load(f)
+        m = d.get("_meta") if isinstance(d, dict) else None
+        if not m and isinstance(d, dict) and isinstance(d.get("cfg"), dict):
+            m = d.get("_meta")
+        if not m:
+            continue
+        e = m.get("env", {})
+        keep = {k: v for k, v in e.items() if k not in ("RUN_TAG", "TORCHINDUCTOR_CACHE_DIR")}
+        rows.append([os.path.relpath(f, raw), m.get("git_sha", ""), m.get("time", ""), m.get("python", ""),
+                     " ".join(f"{k}={v}" for k, v in sorted(keep.items()))])
+    return write("env.tsv", ["file", "git_sha", "time", "python", "env"], rows)
+
+
 # ------------------------------------------------------------------------ docs/results.md
 def md_table(path, cols=None, where=None, fmt=None):
     rows = list(csv.reader(open(os.path.join(RES, path)), delimiter="\t"))
@@ -334,6 +367,6 @@ def refresh_docs():
 
 if __name__ == "__main__":
     raw = sys.argv[1]
-    micro(raw); mlp(raw); train(raw); losses(raw); parity(raw); probes(raw); excess(raw)
+    micro(raw); mlp(raw); train(raw); losses(raw); parity(raw); probes(raw); excess(raw); env(raw)
     refresh_docs()
     print("wrote", sorted(os.listdir(RES)))

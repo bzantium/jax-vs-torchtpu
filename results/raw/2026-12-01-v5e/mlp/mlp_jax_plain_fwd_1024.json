@@ -1,71 +1,71 @@
 {
  "plain/fwd/1024": {
-  "ms": 1.4351500003613182,
-  "p10": 1.3648539999849163,
-  "p90": 1.4448859999902197,
-  "host_ms": 1.3218699996286887,
-  "ms_pipe": 1.3700283999696694,
-  "first_ms": 1841.7559800000163,
-  "tflops_pipe": 12.539790550604891,
-  "tflops": 11.97078297019457,
-  "pct_peak_flops": 6.076539578778969,
-  "min_gbps": 14.612772180413295,
-  "pct_peak_bw": 1.7842212674497306,
+  "ms": 1.4599099995393772,
+  "p10": 1.3649039985466516,
+  "p90": 1.4877237990731373,
+  "host_ms": 1.3397700004134094,
+  "ms_pipe": 1.2919413999952667,
+  "peak_mem_bytes": 79820288,
+  "first_ms": 1873.295983999924,
+  "tflops_pipe": 13.297715503244143,
+  "tflops": 11.767759101191512,
+  "pct_peak_flops": 5.973481777254573,
+  "min_gbps": 14.364940309071669,
+  "pct_peak_bw": 1.7539609656986164,
   "intensity": 819.2,
   "ridge": 240.53724053724054,
   "roofline_ms": 0.08720745778680203,
-  "pct_of_roofline": 6.076539578778969,
-  "peak_mem_bytes": 88208896,
+  "pct_of_roofline": 5.973481777254573,
   "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp/trace_jax_plain_fwd_1024",
   "trace_stats": {
    "steps": 5,
    "uneven_steps": false,
    "modules_per_step": 19.0,
    "unique_modules": 8,
-   "device_ms_per_step": 0.43114089079999796,
-   "step_span_ms": 1.823840031199999,
-   "busy_pct": 23.6391834494568,
-   "gaps_in_step_ms": 1.3926991404000013,
-   "gap_between_ms": 0.24293808600000102,
+   "device_ms_per_step": 0.4308538123999991,
+   "step_span_ms": 1.7939759687999999,
+   "busy_pct": 24.016699214103717,
+   "gaps_in_step_ms": 1.3631221564000007,
+   "gap_between_ms": 0.25040126950000013,
    "top_modules": [
     [
      "jit_multiply",
      7.0,
-     0.1555
+     0.1559
     ],
     [
      "jit_matmul",
      2.0,
-     0.1202
+     0.12
     ],
     [
      "jit_add",
      4.0,
-     0.0755
+     0.0754
     ],
     [
      "jit_tanh",
      1.0,
-     0.0263
+     0.0262
     ],
     [
      "jit_integer_pow",
      1.0,
-     0.0257
+     0.0254
     ],
     [
      "jit_convert_element_type",
      2.0,
-     0.0207
+     0.0206
     ]
    ]
   },
   "rel_err_vs_f64": 0.004265317497710279
  },
  "_meta": {
-  "git_sha": "11f880d",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T11:56:03",
+  "time": "2026-12-01T12:47:15",
   "env": {
    "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
   }
