@@ -11,7 +11,9 @@ import optax
 from train_common import CFG, OUT, TAG, batches, init_params, load_data, report
 
 H, L = CFG["heads"], CFG["layers"]
-ATTN = os.environ.get("ATTN", "xla")   # xla: jax.nn.dot_product_attention; splash: Pallas splash kernel
+ATTN = os.environ.get("ATTN", "xla")   # xla: jax.nn.dot_product_attention (fp32 logits and softmax);
+                                       # bf16: same math with the scores kept in bf16, like TorchTPU's
+                                       # SDPA; splash: Pallas splash kernel
 
 
 def rms(x, g):
@@ -28,6 +30,10 @@ def forward(p, idx):
         if ATTN == "splash":
             from splash_jax import splash_attention
             a = splash_attention(q, k, v).reshape(B, T, d)
+        elif ATTN == "bf16":
+            sc = jnp.einsum("btnh,bsnh->bnts", q, k) * jnp.asarray((d // H) ** -0.5, q.dtype)
+            sc = jnp.where(jnp.tril(jnp.ones((T, T), bool)), sc, jnp.asarray(-jnp.inf, sc.dtype))
+            a = jnp.einsum("bnts,bsnh->btnh", jax.nn.softmax(sc, axis=-1), v).reshape(B, T, d)
         else:
             a = jax.nn.dot_product_attention(q, k, v, is_causal=True).reshape(B, T, d)
         x = x + a @ p[f"l{l}_wo"]
