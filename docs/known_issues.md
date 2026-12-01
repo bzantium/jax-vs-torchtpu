@@ -80,3 +80,16 @@ used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab 
   before a v5e-1 came up. The runtime has no idle protection when driven through the API, so a
   heartbeat (a small `execute_code` call every 20 minutes) kept it alive.
 - Transparent hugepages are off on the image (JAX warns at startup); it affects startup time only.
+
+## Filed upstream (google-pytorch/torch_tpu, reproduced on 0.3.0)
+
+- tanh GELU lowered as `x / (1 + exp(-2z))`: [#7277](https://github.com/google-pytorch/torch_tpu/issues/7277)
+- `splash_sdpa` has no `setup_context` (no SingleTraceTrainer, no `torch.func`):
+  [#7278](https://github.com/google-pytorch/torch_tpu/issues/7278), fix in
+  [#7281](https://github.com/google-pytorch/torch_tpu/pull/7281)
+- SDPA under torch.compile goes through `_scaled_dot_product_cudnn_attention` and copies:
+  [#7279](https://github.com/google-pytorch/torch_tpu/issues/7279)
+- the compile cache ignores `allow_excess_precision`:
+  [#7280](https://github.com/google-pytorch/torch_tpu/issues/7280), fix in
+  [#7282](https://github.com/google-pytorch/torch_tpu/pull/7282) (the `set_float32_matmul_precision`
+  half is already fixed on main after 0.3.0)
