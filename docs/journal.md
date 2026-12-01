@@ -82,3 +82,11 @@
   (FINAL placeholders visible; future date), both pending user decisions; 5 nits, 4 fixed, 1 (MFU
   rounding) checked and left.
 - **Next:** Gate B.
+
+## Gate B follow-up, 2026-12-02
+
+- **User:** chose the isometric cover; approved the full fresh-clone run.
+- **Ran:** `git clone` of a bundle of experiments/followups at 0a28864 on the Colab runtime (the
+  repo is private), then the post's commands as written: run_all.sh my-run and the ten follow-up
+  stages. Started 15:01 runtime time.
+- **Next:** compare results/raw/my-run against 2026-12-01-v5e and write the post's paragraph.

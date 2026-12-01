@@ -53,3 +53,5 @@ review workflow and a resumed session can read them.
   comparisons, follow-up checks 1-5.
 - **Compute cap:** Colab TPU v5e-1 only. No hour cap was set explicitly; the runs so far used
   about 6 h. Further runs stay small (under 2 h) without asking.
+- **Gate B (2026-12-02):** cover isometric chosen; the full fresh-clone run of "Try it yourself"
+  (about 2 h, over the remaining cap) approved by the user.
