@@ -158,14 +158,25 @@ def exp_precision():
 
 
 # ---------------------------------------------------------------- E4 fusion (MLP forward)
+# WEIGHT_LAYOUT=in_out stores the MLP weights as (in, out) and computes x @ W, like the JAX side;
+# the default is nn.Linear's (out, in) with x @ W.T.
+WEIGHT_LAYOUT = os.environ.get("WEIGHT_LAYOUT", "out_in")
+
+
 class MLP(torch.nn.Module):
     def __init__(self, d=D_MODEL, f=4 * D_MODEL):
         super().__init__()
         self.g = torch.nn.Parameter(torch.ones(d))
         self.fc1 = torch.nn.Linear(d, f)
         self.fc2 = torch.nn.Linear(f, d)
+        if WEIGHT_LAYOUT == "in_out":
+            self.w1 = torch.nn.Parameter(self.fc1.weight.detach().t().contiguous())
+            self.w2 = torch.nn.Parameter(self.fc2.weight.detach().t().contiguous())
 
     def forward(self, x):
+        if WEIGHT_LAYOUT == "in_out":
+            h = F.gelu(rms(x, self.g) @ self.w1 + self.fc1.bias, approximate="tanh")
+            return x + h @ self.w2 + self.fc2.bias
         return x + self.fc2(F.gelu(self.fc1(rms(x, self.g)), approximate="tanh"))
 
 
@@ -222,10 +233,12 @@ class Block(torch.nn.Module):
             a = s.softmax(-1) @ v
         elif ATTN == "splash":
             a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
-            a = a.contiguous()   # its output strides make a later reshape fail under torch.compile
+            # splash's real output strides differ from what it reports to Dynamo, so a reshape after a
+            # transpose fails under torch.compile; make the transposed tensor contiguous first
         else:
             a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-        x = x + self.wo(a.transpose(1, 2).reshape(B, S, D))
+        a = a.transpose(1, 2)
+        x = x + self.wo((a.contiguous() if ATTN == "splash" else a).reshape(B, S, D))
         return x + self.w2(F.gelu(self.w1(rms(x, self.g2)), approximate="tanh"))
 
 
@@ -299,4 +312,6 @@ if __name__ == "__main__":
             EXPS[n]()
         except Exception as e:
             import traceback; traceback.print_exc()
-            save(f"torch_{MODE}_{n}", {"error": repr(e)[:500]})
+            # never under the result's own name: a failed variant must not overwrite a good run
+            tag = f"_{ATTN}attn" if n == "block" and ATTN != "sdpa" else ""
+            save(f"torch_{MODE}_{n}{tag}_error", {"error": repr(e)[:500]})

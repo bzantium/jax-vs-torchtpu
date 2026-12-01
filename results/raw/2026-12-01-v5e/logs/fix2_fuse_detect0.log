@@ -1,0 +1,115 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796129117.207209  161879 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 12:45:18.077161008 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796129118.088734  161879 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796129118.091707  161879 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796129118.099031  161879 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796129118.916079  161879 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu torch_tpu ? mode fuse allow_excess_precision False
+== chain
+I0000 00:00:1796129118.934178  162062 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796129118.934199  162062 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796129118.934202  162062 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+USDT:2026-12-01 12:45:21 161879:161879 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796129121.455122  161879 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796129121.455132  161879 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796129121.465102  161879 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796129121.475253  161879 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796129121.510792  161879 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796129121.510808  161879 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796129121.511471  161879 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_45_21/c632dda23c9a.xplane.pb
+I0000 00:00:1796129121.511477  161879 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:45:21 161879:161879 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 12:45:21.504482489 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+USDT:2026-12-01 12:45:24 161879:161879 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796129124.065819  161879 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796129124.065829  161879 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796129124.072651  161879 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796129124.084570  161879 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796129124.120674  161879 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796129124.120692  161879 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796129124.121460  161879 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_45_24/c632dda23c9a.xplane.pb
+I0000 00:00:1796129124.121470  161879 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:45:24 161879:161879 SyncActivityProfilerHandler.cpp:46] profiler_stop
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/fuse_detect0/torch_fuse_chain.json
+{
+ "tensor/small": {
+  "first_ms": 413.91959999964456,
+  "ms": 1.253329999599373,
+  "ms_pipe": 1.0494634499991662
+ },
+ "tensor/large": {
+  "first_ms": 105.89364299994486,
+  "ms": 2.010290000725945,
+  "ms_pipe": 1.1597354499826906,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.7105908203125,
+   "step_span_ms": 0.7105908203125,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 2.179755859375,
+   "top_modules": [
+    [
+     "tt_jit_add",
+     1.0,
+     0.7106
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "first_ms": 114.29272199893603,
+  "ms": 1.680915000179084,
+  "ms_pipe": 1.4821258499978285
+ },
+ "const/large": {
+  "first_ms": 112.54124200058868,
+  "ms": 2.416570000605134,
+  "ms_pipe": 1.5184529000180191,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.7116695963541666,
+   "step_span_ms": 0.7116695963541666,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 2.70006298828125,
+   "top_modules": [
+    [
+     "tt_jit_add",
+     1.0,
+     0.7117
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:45:24",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS": "0",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_28jg5dlq"
+  }
+ }
+}
+I0000 00:00:1796129125.170976  161879 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796129125.171018  161879 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=126
+num_cache_hits=114 {90.4%}
+num_compilations=12
+peak_compilation_memory_bytes=unknown
+

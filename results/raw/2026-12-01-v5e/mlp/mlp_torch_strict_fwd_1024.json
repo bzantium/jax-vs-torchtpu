@@ -1,32 +1,32 @@
 {
  "strict/fwd/1024": {
-  "ms": 0.8643399996799417,
-  "p10": 0.8322310004587052,
-  "p90": 0.9299119997194794,
-  "host_ms": 0.28990999999223277,
-  "ms_pipe": 0.7000394499755203,
-  "first_ms": 660.0653129999046,
-  "tflops_pipe": 24.541287186887487,
-  "tflops": 19.87628617252652,
-  "pct_peak_flops": 10.08948536676473,
-  "min_gbps": 24.26304464419741,
-  "pct_peak_bw": 2.962520713577218,
+  "ms": 0.9919044996422599,
+  "p10": 0.958333001290157,
+  "p90": 1.0158689003219479,
+  "host_ms": 0.3452699993431452,
+  "ms_pipe": 0.8188404500288016,
+  "peak_mem_bytes": 43061760,
+  "first_ms": 640.8535629998369,
+  "tflops_pipe": 20.980728520917257,
+  "tflops": 17.320083929648558,
+  "pct_peak_flops": 8.791920776471349,
+  "min_gbps": 21.142680578184276,
+  "pct_peak_bw": 2.58152388012018,
   "intensity": 819.2,
   "ridge": 240.53724053724054,
   "roofline_ms": 0.08720745778680203,
-  "pct_of_roofline": 10.089485366764729,
-  "peak_mem_bytes": 45157888,
+  "pct_of_roofline": 8.791920776471349,
   "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp/trace_torch_strict_fwd_1024",
   "trace_stats": {
    "steps": 5,
    "uneven_steps": false,
    "modules_per_step": 12.0,
    "unique_modules": 8,
-   "device_ms_per_step": 0.21477636718749998,
-   "step_span_ms": 0.8219556640624999,
-   "busy_pct": 26.129921184066298,
-   "gaps_in_step_ms": 0.6071792968749999,
-   "gap_between_ms": 0.261993408203125,
+   "device_ms_per_step": 0.21517109375,
+   "step_span_ms": 0.9918099609375,
+   "busy_pct": 21.69479055711553,
+   "gaps_in_step_ms": 0.7766388671875,
+   "gap_between_ms": 0.298230712890625,
    "top_modules": [
     [
      "tt_jit_mm",
@@ -36,38 +36,39 @@
     [
      "tt_jit_gelu",
      1.0,
-     0.0259
-    ],
-    [
-     "tt_jit_mul",
-     2.0,
-     0.0204
+     0.0257
     ],
     [
      "tt_jit_to_copy_copy_",
      2.0,
-     0.0204
+     0.0208
+    ],
+    [
+     "tt_jit_mul",
+     2.0,
+     0.0203
     ],
     [
      "tt_jit_pow",
      1.0,
-     0.0169
+     0.0172
     ],
     [
      "tt_jit_add",
      2.0,
-     0.0116
+     0.0117
     ]
    ]
   },
   "rel_err_vs_f64": 0.004009000584611731
  },
  "_meta": {
-  "git_sha": "11f880d",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T11:56:09",
+  "time": "2026-12-01T12:47:22",
   "env": {
-   "MODE": "strict"
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_fr3ir4sz"
   }
  }
 }

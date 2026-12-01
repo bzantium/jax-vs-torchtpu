@@ -128,16 +128,25 @@ def rms(x, g):
     return (xf * jax.lax.rsqrt(jnp.mean(xf * xf, -1, keepdims=True) + 1e-6)).astype(x.dtype) * g
 
 
+# WEIGHT_LAYOUT=out_in stores the MLP weights as (out, in) and computes x @ W.T, like nn.Linear;
+# the default is (in, out) with x @ W.
+WEIGHT_LAYOUT = os.environ.get("WEIGHT_LAYOUT", "in_out")
+
+
 def mlp_block(params, x):
     w1, b1, w2, b2, g = params
+    if WEIGHT_LAYOUT == "out_in":
+        h = jax.nn.gelu(rms(x, g) @ w1.T + b1, approximate=True)
+        return x + h @ w2.T + b2
     h = jax.nn.gelu(rms(x, g) @ w1 + b1, approximate=True)
     return x + h @ w2 + b2
 
 
 def mlp_params(d=D_MODEL, f=4 * D_MODEL, dtype=jnp.bfloat16):
     k = jax.random.split(KEY, 2)
-    return (jax.random.normal(k[0], (d, f), dtype) * 0.02, jnp.zeros((f,), dtype),
-            jax.random.normal(k[1], (f, d), dtype) * 0.02, jnp.zeros((d,), dtype),
+    s1, s2 = ((f, d), (d, f)) if WEIGHT_LAYOUT == "out_in" else ((d, f), (f, d))
+    return (jax.random.normal(k[0], s1, dtype) * 0.02, jnp.zeros((f,), dtype),
+            jax.random.normal(k[1], s2, dtype) * 0.02, jnp.zeros((d,), dtype),
             jnp.ones((d,), dtype))
 
 

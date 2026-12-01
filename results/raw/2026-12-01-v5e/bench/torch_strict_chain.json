@@ -1,76 +1,77 @@
 {
  "tensor/small": {
-  "first_ms": 333.9104460001181,
-  "ms": 10.012239500156284,
-  "ms_pipe": 9.502951349986688
+  "first_ms": 326.01551699917763,
+  "ms": 6.945418999748654,
+  "ms_pipe": 8.87737040002321
  },
  "tensor/large": {
-  "first_ms": 77.16328500009695,
-  "ms": 13.74487949988179,
-  "ms_pipe": 13.454319599986775,
+  "first_ms": 68.29877499876602,
+  "ms": 13.697788999706972,
+  "ms_pipe": 13.457218050007214,
   "trace": {
    "steps": 3,
    "uneven_steps": false,
    "modules_per_step": 128.0,
    "unique_modules": 2,
-   "device_ms_per_step": 13.182603841145834,
-   "step_span_ms": 13.421621744791667,
-   "busy_pct": 98.21915780230816,
-   "gaps_in_step_ms": 0.23901790364583334,
-   "gap_between_ms": 0.41501611328125,
+   "device_ms_per_step": 13.183209309895835,
+   "step_span_ms": 13.395278971354166,
+   "busy_pct": 98.41683281168056,
+   "gaps_in_step_ms": 0.2120696614583333,
+   "gap_between_ms": 0.40654248046875,
    "top_modules": [
     [
-     "tt_jit_mul",
+     "tt_jit_add",
      64.0,
      6.5917
     ],
     [
-     "tt_jit_add",
+     "tt_jit_mul",
      64.0,
-     6.5909
+     6.5915
     ]
    ]
   }
  },
  "const/small": {
-  "first_ms": 32.883216999834985,
-  "ms": 7.811699000285444,
-  "ms_pipe": 6.374294050010576
+  "first_ms": 33.96330699979444,
+  "ms": 9.235984000042663,
+  "ms_pipe": 9.876156300015282
  },
  "const/large": {
-  "first_ms": 70.02135499988071,
-  "ms": 13.842798999576189,
-  "ms_pipe": 13.543875100003788,
+  "first_ms": 69.8293850000482,
+  "ms": 13.798469000903424,
+  "ms_pipe": 13.520589000017935,
   "trace": {
    "steps": 3,
    "uneven_steps": false,
    "modules_per_step": 128.0,
    "unique_modules": 2,
-   "device_ms_per_step": 13.246774739583332,
-   "step_span_ms": 13.626498697916666,
-   "busy_pct": 97.21334168995746,
-   "gaps_in_step_ms": 0.37972395833333333,
-   "gap_between_ms": 0.40062451171875,
+   "device_ms_per_step": 13.253872395833334,
+   "step_span_ms": 13.470978190104168,
+   "busy_pct": 98.38834425231035,
+   "gaps_in_step_ms": 0.21710579427083332,
+   "gap_between_ms": 0.3529248046875,
    "top_modules": [
     [
      "tt_jit_add",
      64.0,
-     6.6234
+     6.629
     ],
     [
      "tt_jit_mul",
      64.0,
-     6.6234
+     6.6249
     ]
    ]
   }
  },
  "_meta": {
-  "git_sha": "11f880d",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T11:44:32",
+  "time": "2026-12-01T12:37:53",
   "env": {
-   "MODE": "strict"
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_el7c9xrr"
   }
  }
 }

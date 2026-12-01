@@ -1,79 +1,122 @@
-# JAX vs TorchTPU on one TPU chip
+# JAX vs TorchTPU on one TPU v5e chip
 
-How differently do JAX and [TorchTPU](https://torchtpu.readthedocs.io) turn Python into TPU work?
-The same models and inputs run through JAX (`jax.jit`, op-by-op eager) and TorchTPU 0.2.0 (strict
-eager, DeferAndFuse, `torch.compile`, `SingleTraceTrainer`) on one TPU v5e chip, with profiles of
-what each one launches on the device. The write-up is a blog post on
-[bzantium.github.io](https://bzantium.github.io) (draft in progress).
+The same models and inputs, run through JAX (`jax.jit` and op-by-op eager) and
+[TorchTPU](https://torchtpu.readthedocs.io) 0.2.0 (strict eager, DeferAndFuse, `torch.compile`,
+`SingleTraceTrainer`) on one TPU v5e chip, with profiles of what each one launches on the device.
+Both compute the same math; how fast a step runs comes down to how many XLA programs it becomes
+and what goes into them. This is a benchmark and analysis repo, not a library. The write-up is a
+post on [bzantium.github.io](https://bzantium.github.io) (link added when it is published).
 
 ## Results at a glance
 
-![What one train step launches on the TPU: JAX jit runs one XLA program per step, torch.compile 4, DeferAndFuse 24 and strict eager 65](docs/figures/timeline_block.png#gh-light-mode-only)
-![What one train step launches on the TPU: JAX jit runs one XLA program per step, torch.compile 4, DeferAndFuse 24 and strict eager 65](docs/figures/timeline_block-dark.png#gh-dark-mode-only)
+![One transformer-block train step: JAX jit launches one XLA program, torch.compile 4, DeferAndFuse 24 and strict eager 65](docs/figures/timeline_block.png#gh-light-mode-only)
+![One transformer-block train step: JAX jit launches one XLA program, torch.compile 4, DeferAndFuse 24 and strict eager 65](docs/figures/timeline_block-dark.png#gh-dark-mode-only)
 
-Char-level GPT (6 layers, d=384, seq 256, batch 64), bf16, 1,000 steps, identical weights and
-batches on both sides:
+XLA programs on the TPU over two train steps of one transformer block (B=8, S=512, d=1024, bf16),
+from `jax.profiler` and `torch.profiler` traces on a Colab TPU v5e-1.
 
-| Framework / mode | ms per step | MFU | XLA programs per step | Final loss (last 100 steps) |
+A char-level GPT (6 layers, d=384, seq 256, batch 64, bf16, AdamW), 1,000 steps from the same
+weights and batches on both sides:
+
+| Framework / mode | ms per step | MFU | XLA programs per step | Loss, last 100 steps |
 |---|---:|---:|---:|---:|
 | TorchTPU `SingleTraceTrainer` | **11.2** | **52.6%** | 1 | 1.39-1.56 (3 batch orders) |
-| JAX `jax.jit` | 12.7 | 46.6% | 1 (+1 tiny) | 1.35-1.50 (3 batch orders) |
+| `jax.jit` | 12.7 | 46.6% | 1 | 1.35-1.50 (3 batch orders) |
 | TorchTPU DeferAndFuse | 32.8 | 18.0% | 154 | 1.41 |
 | `torch.compile(backend="tpu")` | 42.3 | 14.0% | 5 | 1.49 |
-| ... with attention written as matmul + softmax | 21.4 | 27.6% | 5 | 1.43 |
-| TorchTPU strict eager | 43.5 | 13.6% | 438 | 1.47 |
+| TorchTPU strict eager (default) | 43.5 | 13.6% | 438 | 1.47 |
 
-What drives the differences, each measured in [docs/results.md](docs/results.md):
+The two one-program steps don't do the same arithmetic: `jax.nn.dot_product_attention` keeps
+attention logits and softmax in fp32 for bf16 inputs, TorchTPU's attention in the trainer stays in
+bf16 (in fp32 training JAX is faster, 17.5 against 18.6 ms). torch.compile drops to 21.4 ms with
+attention written as matmul + softmax. Times are per step over 997 steps after 3 warmup steps, one
+run per row. All numbers, with the file each comes from: [docs/results.md](docs/results.md).
 
-- **Programs per step decide the speed.** A whole-step trace (`jax.jit`, `SingleTraceTrainer`) runs
-  as one XLA program; per-op and partly fused modes leave TPU work unfused and pay a round trip to
-  HBM per op.
-- **DeferAndFuse cuts its graphs at fan-out.** A deferred tensor with two or more consumers becomes
-  a graph boundary. A forward pass fuses into one program; a train step, where backward reuses the
-  forward activations, splits into many. A separate repeated-op heuristic also splits loops
+What the experiments show:
+
+- **Whole-step programs win.** `jax.jit(train_step)` and `SingleTraceTrainer` (fwd + bwd +
+  optimizer traced into one program) are fastest at every size of an MLP train step. The
+  partly fused modes leave work unfused or the TPU waiting on the host.
+- **DeferAndFuse cuts a graph at a deferred tensor shared by separate results.** A forward pass
+  becomes one program; a train step, where forward activations feed the loss and several
+  gradients, becomes many. A repeated-op heuristic also cuts loops
   (`TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS=0` turns it off).
-- **`torch.compile` breaks graphs** at `optimizer.zero_grad`, the optimizer step and
-  `loss.backward()`, and treats `F.scaled_dot_product_attention` as an opaque unit.
-- **Numerics match.** At fp32 and precision "highest", every TorchTPU mode's step-0 loss equals
+- **torch.compile stops at graph breaks** (`optimizer.zero_grad`, the optimizer step,
+  `loss.backward()`), and in the GPT most of its device time is layout copies around SDPA.
+- **The math matches.** At fp32 and precision "highest", every TorchTPU mode's step-0 loss equals
   JAX's and gradients agree to under 1e-5; `torch.optim.AdamW`, `torch.tpu.optimizers.AdamW` and
-  `optax.adamw` agree to under 6e-7. bf16 runs drift apart after a few steps by rounding, inside
-  the run-to-run band.
-- **Defaults differ.** XLA's `allow_excess_precision` is on in JAX and off in TorchTPU; turning it
-  off in JAX makes a fused elementwise chain exactly as slow as TorchTPU's (0.36 -> 0.71 ms).
-  Turning it on in TorchTPU did not change TorchTPU's speed anywhere we measured. `torch.compile`
-  ignored `torch.set_float32_matmul_precision` (always one bf16 pass).
+  `optax.adamw` agree to under 6e-7.
+- **Defaults differ.** XLA's `allow_excess_precision` is on in JAX and off in TorchTPU; flipping it
+  on either side moves a fused elementwise chain between 0.36 and 0.71 ms. `torch.compile` ignored
+  `torch.set_float32_matmul_precision`. `nn.Linear`'s (out, in) weight layout made one MLP matmul
+  1.8x slower in TorchTPU.
 
-All numbers: [docs/results.md](docs/results.md). Surprises and workarounds:
-[docs/known_issues.md](docs/known_issues.md).
+Surprises and workarounds: [docs/known_issues.md](docs/known_issues.md).
 
 ## Reproduce
 
-On a TPU host (a Colab TPU runtime works; [docs/guide.md](docs/guide.md) shows how without notebook
-cells):
+Needs one TPU chip with JAX 0.11.2, torch 2.14.1, torch_tpu 0.2.0 and optax (all preinstalled on
+the Colab TPU image). [docs/guide.md](docs/guide.md) shows how to drive a Colab runtime without
+notebook cells.
 
 ```bash
 git clone https://github.com/bzantium/jax-vs-torchtpu && cd jax-vs-torchtpu
-GIT_SHA=$(git rev-parse --short HEAD) bash scripts/run_all.sh 2026-12-01-v5e   # ~1 hour on v5e-1
+# every experiment, one process per framework and mode (about an hour on a v5e-1)
+GIT_SHA=$(git rev-parse --short HEAD) bash scripts/run_all.sh 2026-12-01-v5e
 ```
 
 Then, on any machine with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv run python analysis/summary.py results/raw/2026-12-01-v5e   # results/*.tsv, tables in docs/results.md
-bash scripts/figures.sh                                          # docs/figures (plotkit, light + dark)
-uv run python -m unittest discover -s tests
+uv run python analysis/summary.py results/raw/2026-12-01-v5e   # results/*.tsv and the tables in docs/results.md
+bash scripts/figures.sh                                          # docs/figures, light and dark
 ```
+
+The committed results also include the follow-up stages (`scripts/run_excess.sh`,
+`run_fixes.sh`, `run_investigate.sh`, `run_splash.sh`), which `run_all.sh` doesn't repeat.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `bench/` | everything that runs on the TPU: micro benchmarks (`bench_jax.py`, `bench_torch.py`), MLP sweep, GPT training, parity, DeferAndFuse probes, `trace_stats.py` |
-| `scripts/` | `run_all.sh` (every experiment, one process per framework/mode), `run_excess.sh`, `colab.py` (file transfer to a Colab runtime), `figures.sh` |
-| `analysis/` | `summary.py` (raw JSON to TSV and docs tables), `parity.py`, `timeline.py`, `plots.py` |
-| `results/` | TSVs behind every number, raw JSON per run with git SHA and env vars ([README](results/README.md)) |
+| `bench/` | everything that runs on the TPU: micro benchmarks (`bench_jax.py`, `bench_torch.py`), MLP sweep, GPT training, numerical parity, DeferAndFuse probes, `trace_stats.py` |
+| `scripts/` | `run_all.sh` and the follow-up stages, `colab.py` (file transfer to a Colab runtime), `figures.sh` |
+| `analysis/` | `summary.py` (raw JSON to TSVs and docs tables), `parity.py`, `timeline.py`, `op_breakdown.py`, `plots.py` |
+| `results/` | TSVs behind every number, `env.tsv` (git SHA and env vars per result file), raw JSON per run ([README](results/README.md)) |
 | `docs/` | `results.md`, `known_issues.md`, `guide.md`, `notes.md` (TPU and framework background), figures |
 | `archive/2026-12-01/` | the first exploratory runs and their report |
 
-Figures are drawn with [plotkit](https://github.com/bzantium/plotkit), the shared style of the
-blog's figures.
+Profiler traces and HLO dumps are not committed (hundreds of MB); the scripts write them next to
+the raw JSON.
+
+## Development
+
+```bash
+uv run python -m unittest discover -s tests   # trace statistics and the FLOP/byte models
+```
+
+Figures are drawn with [plotkit](https://github.com/bzantium/plotkit) (pinned in
+`pyproject.toml`).
+
+## Acknowledgments
+
+Measured on a Colab Pro TPU v5e-1 runtime. Built on [JAX](https://github.com/jax-ml/jax),
+[optax](https://github.com/google-deepmind/optax), [PyTorch](https://pytorch.org) and
+[TorchTPU](https://torchtpu.readthedocs.io).
+
+## References
+
+- TorchTPU: [execution model](https://torchtpu.readthedocs.io/en/0.2.0/torchtpu_execution_model/),
+  [Introducing TorchTPU](https://pytorch.org/blog/introducing-torchtpu/)
+- JAX: [asynchronous dispatch](https://docs.jax.dev/en/latest/async_dispatch.html),
+  [just-in-time compilation](https://docs.jax.dev/en/latest/jit-compilation.html),
+  [profiling](https://docs.jax.dev/en/latest/profiling.html),
+  [Pallas splash attention](https://github.com/jax-ml/jax/tree/main/jax/experimental/pallas/ops/tpu/splash_attention)
+- TPU hardware: [How to Scale Your Model](https://jax-ml.github.io/scaling-book/tpus/),
+  [Cloud TPU v5e](https://docs.cloud.google.com/tpu/docs/v5e)
+- Data: tiny-shakespeare from [karpathy/char-rnn](https://github.com/karpathy/char-rnn), downloaded
+  at run time, not stored in this repository.
+
+## License
+
+MIT ([LICENSE](LICENSE)).

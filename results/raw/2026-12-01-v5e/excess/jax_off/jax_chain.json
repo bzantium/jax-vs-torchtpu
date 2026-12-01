@@ -1,27 +1,27 @@
 {
  "tensor/small": {
-  "jit_first_ms": 62.6991849994738,
-  "jit_ms": 0.17759500042302534,
-  "jit_ms_pipe": 0.05552355000872922,
-  "eager_ms": 6.7195995002293785,
-  "eager_ms_pipe": 6.98287139985041
+  "jit_first_ms": 55.77673600055277,
+  "jit_ms": 0.1377199996568379,
+  "jit_ms_pipe": 0.05605850001302315,
+  "eager_ms": 9.539269500237424,
+  "eager_ms_pipe": 11.277707000044757
  },
  "tensor/large": {
-  "jit_first_ms": 623.5699759999989,
-  "jit_ms": 0.9367100001327344,
-  "jit_ms_pipe": 0.722792450005727,
-  "eager_ms": 13.559054499637568,
-  "eager_ms_pipe": 13.422893000097247,
+  "jit_first_ms": 608.4827159993438,
+  "jit_ms": 0.9110450009757187,
+  "jit_ms_pipe": 0.7237204499688232,
+  "eager_ms": 13.516039000023738,
+  "eager_ms_pipe": 13.39805300012813,
   "trace_jit": {
    "steps": 3,
    "uneven_steps": false,
    "modules_per_step": 1.0,
    "unique_modules": 1,
-   "device_ms_per_step": 0.7105241666666667,
-   "step_span_ms": 0.7105241666666667,
+   "device_ms_per_step": 0.7105087499999999,
+   "step_span_ms": 0.7105087499999999,
    "busy_pct": 100.0,
    "gaps_in_step_ms": 0.0,
-   "gap_between_ms": 0.3324562500000002,
+   "gap_between_ms": 0.2575274610000001,
    "top_modules": [
     [
      "jit_chain_tensor",
@@ -35,48 +35,48 @@
    "uneven_steps": false,
    "modules_per_step": 128.0,
    "unique_modules": 2,
-   "device_ms_per_step": 13.153328644666667,
-   "step_span_ms": 13.375445911333331,
-   "busy_pct": 98.33936551993038,
-   "gaps_in_step_ms": 0.22211726666666376,
-   "gap_between_ms": 0.2481155859999999,
+   "device_ms_per_step": 13.144460235333327,
+   "step_span_ms": 13.367322968666665,
+   "busy_pct": 98.33277961596549,
+   "gaps_in_step_ms": 0.22286273333333792,
+   "gap_between_ms": 0.18808871100000032,
    "top_modules": [
-    [
-     "jit_multiply",
-     64.0,
-     6.5781
-    ],
     [
      "jit_add",
      64.0,
-     6.5753
+     6.5724
+    ],
+    [
+     "jit_multiply",
+     64.0,
+     6.572
     ]
    ]
   }
  },
  "const/small": {
-  "jit_first_ms": 45.910975999504444,
-  "jit_ms": 0.20593999988705036,
-  "jit_ms_pipe": 0.06889500000397675,
-  "eager_ms": 13.931034000052023,
-  "eager_ms_pipe": 14.203649000046425
+  "jit_first_ms": 45.100977000402054,
+  "jit_ms": 0.12728499950753758,
+  "jit_ms_pipe": 0.053428499995789025,
+  "eager_ms": 12.365188999865495,
+  "eager_ms_pipe": 15.625466800338472
  },
  "const/large": {
-  "jit_first_ms": 131.2824710003042,
-  "jit_ms": 0.32803000021885964,
-  "jit_ms_pipe": 0.11234045000492188,
-  "eager_ms": 14.722219000304904,
-  "eager_ms_pipe": 13.471055000081833,
+  "jit_first_ms": 131.21721999959846,
+  "jit_ms": 0.3024044999619946,
+  "jit_ms_pipe": 0.11125050004920922,
+  "eager_ms": 15.884714000094391,
+  "eager_ms_pipe": 16.444992600008845,
   "trace_jit": {
    "steps": 3,
    "uneven_steps": false,
    "modules_per_step": 1.0,
    "unique_modules": 1,
-   "device_ms_per_step": 0.1023158073333331,
-   "step_span_ms": 0.1023158073333331,
+   "device_ms_per_step": 0.1023404426666666,
+   "step_span_ms": 0.1023404426666666,
    "busy_pct": 100.0,
    "gaps_in_step_ms": 0.0,
-   "gap_between_ms": 0.30905191400000015,
+   "gap_between_ms": 0.2930949999999998,
    "top_modules": [
     [
      "jit_chain_const",
@@ -90,29 +90,29 @@
    "uneven_steps": false,
    "modules_per_step": 128.0,
    "unique_modules": 2,
-   "device_ms_per_step": 13.14690604066668,
-   "step_span_ms": 18.80736375,
-   "busy_pct": 69.90297106720595,
-   "gaps_in_step_ms": 5.660457709333319,
-   "gap_between_ms": 0.2881200000000008,
+   "device_ms_per_step": 13.133297629333343,
+   "step_span_ms": 18.745095078000002,
+   "busy_pct": 70.062582103129,
+   "gaps_in_step_ms": 5.611797448666657,
+   "gap_between_ms": 0.28165738299999976,
    "top_modules": [
-    [
-     "jit_add",
-     64.0,
-     6.5744
-    ],
     [
      "jit_multiply",
      64.0,
-     6.5725
+     6.5685
+    ],
+    [
+     "jit_add",
+     64.0,
+     6.5648
     ]
    ]
   }
  },
  "_meta": {
-  "git_sha": "b1adf60",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T12:17:34",
+  "time": "2026-12-01T12:46:25",
   "env": {
    "XLA_FLAGS": "--xla_allow_excess_precision=false",
    "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"

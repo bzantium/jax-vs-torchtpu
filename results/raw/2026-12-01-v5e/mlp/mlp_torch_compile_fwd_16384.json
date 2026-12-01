@@ -1,35 +1,35 @@
 {
  "compile/fwd/16384": {
-  "ms": 2.0084399998268054,
-  "p10": 1.9991198997558968,
-  "p90": 2.0436329999029113,
-  "host_ms": 0.11610950014073751,
-  "ms_pipe": 1.6990273999908823,
-  "first_ms": 358.6487140000827,
-  "tflops_pipe": 161.78544674763637,
-  "tflops": 136.86139838267692,
-  "pct_peak_flops": 69.4727910571964,
-  "min_gbps": 41.76678417440092,
-  "pct_peak_bw": 5.099729447423799,
+  "ms": 2.032694999797968,
+  "p10": 2.009335099683085,
+  "p90": 2.0689180006229435,
+  "host_ms": 0.13561999912781175,
+  "ms_pipe": 1.6968223500043678,
+  "peak_mem_bytes": 220305408,
+  "first_ms": 1964.5959670015145,
+  "tflops_pipe": 161.99568973339632,
+  "tflops": 135.2283087090392,
+  "pct_peak_flops": 68.64381152743107,
+  "min_gbps": 41.268404757397214,
+  "pct_peak_bw": 5.038877259755459,
   "intensity": 3276.8,
   "ridge": 240.53724053724054,
   "roofline_ms": 1.3953193245888325,
-  "pct_of_roofline": 69.4727910571964,
-  "peak_mem_bytes": 857838592,
+  "pct_of_roofline": 68.64381152743105,
   "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp/trace_torch_compile_fwd_16384",
   "trace_stats": {
    "steps": 5,
    "uneven_steps": false,
    "modules_per_step": 1.0,
    "unique_modules": 1,
-   "device_ms_per_step": 1.6759499999999998,
-   "step_span_ms": 1.6759499999999998,
+   "device_ms_per_step": 1.6759171875,
+   "step_span_ms": 1.6759171875,
    "busy_pct": 100.0,
    "gaps_in_step_ms": 0.0,
-   "gap_between_ms": 0.444591064453125,
+   "gap_between_ms": 0.446267822265625,
    "top_modules": [
     [
-     "tt_jit_mlp_torch_L34C0_forward_add",
+     "tt_jit_mlp_torch_L36C0_forward_add",
      1.0,
      1.6759
     ]
@@ -37,11 +37,12 @@
   }
  },
  "_meta": {
-  "git_sha": "11f880d",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T11:57:42",
+  "time": "2026-12-01T12:49:02",
   "env": {
-   "MODE": "compile"
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_pd6xilsz"
   }
  }
 }

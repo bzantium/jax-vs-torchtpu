@@ -18,6 +18,8 @@ file here. Rebuild the TSVs (and the tables in docs/results.md) from raw JSON wi
 | `train.tsv` | char-level GPT training runs: step time, MFU, losses, trace statistics |
 | `train_losses.json` | loss per step for every training run (for the plots) |
 | `parity.tsv` | step-0 gradient and AdamW parity of each TorchTPU mode against JAX |
+| `excess_precision.tsv` | chain, MLP forward and block step with XLA `allow_excess_precision` flipped on each side |
+| `env.tsv` | for every raw JSON: git SHA, time, Python version and the non-default env vars it ran with |
 | `raw/<run>/` | the JSON each script wrote (`_meta`: git SHA, Python, env vars), and the logs |
 
 Profiler traces and XLA dumps are not committed (hundreds of MB); `scripts/run_all.sh`

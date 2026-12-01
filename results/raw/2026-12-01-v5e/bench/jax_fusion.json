@@ -2,21 +2,21 @@
  "jaxpr_primitives": 26,
  "hlo_fusion_ops": 8,
  "hlo_convolution_or_dot": 2,
- "jit_first_ms": 1555.757891000212,
- "jit_ms": 0.41041550002773874,
- "jit_ms_pipe": 0.2094020000185992,
- "eager_ms": 1.696405000075174,
- "eager_ms_pipe": 1.5661538000131259,
+ "jit_first_ms": 1474.807435000912,
+ "jit_ms": 0.3881800003000535,
+ "jit_ms_pipe": 0.2089324500047951,
+ "eager_ms": 1.7282705002799048,
+ "eager_ms_pipe": 1.5665757997339824,
  "trace_jit": {
   "steps": 5,
   "uneven_steps": false,
   "modules_per_step": 1.0,
   "unique_modules": 1,
-  "device_ms_per_step": 0.20191103119999987,
-  "step_span_ms": 0.20191103119999987,
+  "device_ms_per_step": 0.20188803119999993,
+  "step_span_ms": 0.20188803119999993,
   "busy_pct": 100.0,
   "gaps_in_step_ms": 0.0,
-  "gap_between_ms": 0.23522121100000004,
+  "gap_between_ms": 0.22943841800000017,
   "top_modules": [
    [
     "jit_mlp_block",
@@ -30,16 +30,16 @@
   "uneven_steps": false,
   "modules_per_step": 21.0,
   "unique_modules": 8,
-  "device_ms_per_step": 0.8983387192000011,
-  "step_span_ms": 1.9343307655999997,
-  "busy_pct": 46.441835862614234,
-  "gaps_in_step_ms": 1.0359920463999983,
-  "gap_between_ms": 0.2487265430000007,
+  "device_ms_per_step": 0.8990775939999993,
+  "step_span_ms": 1.9684257967999996,
+  "busy_pct": 45.67495485283713,
+  "gaps_in_step_ms": 1.0693482028000003,
+  "gap_between_ms": 0.24692621099999998,
   "top_modules": [
    [
     "jit_multiply",
     7.0,
-    0.3079
+    0.3081
    ],
    [
     "jit_matmul",
@@ -49,7 +49,7 @@
    [
     "jit_add",
     6.0,
-    0.2121
+    0.2126
    ],
    [
     "jit_tanh",
@@ -64,14 +64,14 @@
    [
     "jit_convert_element_type",
     2.0,
-    0.0389
+    0.0391
    ]
   ]
  },
  "_meta": {
-  "git_sha": "b1adf60",
+  "git_sha": "47e9c05",
   "python": "3.13.18",
-  "time": "2026-12-01T12:21:20",
+  "time": "2026-12-01T12:37:41",
   "env": {
    "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
   },
