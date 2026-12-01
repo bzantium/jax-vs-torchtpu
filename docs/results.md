@@ -486,12 +486,17 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
 | torch trainer | bf16 | 12 | - | 11.22 | 3.6 | 1.67 | 103.8 | 52.7 | 1.6142 | 1.3928 | 4.9019 | 1.0 | 11.027 | 100.0 |
 | torch.compile | bf16 | 1 | - | 42.31 | 11.0 | 17.14 | 27.5 | 14.0 | 1.6803 | 1.4905 | 4.9055 | 5.0 | 41.391 | 99.9 |
 | torch strict | bf16 | 1 | O2 | 38.07 | 3.2 | 22.38 | 30.6 | 15.5 | 1.5878 | 1.3657 | 4.9055 | 438.0 | 33.624 | 83.0 |
+| JAX jit | bf16 | 1 | bf16attn | 10.23 | 7.0 | 6.95 | 113.8 | 57.8 | 1.6662 | 1.4826 | 4.9055 | 2.0 | 10.198 | 97.8 |
+| JAX jit | bf16 | 11 | bf16attn | 10.23 | 7.1 | 6.95 | 113.8 | 57.8 | 1.6404 | 1.4621 | 4.9037 | 2.0 | 10.199 | 97.5 |
 | JAX jit | bf16 | 1 | devbatch | 12.8 | 6.1 | 9.99 | 91.0 | 46.2 | 1.6795 | 1.5036 | 4.9055 | 3.0 | 12.756 | 96.2 |
 | torch trainer | bf16 | 1 | devbatch | 22.67 | 3.9 | 7.95 | 51.4 | 26.1 | 1.662 | 1.4931 | 4.9055 | 2.0 | 11.065 | 90.8 |
 | JAX jit | bf16 | 1 | excess0 | 13.37 | 7.0 | 9.08 | 87.1 | 44.2 | 1.6342 | 1.4411 | 4.9054 | 2.0 | 13.333 | 98.3 |
 | torch trainer | bf16 | 1 | excess1 | 11.23 | 3.7 | 1.79 | 103.7 | 52.6 | 1.662 | 1.4931 | 4.9055 | 1.0 | 11.027 | 100.0 |
 | torch.compile | bf16 | 1 | excess1 | 42.27 | 10.5 | 17.06 | 27.5 | 14.0 | 1.5966 | 1.3909 | 4.9055 | 5.0 | 41.274 | 99.9 |
+| torch trainer | bf16 | 1 | manual32attn | 15.25 | 15.0 | 1.71 | 76.4 | 38.8 | 1.5899 | 1.3847 | 4.9055 | 1.0 | 15.052 | 100.0 |
+| torch trainer | bf16 | 11 | manual32attn | 15.25 | 15.1 | 1.92 | 76.4 | 38.8 | 1.5955 | 1.3739 | 4.9037 | 1.0 | 15.053 | 100.0 |
 | torch trainer | bf16 | 1 | manualattn | 12.09 | 17.5 | 1.78 | 96.3 | 48.9 | 1.5957 | 1.3715 | 4.9055 | 1.0 | 11.87 | 100.0 |
+| torch trainer | bf16 | 11 | manualattn | 12.09 | 17.8 | 1.88 | 96.3 | 48.9 | 1.6455 | 1.474 | 4.9037 | 1.0 | 11.871 | 100.0 |
 | torch.compile | bf16 | 1 | manualattn | 21.42 | 12.4 | 8.1 | 54.4 | 27.6 | 1.6325 | 1.434 | 4.9055 | 5.0 | 19.784 | 99.8 |
 | JAX jit | bf16 | 1 | splash | 14.39 | 6.1 | 9.78 | 80.9 | 41.1 | 1.637 | 1.4436 | 4.9055 | 2.0 | 14.355 | 97.6 |
 | torch fuse | bf16 | 1 | splash | 31.55 | 7.2 | 18.73 | 36.9 | 18.7 | 1.6905 | 1.5108 | 4.9055 | 154.0 | 25.434 | 84.2 |
@@ -508,8 +513,21 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
   `jax.nn.dot_product_attention` computes logits and softmax in fp32 even for bf16 inputs
   (`preferred_element_type=float32`, `BF16_BF16_F32`), so JAX's step has 18 matmuls with fp32
   output (3 per layer) where the trainer's MATH attention has none; all other matmuls match (111
-  on each side). The two steps do not do the same arithmetic; see the splash attention rows for a
-  comparison with the same kernel on both sides.
+  on each side). The two steps do not do the same arithmetic. In the HLO both compute softmax in
+  fp32 inside fusions; the difference is the dtype the [64, 6, 256, 256] score tensors are stored
+  in between kernels (fp32 in JAX, bf16 in the trainer), so JAX moves twice the bytes through HBM.
+- **With the score precision matched, JAX is faster in both directions** (`variant` bf16attn and
+  manual32attn; two batch orders each, step times within 0.02 ms):
+
+  | Attention scores | JAX jit | SingleTraceTrainer |
+  |---|---:|---:|
+  | bf16 (JAX `ATTN=bf16`; trainer default SDPA) | **10.23 ms** | 11.23 ms |
+  | bf16, written-out attention on both sides | **10.23** | 12.09 |
+  | fp32 (JAX default; trainer `ATTN=manual32`) | **12.69** | 15.25 |
+
+  TorchTPU's fp32 version upcasts q and k to fp32 copies before the matmul, which moves more bytes
+  than JAX's bf16-in, fp32-out matmul, so the fp32 row probably overstates the gap. Losses stay in
+  the band of the default runs.
 - **torch.compile's GPT step is mostly layout copies:** 24 of its 41 ms on the device are `copy`,
   `as_strided_inverse` and `as_strided` (StableHLO has no strided views, so the transposes around
   SDPA become copies). With attention written out the copies drop to 5.8 ms and the step to 21 ms.

@@ -26,9 +26,10 @@ weights and batches on both sides:
 | `torch.compile(backend="tpu")` | 42.3 | 14.0% | 5 | 1.49 |
 | TorchTPU strict eager (default) | 43.5 | 13.6% | 438 | 1.47 |
 
-The two one-program steps don't do the same arithmetic: `jax.nn.dot_product_attention` keeps
-attention logits and softmax in fp32 for bf16 inputs, TorchTPU's attention in the trainer stays in
-bf16 (in fp32 training JAX is faster, 17.5 against 18.6 ms). torch.compile drops to 21.4 ms with
+The two one-program rows don't do the same arithmetic: `jax.nn.dot_product_attention` stores the
+attention scores in fp32 for bf16 inputs, TorchTPU's attention in the trainer stores them in bf16.
+With the score precision matched, JAX is faster both ways: 10.2 against 11.2 ms with bf16 scores,
+12.7 against 15.3 ms with fp32 scores. torch.compile drops to 21.4 ms with
 attention written as matmul + softmax. Times are per step over 997 steps after 3 warmup steps, one
 run per row. All numbers, with the file each comes from: [docs/results.md](docs/results.md).
 
