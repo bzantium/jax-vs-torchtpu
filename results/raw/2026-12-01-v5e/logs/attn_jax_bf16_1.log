@@ -1,0 +1,74 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+step 50 loss 3.2379
+step 100 loss 2.8626
+step 150 loss 2.5969
+step 200 loss 2.5330
+step 250 loss 2.4820
+step 300 loss 2.4302
+step 350 loss 2.3551
+step 400 loss 2.2981
+step 450 loss 2.1879
+step 500 loss 2.0648
+step 550 loss 2.0281
+step 600 loss 1.9286
+step 650 loss 1.8630
+step 700 loss 1.7481
+step 750 loss 1.6739
+step 800 loss 1.6205
+step 850 loss 1.5739
+step 900 loss 1.5251
+step 950 loss 1.5145
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_jax_seed1_bf16attn.json {
+ "_meta": {
+  "git_sha": "5dbee64",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:12:43",
+  "env": {
+   "ATTN": "bf16",
+   "DATA_SEED": "1",
+   "RUN_TAG": "_seed1_bf16attn",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "device_batches": false
+ },
+ "val_loss": 1.6662289023399353,
+ "first_step_ms": 6998.079685001358,
+ "step_ms": 10.22889253560653,
+ "dispatch_ms_per_step": 6.951788696083492,
+ "tokens_per_s": 1601737.4259205176,
+ "tflops": 113.84155264849028,
+ "mfu": 0.5778759017689862,
+ "attn": "bf16",
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_jax_seed1_bf16attn",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 10.19801275,
+  "step_span_ms": 10.422251749999997,
+  "busy_pct": 97.84845918733446,
+  "gaps_in_step_ms": 0.22423899999999847,
+  "gap_between_ms": 0.5464268750000001,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    10.1972
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ },
+ "loss@0,100,500,last": [
+  4.905507564544678,
+  2.862560987472534,
+  2.0648131370544434,
+  1.4474639892578125
+ ]
+}
