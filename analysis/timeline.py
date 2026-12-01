@@ -24,6 +24,8 @@ def main(bench, shown=2, steps=5, out=None):
         if not f:
             continue
         mods = trace_stats.device_modules(trace_stats.load(f))
+        if not mods:   # e.g. a host-only trace
+            continue
         groups, uneven = trace_stats.split_steps(mods, steps)
         groups = groups[:shown]
         t0 = groups[0][0]["ts"]

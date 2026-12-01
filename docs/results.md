@@ -68,6 +68,11 @@ Source: `results/chain.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_c
 | const | large | torch.compile | 462.4 | 0.394 | 0.12 | 1.0 | 0.102 |
 <!-- /AUTO:chain -->
 
+- **torch.compile's large-chain rows were compiled after the small shape** in the same process, so
+  Dynamo recompiled for 4096x4096 (and may have marked the shape dynamic); JAX jits each shape
+  fresh. The large program's device time (0.71 ms) is the same as JAX's with excess precision off,
+  which suggests the same program. `bench_torch.py` now resets Dynamo and compiles per shape; these
+  rows haven't been rerun.
 - **Per-op dispatch costs the same on both sides.** Op by op, the large chain takes 13.5 ms in JAX
   eager and 13.7 ms in torch strict: 128 programs of ~0.1 ms of device work each. JAX's
   `disable_jit` mode is slower (15.0 ms; 36 ms with constant scalars) because it also unrolls JAX's
@@ -154,7 +159,7 @@ Source: `results/matmul.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_
 4096x4096 fp32 inputs; error = max|C - C_f64| / max|C_f64|. JAX `precision=` per call; torch
 `torch.set_float32_matmul_precision`. 3 runs.
 
-Source: `results/precision.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_precision.json, bench/rep2, bench/rep3, bench/precision_per_process).
+Source: `results/precision.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_precision.json, bench/rep2, bench/rep3). The earlier one-setting-per-process torch.compile runs below are only in `bench/precision_per_process/` (raw JSON), not in the table.
 
 <!-- AUTO:precision -->
 | framework | precision | ms_median | ms_min | ms_max | rel_max_err | runs |
@@ -722,10 +727,14 @@ Source: `results/parity.tsv`, built from `results/raw/2026-12-01-v5e/` (parity/p
 | torch trainer | 0.00e+00 | 6.44e-06 | 3.82e-06 | l2_wo | 5.63e-07 | 3.57e-07 |
 <!-- /AUTO:parity -->
 
-- In fp32 with "highest" precision, the step-0 loss of every TorchTPU mode equals JAX's exactly.
-  Gradients agree to under 7.7e-6 relative (worst: an RMSNorm gain), and all three AdamW
-  implementations agree to under 6e-7 after 3 steps. The frameworks compute the same math, so the
-  bf16 differences above are rounding.
+- In fp32 with "highest" precision, the step-0 loss of strict eager, torch.compile and the trainer
+  equals JAX's exactly. Gradients agree to under 7.7e-6 relative (worst: an RMSNorm gain), and all
+  three AdamW implementations agree to under 6e-7 after 3 steps. The frameworks compute the same
+  math, so the bf16 differences above are rounding.
+- **The "torch fuse" row is not DeferAndFuse.** `parity_torch.py` imported torch, which autoloads
+  torch_tpu and fixes the eager mode, before `train_torch` set `TORCH_TPU_DEFER_AND_FUSE=1`; its
+  numbers are identical to strict eager's. The script now imports `train_torch` first, but the fuse
+  parity hasn't been rerun. DeferAndFuse's bf16 GPT losses land inside the band of the other modes.
 
 ## XLA allow_excess_precision
 

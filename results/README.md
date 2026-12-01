@@ -17,6 +17,9 @@ file here. Rebuild the TSVs (and the tables in docs/results.md) from raw JSON wi
 | `fuse_probe.tsv` | DeferAndFuse graph splits: fan-out cases and the E6 block |
 | `mlp.tsv` | MLP fwd/train sweep over token counts: latency, throughput, roofline, memory, trace, error |
 | `train.tsv` | char-level GPT training runs: step time, MFU, losses, trace statistics |
+| `train_scale.tsv` | the GPT at seq 1024 (`scripts/run_scale.sh`): JAX attention variants, the trainer, ReLU |
+| `mlp_relu.tsv` | MLP train step with ReLU instead of GELU, JAX jit and the trainer (`run_scale.sh`) |
+| `timeline_block.json` | XLA-program timeline of the E6 block step per mode, from `analysis/timeline.py` (for the figure) |
 | `train_losses.json` | loss per step for every training run (for the plots) |
 | `parity.tsv` | step-0 gradient and AdamW parity of each TorchTPU mode against JAX |
 | `excess_precision.tsv` | chain, MLP forward and block step with XLA `allow_excess_precision` flipped on each side |

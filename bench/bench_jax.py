@@ -281,6 +281,8 @@ EXPS = {"chain": exp_chain, "matmul": exp_matmul, "precision": exp_precision, "f
 
 if __name__ == "__main__":
     print("jax", jax.__version__, jax.devices(), "eager", EAGER_STYLE, flush=True)
+    if len(sys.argv) < 2 or any(n not in EXPS and n != "all" for n in sys.argv[1:]):
+        sys.exit(f"usage: python bench_jax.py all | {' '.join(EXPS)}")
     names = list(EXPS) if sys.argv[1] == "all" else sys.argv[1:]
     for n in names:
         print("==", n, flush=True)

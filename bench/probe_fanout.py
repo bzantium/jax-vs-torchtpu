@@ -100,8 +100,13 @@ def main():
                n_input_used_twice, o_matmul_out_reused]:
         ms = timeit(fn, sync, warmup=3, iters=5)
         d = os.path.join(OUT, f"trace_fanout_{fn.__name__}_detect{DETECT}")
-        profile(fn, d, n=3)
-        seq = module_sequence(d, 3)
+        try:
+            profile(fn, d, n=3)
+            seq = module_sequence(d, 3)
+        except Exception as e:  # noqa: BLE001  (no trace written: record and go on)
+            res[fn.__name__] = {"ms": ms, "error": repr(e)[:300]}
+            print(f"{fn.__name__:30} {ms:6.2f}ms profile failed: {e!r}", flush=True)
+            continue
         res[fn.__name__] = {"ms": ms, "modules": len(seq), "device_ms": sum(s["ms"] for s in seq),
                             "sequence": [s["module"].replace("tt_jit_", "") for s in seq]}
         print(f"{fn.__name__:30} {ms:6.2f}ms modules={len(seq)}: " + " | ".join(res[fn.__name__]["sequence"]), flush=True)
