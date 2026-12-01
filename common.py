@@ -11,7 +11,7 @@ CHAIN_STEPS = 64            # each step is a mul and an add -> 128 ops
 CHAIN_SHAPES = {"small": (8, 128), "large": (4096, 4096)}
 
 # E2: square bf16 matmuls, aligned and not aligned to the 128x128 MXU.
-MATMUL_SIZES = [1024, 2048, 4096, 8192, 1000, 2000, 4000, 4100, 8000, 8200]
+MATMUL_SIZES = [int(n) for n in os.environ.get("MATMUL_SIZES", "1024,2048,4096,8192,1000,2000,4000,4100,8000,8200").split(",")]
 
 # E4: one MLP block over sequences of changing length.
 RECOMPILE_LENGTHS = [64 + 8 * i for i in range(24)]   # 24 distinct shapes

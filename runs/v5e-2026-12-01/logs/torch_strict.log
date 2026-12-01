@@ -1,0 +1,134 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796119981.627271    2021 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796119982.515637    2021 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796119982.518601    2021 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796119982.531029    2021 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796119983.177811    2021 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796119983.190583    2195 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796119983.190598    2195 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796119983.190602    2195 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+/content/bench/bench_torch.py:79: UserWarning: <TorchTpu/Performance/> TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:70.)
+  out[0] = a @ b
+/content/bench/bench_torch.py:152: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  loss = m(x).float().pow(2).mean()
+USDT:2026-12-01 10:13:21 2021:2021 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796120001.428858    2021 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796120001.428870    2021 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796120001.435523    2021 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796120001.463149    2021 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796120001.516847    2021 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796120001.516883    2021 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796120001.518225    2021 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_10_13_21/c632dda23c9a.xplane.pb
+I0000 00:00:1796120001.518234    2021 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 10:13:21 2021:2021 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 10:13:21.517359996 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+torch 2.14.1+cpu torch_tpu ? mode strict
+== chain
+saved results/torch_strict_chain.json
+{
+ "small": {
+  "first_ms": 335.81859599999575,
+  "ms": 6.744795999992448
+ },
+ "large": {
+  "first_ms": 73.67504799998414,
+  "ms": 13.828876499999865
+ }
+}
+== matmul
+saved results/torch_strict_matmul.json
+{
+ "1024": {
+  "ms": 0.3359250000158909,
+  "tflops": 6.392747333179768
+ },
+ "2048": {
+  "ms": 0.4518300000029285,
+  "tflops": 38.022860774823826
+ },
+ "4096": {
+  "ms": 1.169344999993882,
+  "tflops": 117.53499050555574
+ },
+ "8192": {
+  "ms": 7.017376000007403,
+  "tflops": 156.68415484289855
+ },
+ "1000": {
+  "ms": 0.3558499999911646,
+  "tflops": 5.620345651397099
+ },
+ "2000": {
+  "ms": 0.4448099999905253,
+  "tflops": 35.970414334976304
+ },
+ "4000": {
+  "ms": 1.1464050000000725,
+  "tflops": 111.6533860197678
+ },
+ "4100": {
+  "ms": 1.2850259999908076,
+  "tflops": 107.26786851082083
+ },
+ "8000": {
+  "ms": 6.867520499994839,
+  "tflops": 149.10767284943228
+ },
+ "8200": {
+  "ms": 7.57269599998267,
+  "tflops": 145.6200011201458
+ }
+}
+== precision
+saved results/torch_strict_precision.json
+{
+ "medium": {
+  "ms": 1.9852450000144017,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.762000500013073,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 5.083775999992213,
+  "rel_max_err": 6.528471159789146e-07
+ }
+}
+== fusion
+saved results/torch_strict_fusion.json
+{
+ "first_ms": 473.63157099999853,
+ "ms": 0.9961549999957242
+}
+== recompile
+saved results/torch_strict_recompile.json
+{
+ "shapes": 24,
+ "first_pass_ms": 7031.766293999965,
+ "second_pass_ms": 18.42446200004133
+}
+== block
+saved results/torch_strict_block.json
+{
+ "first_ms": 829.798439000001,
+ "step_ms": 5.161871000012752,
+ "trace": "results/trace_torch_strict_block",
+ "trace_ok": true
+}
+== sync
+saved results/torch_strict_sync.json
+{
+ "10_steps_no_read_ms": 134.93802450003045,
+ "10_steps_read_each_ms": 140.83928499997
+}
+I0000 00:00:1796120006.278275    2021 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796120006.278541    2021 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=41758
+num_cache_hits=41411 {99.1%}
+num_compilations=347
+peak_compilation_memory_bytes=unknown
+

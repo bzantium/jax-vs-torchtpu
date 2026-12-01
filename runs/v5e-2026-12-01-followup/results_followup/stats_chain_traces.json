@@ -1,0 +1,119 @@
+{
+ "trace_jax_eager_chain": {
+  "modules_per_step": 256.0,
+  "unique_modules": 3,
+  "device_ms_per_step": 13.215943568666647,
+  "span_ms_per_step": 55.71425374999999,
+  "busy_pct": 23.72093796314493,
+  "gaps_per_step": 255.66666666666666,
+  "gap_ms_per_step": 42.498310181333345,
+  "host_ops_per_step": null,
+  "top_modules": [
+   [
+    "jit_add",
+    64,
+    6.575
+   ],
+   [
+    "jit_mul",
+    64,
+    6.563
+   ],
+   [
+    "jit_stage",
+    128,
+    0.078
+   ]
+  ]
+ },
+ "trace_jax_jit_chain": {
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.10253416666666636,
+  "span_ms_per_step": 0.3095033333333331,
+  "busy_pct": 33.128614662200654,
+  "gaps_per_step": 0.6666666666666666,
+  "gap_ms_per_step": 0.20696916666666676,
+  "host_ops_per_step": null,
+  "top_modules": [
+   [
+    "jit_chain",
+    1,
+    0.103
+   ]
+  ]
+ },
+ "trace_torch_strict_chain": {
+  "modules_per_step": 128.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 13.3394013671875,
+  "span_ms_per_step": 13.812114583333333,
+  "busy_pct": 96.57754637572843,
+  "gaps_per_step": 127.66666666666667,
+  "gap_ms_per_step": 0.47271321614583334,
+  "host_ops_per_step": 5944.666666666667,
+  "top_modules": [
+   [
+    "tt_jit_add",
+    64,
+    6.671
+   ],
+   [
+    "tt_jit_mul",
+    64,
+    6.668
+   ]
+  ]
+ },
+ "trace_torch_fuse_chain": {
+  "modules_per_step": 64.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 10.027910807291667,
+  "span_ms_per_step": 10.462790039062499,
+  "busy_pct": 95.84356342670334,
+  "gaps_per_step": 63.666666666666664,
+  "gap_ms_per_step": 0.4348792317708334,
+  "host_ops_per_step": 4675.0,
+  "top_modules": [
+   [
+    "tt_jit_add",
+    64,
+    10.028
+   ]
+  ]
+ },
+ "fuse_norepeat/trace_torch_fuse_chain": {
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.7116396484375,
+  "span_ms_per_step": 2.5618004557291667,
+  "busy_pct": 27.77888679213876,
+  "gaps_per_step": 0.6666666666666666,
+  "gap_ms_per_step": 1.8501608072916669,
+  "host_ops_per_step": 1511.0,
+  "top_modules": [
+   [
+    "tt_jit_add",
+    1,
+    0.712
+   ]
+  ]
+ },
+ "trace_torch_compile_chain": {
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.10219140625,
+  "span_ms_per_step": 0.38968782552083336,
+  "busy_pct": 26.22391554404275,
+  "gaps_per_step": 0.6666666666666666,
+  "gap_ms_per_step": 0.2874964192708333,
+  "host_ops_per_step": 551.0,
+  "top_modules": [
+   [
+    "tt_jit_bench_torch_L38C0_chain_add",
+    1,
+    0.102
+   ]
+  ]
+ }
+}

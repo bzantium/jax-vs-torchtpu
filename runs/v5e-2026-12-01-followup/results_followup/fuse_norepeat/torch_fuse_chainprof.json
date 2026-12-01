@@ -1,0 +1,5 @@
+{
+ "calls": 3,
+ "trace": "results_followup/fuse_norepeat/trace_torch_fuse_chain",
+ "trace_ok": true
+}

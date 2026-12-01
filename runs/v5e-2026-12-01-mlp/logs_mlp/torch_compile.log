@@ -1,0 +1,73 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796122807.080114   41222 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796122807.978071   41222 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796122807.981044   41222 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode compile
+I0000 00:00:1796122808.101885   41222 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796122808.861326   41222 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796122809.204555   41222 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796122809.204585   41222 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796122809.204588   41222 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+compile fwd 256 {'ms': 0.306, 'p10': 0.285, 'p90': 0.409, 'host_ms': 0.123, 'first_ms': 1133.556, 'tflops': 14.013, 'pct_peak_flops': 7.113, 'min_gbps': 58.16, 'pct_peak_bw': 7.101, 'intensity': 240.941, 'ridge': 240.537, 'roofline_ms': 0.022, 'pct_of_roofline': 7.113}
+USDT:2026-12-01 11:00:10 41222:41222 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796122810.257914   41222 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796122810.257926   41222 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796122810.267560   41222 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796122810.270798   41222 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796122810.300926   41222 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796122810.300952   41222 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796122810.301331   41222 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_10/c632dda23c9a.xplane.pb
+I0000 00:00:1796122810.301338   41222 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 11:00:10 41222:41222 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 11:00:10.293516622 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+compile fwd 1024 {'ms': 0.455, 'p10': 0.441, 'p90': 0.48, 'host_ms': 0.121, 'first_ms': 105.648, 'tflops': 37.777, 'pct_peak_flops': 19.176, 'min_gbps': 46.115, 'pct_peak_bw': 5.631, 'intensity': 819.2, 'ridge': 240.537, 'roofline_ms': 0.087, 'pct_of_roofline': 19.176, 'rel_err_vs_f64': 0.004}
+compile fwd 4096 {'ms': 0.8, 'p10': 0.79, 'p90': 0.815, 'host_ms': 0.128, 'first_ms': 2523.797, 'tflops': 85.895, 'pct_peak_flops': 43.601, 'min_gbps': 41.941, 'pct_peak_bw': 5.121, 'intensity': 2048.0, 'ridge': 240.537, 'roofline_ms': 0.349, 'pct_of_roofline': 43.601}
+USDT:2026-12-01 11:00:15 41222:41222 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796122815.518237   41222 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796122815.518249   41222 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796122815.525326   41222 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796122815.536065   41222 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796122815.561687   41222 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796122815.561714   41222 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796122815.562041   41222 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_15/c632dda23c9a.xplane.pb
+I0000 00:00:1796122815.562048   41222 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 11:00:15 41222:41222 SyncActivityProfilerHandler.cpp:46] profiler_stop
+compile fwd 16384 {'ms': 2.036, 'p10': 2.025, 'p90': 2.075, 'host_ms': 0.128, 'first_ms': 1680.803, 'tflops': 135.004, 'pct_peak_flops': 68.53, 'min_gbps': 41.2, 'pct_peak_bw': 5.031, 'intensity': 3276.8, 'ridge': 240.537, 'roofline_ms': 1.395, 'pct_of_roofline': 68.53}
+compile fwd 65536 {'ms': 7.15, 'p10': 7.049, 'p90': 7.252, 'host_ms': 0.152, 'first_ms': 1676.679, 'tflops': 153.783, 'pct_peak_flops': 78.063, 'min_gbps': 39.891, 'pct_peak_bw': 4.871, 'intensity': 3855.059, 'ridge': 240.537, 'roofline_ms': 5.581, 'pct_of_roofline': 78.063}
+W1201 11:00:18.853000 41222 torch/_logging/_internal.py:1394] [2/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+compile train 256 {'ms': 1.224, 'p10': 1.179, 'p90': 1.283, 'host_ms': 0.992, 'first_ms': 1989.675, 'tflops': 10.525, 'pct_peak_flops': 5.343, 'min_gbps': 45.396, 'pct_peak_bw': 5.543, 'intensity': 231.849, 'ridge': 240.537, 'roofline_ms': 0.068, 'pct_of_roofline': 5.543}
+USDT:2026-12-01 11:00:23 41222:41222 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796122823.789206   41222 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796122823.789218   41222 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796122823.795529   41222 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796122823.802957   41222 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796122823.838568   41222 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796122823.838590   41222 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796122823.839230   41222 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_23/c632dda23c9a.xplane.pb
+I0000 00:00:1796122823.839238   41222 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 11:00:23 41222:41222 SyncActivityProfilerHandler.cpp:46] profiler_stop
+compile train 1024 {'ms': 1.208, 'p10': 1.163, 'p90': 1.277, 'host_ms': 0.902, 'first_ms': 3026.732, 'tflops': 42.656, 'pct_peak_flops': 21.653, 'min_gbps': 59.014, 'pct_peak_bw': 7.206, 'intensity': 722.824, 'ridge': 240.537, 'roofline_ms': 0.262, 'pct_of_roofline': 21.653}
+compile train 4096 {'ms': 2.368, 'p10': 2.34, 'p90': 2.392, 'host_ms': 0.923, 'first_ms': 3183.128, 'tflops': 87.071, 'pct_peak_flops': 44.198, 'min_gbps': 56.687, 'pct_peak_bw': 6.921, 'intensity': 1536.0, 'ridge': 240.537, 'roofline_ms': 1.046, 'pct_of_roofline': 44.198}
+USDT:2026-12-01 11:00:31 41222:41222 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796122831.299382   41222 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796122831.299393   41222 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796122831.305156   41222 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796122831.341047   41222 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796122831.376309   41222 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796122831.376339   41222 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796122831.376986   41222 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_31/c632dda23c9a.xplane.pb
+I0000 00:00:1796122831.376995   41222 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 11:00:31 41222:41222 SyncActivityProfilerHandler.cpp:46] profiler_stop
+compile train 16384 {'ms': 6.972, 'p10': 6.932, 'p90': 7.106, 'host_ms': 1.05, 'first_ms': 3504.463, 'tflops': 118.271, 'pct_peak_flops': 60.036, 'min_gbps': 55.343, 'pct_peak_bw': 6.757, 'intensity': 2137.043, 'ridge': 240.537, 'roofline_ms': 4.186, 'pct_of_roofline': 60.036}
+compile train 65536 {'ms': 26.347, 'p10': 26.285, 'p90': 26.577, 'host_ms': 1.128, 'first_ms': 3218.385, 'tflops': 125.194, 'pct_peak_flops': 63.55, 'min_gbps': 52.852, 'pct_peak_bw': 6.453, 'intensity': 2368.771, 'ridge': 240.537, 'roofline_ms': 16.744, 'pct_of_roofline': 63.55}
+saved results_mlp/mlp_torch_compile.json
+I0000 00:00:1796122837.279321   41222 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796122837.279368   41222 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=145
+num_cache_hits=125 {86.2%}
+num_compilations=20
+peak_compilation_memory_bytes=unknown
+

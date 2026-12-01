@@ -10,10 +10,19 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from common import (BLOCK, CHAIN_SHAPES, CHAIN_STEPS, D_MODEL, MATMUL_SIZES,
+from common import (BLOCK, CHAIN_SHAPES, CHAIN_STEPS, D_MODEL, MATMUL_SIZES, OUT,
                     RECOMPILE_LENGTHS, first_call, save, timeit)
 
 KEY = jax.random.PRNGKey(0)
+
+# How "eager" runs: plain = call the function without jit (each primitive dispatched on its own,
+# JAX's normal op-by-op mode); disable_jit = also inline every inner @jit (a debugging mode).
+EAGER_STYLE = os.environ.get("EAGER_STYLE", "disable_jit")
+
+
+def eager_ctx():
+    import contextlib
+    return jax.disable_jit() if EAGER_STYLE == "disable_jit" else contextlib.nullcontext()
 
 
 def sync_on(holder):
@@ -33,7 +42,7 @@ def exp_chain():
         out = [x]
         jitted = jax.jit(chain)
         def eager():
-            with jax.disable_jit():
+            with eager_ctx():
                 out[0] = chain(x)
         def run_jit():
             out[0] = jitted(x)
@@ -42,7 +51,7 @@ def exp_chain():
             "jit_first_ms": first_call(run_jit, sync_on(out)),
             "jit_ms": timeit(run_jit, sync_on(out)),
         }
-    save("jax_chain", res)
+    save("jax_chain" + ("" if EAGER_STYLE == "disable_jit" else "_" + EAGER_STYLE), res)
 
 
 def exp_matmul():
@@ -113,11 +122,11 @@ def exp_fusion():
     def run_jit():
         out[0] = f(params, x)
     def run_eager():
-        with jax.disable_jit():
+        with eager_ctx():
             out[0] = mlp_block(params, x)
     res["jit_ms"] = timeit(run_jit, sync_on(out))
     res["eager_ms"] = timeit(run_eager, sync_on(out), warmup=2, iters=10)
-    save("jax_fusion", res)
+    save("jax_fusion" + ("" if EAGER_STYLE == "disable_jit" else "_" + EAGER_STYLE), res)
 
 
 def exp_recompile():
@@ -182,7 +191,7 @@ def exp_block():
     sync = lambda: jax.block_until_ready(state[1])
     first = first_call(run, sync)
     ms = timeit(run, sync, iters=20)
-    trace_dir = "results/trace_jax_block"
+    trace_dir = os.path.join(OUT, "trace_jax_block")
     with jax.profiler.trace(trace_dir):
         for _ in range(5):
             run()
@@ -206,12 +215,35 @@ def exp_sync():
                       "10_steps_read_each_ms": timeit(read, sync_on(out), iters=10)})
 
 
+def exp_chainprof():
+    """Profile 3 calls of the large chain, eager and jit."""
+    x = jnp.ones(CHAIN_SHAPES["large"], jnp.bfloat16)
+    out = [x]
+    jitted = jax.jit(chain)
+    runs = {"jit": lambda: out.__setitem__(0, jitted(x))}
+    def eager():
+        with eager_ctx():
+            out[0] = chain(x)
+    runs["eager"] = eager
+    res = {}
+    for name, run in runs.items():
+        timeit(run, sync_on(out), warmup=3, iters=3)
+        d = os.path.join(OUT, f"trace_jax_{name}_chain")
+        with jax.profiler.trace(d):
+            for _ in range(3):
+                run()
+                jax.block_until_ready(out[0])
+        res[name] = d
+    save("jax_chainprof", res)
+
+
 EXPS = {"chain": exp_chain, "matmul": exp_matmul, "precision": exp_precision, "fusion": exp_fusion,
-        "recompile": exp_recompile, "block": exp_block, "sync": exp_sync}
+        "recompile": exp_recompile, "block": exp_block, "sync": exp_sync,
+        "chainprof": exp_chainprof}
 
 if __name__ == "__main__":
     print("jax", jax.__version__, jax.devices())
-    names = list(EXPS) if sys.argv[1] == "all" else sys.argv[1:]
+    names = list(EXPS)[:7] if sys.argv[1] == "all" else sys.argv[1:]
     for n in names:
         print("==", n)
         EXPS[n]()
