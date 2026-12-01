@@ -190,7 +190,7 @@ Source: `results/precision.tsv`, built from `results/raw/2026-12-01-v5e/` (bench
 
 2048x1024 bf16, RMSNorm (fp32) -> Linear 1024->4096 -> tanh GELU -> Linear -> residual.
 
-Source: `results/fusion.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_fusion.json, bench/layout_in_out, bench/layout_out_in).
+Source: `results/fusion.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_fusion.json, and layout/in_out, layout/out_in from `scripts/run_layout.sh`).
 
 <!-- AUTO:fusion -->
 | framework | first_ms | ms | ms_pipe | modules_per_call | device_ms |
@@ -200,10 +200,10 @@ Source: `results/fusion.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_
 | torch strict | 355.3 | 1.14 | 0.622 | 12.0 | 0.465 |
 | torch fuse | 5219.2 | 0.82 | 0.345 | 1.0 | 0.306 |
 | torch.compile | 4681.3 | 0.616 | 0.299 | 1.0 | 0.282 |
-| JAX jit, weights (out, in) | 2407.3 | 0.431 | 0.22 | 1.0 | 0.212 |
-| torch strict, weights (in, out) | 645.8 | 1.11 | 0.887 | 14.0 | 0.474 |
-| torch fuse, weights (in, out) | 2689.9 | 0.75 | 0.303 | 1.0 | 0.219 |
-| torch.compile, weights (in, out) | 2736.6 | 0.569 | 0.253 | 1.0 | 0.235 |
+| JAX jit, weights (out, in) | 2398.0 | 0.408 | 0.22 | 1.0 | 0.212 |
+| torch strict, weights (in, out) | 654.8 | 0.968 | 0.664 | 14.0 | 0.474 |
+| torch fuse, weights (in, out) | 2662.9 | 0.724 | 0.27 | 1.0 | 0.219 |
+| torch.compile, weights (in, out) | 2705.9 | 0.559 | 0.253 | 1.0 | 0.235 |
 <!-- /AUTO:fusion -->
 
 - DeferAndFuse and torch.compile both reduce the forward pass to one program; strict eager runs 12.
@@ -224,15 +224,20 @@ Source: `results/fusion.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_
   `0.5 x (1 + tanh(u))`; TorchTPU lowers `F.gelu(approximate="tanh")` as `x / (1 + exp(-2u))`, an
   exponential and a divide. Device ms of the MLP forward (2048 tokens, one program each):
 
-  | Activation | Framework | (out, in) | (in, out) |
-  |---|---|---:|---:|
-  | GELU, tanh form | JAX jit | 0.212 | 0.202 |
-  | GELU, exp/divide form (`ACT=gelu_sigmoid`) | JAX jit | 0.284 | 0.237 |
-  | GELU (TorchTPU's lowering) | torch.compile | 0.282 | 0.235 |
-  | GELU (TorchTPU's lowering) | torch fuse | 0.306 | 0.219 |
-  | ReLU (`ACT=relu`) | JAX jit | 0.193 | 0.192 |
-  | ReLU | torch.compile | 0.191 | 0.190 |
-  | ReLU | torch fuse | 0.215 | 0.214 |
+  (`results/layout.tsv`; the GELU rows' (out, in) side for TorchTPU and (in, out) side for JAX
+  are the default E4 runs):
+
+<!-- AUTO:layout -->
+| activation | framework | device_ms_out_in | device_ms_in_out |
+|---|---|---|---|
+| gelu (tanh form in JAX) | JAX jit | 0.212 | 0.202 |
+| gelu (tanh form in JAX) | torch fuse | 0.306 | 0.219 |
+| gelu (tanh form in JAX) | torch.compile | 0.282 | 0.235 |
+| gelu_sigmoid (exp/divide form) | JAX jit | 0.284 | 0.237 |
+| relu | JAX jit | 0.193 | 0.192 |
+| relu | torch fuse | 0.215 | 0.214 |
+| relu | torch.compile | 0.191 | 0.19 |
+<!-- /AUTO:layout -->
 
   JAX with the exp/divide GELU matches torch.compile to 2 us in both layouts, and with ReLU the
   layout makes no difference on any side. The (out, in) layout costs 1 us with ReLU, 10 us with
@@ -358,6 +363,9 @@ Source: `results/fuse_probe.tsv`, built from `results/raw/2026-12-01-v5e/` (prob
 | m_two_outputs_no_fanout | default | 1 | 0.719 | sum |
 | n_input_used_twice | default | 1 | 0.796 | sum |
 | o_matmul_out_reused | default | 3 | 1.034 | mm | sum | sum |
+| p_diamond_one_output | default | 1 | 0.616 | sum |
+| r_kept_and_consumed | default | 1 | 0.769 | sum |
+| t_two_branches_summed | default | 1 | 0.686 | add |
 | block_sdpa_fwd | 0 | 1 | 1.763 | add |
 | block_sdpa_step | 0 | 24 | 5.703 | to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_ |
 | block_manual_fwd | 0 | 1 | 2.002 | add |

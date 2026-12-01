@@ -21,6 +21,9 @@ l_fanout_matmul	default	3	1.143	mm | sum | sum
 m_two_outputs_no_fanout	default	1	0.719	sum
 n_input_used_twice	default	1	0.796	sum
 o_matmul_out_reused	default	3	1.034	mm | sum | sum
+p_diamond_one_output	default	1	0.616	sum
+r_kept_and_consumed	default	1	0.769	sum
+t_two_branches_summed	default	1	0.686	add
 block_sdpa_fwd	0	1	1.763	add
 block_sdpa_step	0	24	5.703	to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_
 block_manual_fwd	0	1	2.002	add

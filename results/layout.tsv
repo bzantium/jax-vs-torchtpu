@@ -1,0 +1,8 @@
+activation	framework	device_ms_out_in	device_ms_in_out
+gelu (tanh form in JAX)	JAX jit	0.212	0.202
+gelu (tanh form in JAX)	torch fuse	0.306	0.219
+gelu (tanh form in JAX)	torch.compile	0.282	0.235
+gelu_sigmoid (exp/divide form)	JAX jit	0.284	0.237
+relu	JAX jit	0.193	0.192
+relu	torch fuse	0.215	0.214
+relu	torch.compile	0.191	0.19

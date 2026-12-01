@@ -4,7 +4,7 @@ JAX eager		1.728	1.567	21.0	0.899
 torch strict	355.3	1.14	0.622	12.0	0.465
 torch fuse	5219.2	0.82	0.345	1.0	0.306
 torch.compile	4681.3	0.616	0.299	1.0	0.282
-JAX jit, weights (out, in)	2407.3	0.431	0.22	1.0	0.212
-torch strict, weights (in, out)	645.8	1.11	0.887	14.0	0.474
-torch fuse, weights (in, out)	2689.9	0.75	0.303	1.0	0.219
-torch.compile, weights (in, out)	2736.6	0.569	0.253	1.0	0.235
+JAX jit, weights (out, in)	2398.0	0.408	0.22	1.0	0.212
+torch strict, weights (in, out)	654.8	0.968	0.664	14.0	0.474
+torch fuse, weights (in, out)	2662.9	0.724	0.27	1.0	0.219
+torch.compile, weights (in, out)	2705.9	0.559	0.253	1.0	0.235

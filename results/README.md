@@ -10,6 +10,7 @@ file here. Rebuild the TSVs (and the tables in docs/results.md) from raw JSON wi
 | `matmul.tsv` | E2: bf16 matmul TFLOP/s, median/min/max over 3 runs, plus queued-calls throughput |
 | `precision.tsv` | E3: fp32 matmul time and error per precision setting |
 | `fusion.tsv` | E4: MLP forward, programs per call and device time |
+| `layout.tsv` | E4 follow-up: MLP forward device time by activation (GELU forms, ReLU) and weight layout |
 | `recompile.tsv` | E5: 24 sequence lengths, first and cached pass |
 | `block.tsv` | E6: transformer-block train step, timing and trace statistics |
 | `sync.tsv` | E7: a host read every step |
