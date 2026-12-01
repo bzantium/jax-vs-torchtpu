@@ -24,7 +24,9 @@ from train_common import CFG, OUT, TAG, batches, init_params, load_data, report
 
 DEV = torch.device("tpu")
 ATTN = os.environ.get("ATTN", "sdpa")   # sdpa: F.scaled_dot_product_attention; manual: matmul + softmax;
-                                        # splash: torch.tpu.ops.splash_sdpa (Pallas splash kernel)
+                                        # splash: torch.tpu.ops.splash_sdpa (Pallas splash kernel);
+                                        # manual32: manual with fp32 scores and softmax, like
+                                        # jax.nn.dot_product_attention
 H, L = CFG["heads"], CFG["layers"]
 
 
@@ -50,7 +52,11 @@ class GPT(torch.nn.Module):
         for l in range(L):
             q, k, v = (rms(x, p[f"l{l}_g1"]) @ p[f"l{l}_wqkv"]).chunk(3, -1)
             q, k, v = (t.reshape(B, T, H, d // H).transpose(1, 2) for t in (q, k, v))
-            if ATTN == "manual":
+            if ATTN == "manual32":
+                s = (q.float() @ k.float().transpose(-1, -2)) * (q.shape[-1] ** -0.5)
+                s = s.masked_fill(~torch.ones(T, T, dtype=torch.bool, device=s.device).tril(), float("-inf"))
+                a = s.softmax(-1).to(v.dtype) @ v
+            elif ATTN == "manual":
                 s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
                 s = s.masked_fill(~torch.ones(T, T, dtype=torch.bool, device=s.device).tril(), float("-inf"))
                 a = s.softmax(-1) @ v
