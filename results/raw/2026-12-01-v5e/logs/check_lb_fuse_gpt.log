@@ -1,0 +1,138 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796132920.868002  211626 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 13:48:41.738243655 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796132921.749627  211626 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796132921.752509  211626 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796132921.760697  211626 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796132922.509083  211626 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu mode fuse attn sdpa
+/content/jvt/bench/train_torch.py:73: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  return F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), tgt.reshape(-1).long())
+I0000 00:00:1796132922.859776  211817 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796132922.859811  211817 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796132922.859815  211817 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+step 50 loss 3.2983
+step 100 loss 2.8841
+step 150 loss 2.6332
+step 200 loss 2.5513
+step 250 loss 2.4898
+step 300 loss 2.4213
+step 350 loss 2.3690
+step 400 loss 2.2697
+step 450 loss 2.1697
+step 500 loss 2.0348
+step 550 loss 1.9195
+step 600 loss 1.8203
+step 650 loss 1.7421
+step 700 loss 1.6304
+step 750 loss 1.5630
+step 800 loss 1.5188
+step 850 loss 1.4881
+step 900 loss 1.4407
+step 950 loss 1.4236
+USDT:2026-12-01 13:49:22 211626:211626 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796132962.625722  211626 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796132962.625733  211626 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796132962.633848  211626 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796132962.835160  211626 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796132963.120050  211626 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796132963.120086  211626 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796132963.136606  211626 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_13_49_23/c632dda23c9a.xplane.pb
+I0000 00:00:1796132963.136628  211626 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 13:49:23 211626:211626 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 13:49:23.241358668 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: Wait for donation holds This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_torch_fuse_seed1_lbon.json {
+ "_meta": {
+  "git_sha": "6a8850c",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:49:28",
+  "env": {
+   "MODE": "fuse",
+   "RUN_TAG": "_seed1_lbon",
+   "LIBTPU_INIT_ARGS": "--xla_tpu_use_enhanced_launch_barrier=true",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_d5q2jb1p"
+  },
+  "device_batches": false
+ },
+ "val_loss": 1.6030113875865937,
+ "first_step_ms": 6323.7807229998,
+ "step_ms": 32.51434209227758,
+ "dispatch_ms_per_step": 16.912303409252534,
+ "tokens_per_s": 503900.70798607153,
+ "tflops": 35.81413410805479,
+ "mfu": 0.18179763506626798,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "False",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 154.0,
+  "unique_modules": 16,
+  "device_ms_per_step": 26.294363281250003,
+  "step_span_ms": 30.05230234375,
+  "busy_pct": 87.49533723068795,
+  "gaps_in_step_ms": 3.7579390625,
+  "gap_between_ms": 7.45226416015625,
+  "top_modules": [
+   [
+    "tt_jit_add",
+    21.0,
+    9.9998
+   ],
+   [
+    "tt_jit_cat",
+    6.0,
+    7.2553
+   ],
+   [
+    "tt_jit_mm",
+    38.0,
+    4.4376
+   ],
+   [
+    "tt_jit_mul",
+    36.0,
+    1.7297
+   ],
+   [
+    "tt_jit_gelu_backward",
+    6.0,
+    1.4487
+   ],
+   [
+    "tt_jit_sum",
+    17.0,
+    0.38
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_torch_fuse_seed1_lbon",
+ "first_call_ms": 6323.7807229998,
+ "loss@0,100,500,last": [
+  4.905498504638672,
+  2.8841066360473633,
+  2.0348145961761475,
+  1.385598063468933
+ ]
+}
+I0000 00:00:1796132970.010119  211626 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796132970.010575  211626 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=154012
+num_cache_hits=153958 {99.9%}
+num_compilations=54
+peak_compilation_memory_bytes=unknown
+

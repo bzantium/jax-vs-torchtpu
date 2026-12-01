@@ -17,9 +17,23 @@ for m in strict fuse compile; do
 done
 BENCH_OUT=$O/out_in WEIGHT_LAYOUT=out_in python bench_jax.py fusion > $L/layout_jax_out_in.log 2>&1
 for wl in out_in in_out; do
-  TORCH_TPU_INTERNAL_XLA_OPTIONS="xla_dump_to=$D/torch_fuse_$wl" BENCH_OUT=$O/dump_$wl WEIGHT_LAYOUT=$wl MODE=fuse \
-    python bench_torch.py dump > $L/layout_dump_fuse_$wl.log 2>&1
+  # the fusion experiment itself (not bench_torch.py dump, which compiles a different program)
+  for m in fuse compile; do
+    TORCH_TPU_INTERNAL_XLA_OPTIONS="xla_dump_to=$D/torch_${m}_$wl" BENCH_OUT=$O/dump_$wl WEIGHT_LAYOUT=$wl MODE=$m \
+      python bench_torch.py fusion > $L/layout_dump_${m}_$wl.log 2>&1
+  done
   XLA_FLAGS="--xla_dump_to=$D/jax_$wl --xla_dump_hlo_as_text" BENCH_OUT=$O/dump_$wl WEIGHT_LAYOUT=$wl \
     python bench_jax.py fusion > $L/layout_dump_jax_$wl.log 2>&1
+done
+# the activation fused into the second matmul, against layout (MLP forward timing only)
+for act in relu gelu_sigmoid; do
+  for wl in out_in in_out; do
+    BENCH_OUT=$O/act_${act}_$wl ACT=$act WEIGHT_LAYOUT=$wl python bench_jax.py fusion > $L/layout_act_jax_${act}_$wl.log 2>&1
+    if [ $act = relu ]; then
+      for m in fuse compile; do
+        BENCH_OUT=$O/act_${act}_$wl ACT=$act WEIGHT_LAYOUT=$wl MODE=$m python bench_torch.py fusion > $L/layout_act_${m}_${act}_$wl.log 2>&1
+      done
+    fi
+  done
 done
 echo "[$(date +%H:%M:%S)] LAYOUT_DONE" | tee -a $L/progress.txt

@@ -1,0 +1,60 @@
+{
+ "first_ms": 3735.231296001075,
+ "step_ms": 5.67224950009404,
+ "step_ms_pipe": 3.515175249958702,
+ "attn": "sdpa",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 24.0,
+  "unique_modules": 12,
+  "device_ms_per_step": 3.2652341796875,
+  "step_span_ms": 3.50069453125,
+  "busy_pct": 93.27389609517219,
+  "gaps_in_step_ms": 0.2354603515625,
+  "gap_between_ms": 3.275762939453125,
+  "top_modules": [
+   [
+    "tt_jit_linear_backward",
+    4.0,
+    1.7601
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    5.0,
+    0.4324
+   ],
+   [
+    "tt_jit_linear",
+    2.0,
+    0.3472
+   ],
+   [
+    "tt_jit_scaled_dot_product_cudnn_attention",
+    1.0,
+    0.1446
+   ],
+   [
+    "tt_jit_mul",
+    4.0,
+    0.1177
+   ],
+   [
+    "tt_jit_foreach_add_",
+    1.0,
+    0.1099
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "6a8850c",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:46:57",
+  "env": {
+   "MODE": "fuse",
+   "LIBTPU_INIT_ARGS": "--xla_tpu_use_enhanced_launch_barrier=true",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_mav6ac_5"
+  }
+ }
+}
