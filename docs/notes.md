@@ -120,3 +120,25 @@ Run: `bash run_all.sh` on the TPU host; results land in results/ and logs/.
 - **Why parked:** the post's guidance for training is SingleTraceTrainer; torch.compile's step is
   context, not the comparison.
 - **Own post?** No, a line in known_issues.md once broken down.
+
+### Why the same attention code runs slower in TorchTPU than in JAX
+
+- **Seen so far:** written-out bf16 attention on both sides: JAX 10.23 ms against the trainer's
+  12.09 at seq 256 (train.tsv `manualattn`), 65.45 against 78.64 at seq 1024 (train_scale.tsv);
+  GELU explains about 1-1.7 ms of it. The trainer's SDPA lowering is faster than its written-out
+  attention at both sizes.
+- **Next experiment:** optimized-HLO dumps of the trainer `manualattn` and JAX `bf16attn` steps at
+  seq 1024, diffed with analysis/hlo_copies.py; trainer `manualattn` with ACT=relu and excess on.
+- **Why parked:** a third level under the attention-precision thread; the post states the gap and
+  that it isn't a default.
+- **Own post?** Yes, with the layout/GELU thread: "how TorchTPU lowers attention and activations".
+
+### Splash attention inside SingleTraceTrainer, and longer sequences
+
+- **Seen so far:** JAX splash 46.7 ms against trainer SDPA 62.1 at seq 1024 (train_scale.tsv);
+  splash slower than XLA attention at seq 256 (14.4 against 12.7 ms). torch.tpu.ops.splash_sdpa's
+  autograd function has no setup_context, so make_fx can't trace it.
+- **Next experiment:** a setup_context patch for splash_sdpa, then the seq-1024 GPT in the trainer;
+  sequences 512, 2048, 4096 on both sides.
+- **Why parked:** the size question reached its second level; the post's guidance is set.
+- **Own post?** Possibly, "long-context training on TPU from PyTorch".
