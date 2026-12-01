@@ -43,8 +43,8 @@ What the experiments show:
   becomes one program; a train step, where forward activations feed the loss and several
   gradients, becomes many. A repeated-op heuristic also cuts loops
   (`TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS=0` turns it off).
-- **torch.compile stops at graph breaks** (`optimizer.zero_grad`, the optimizer step,
-  `loss.backward()`), and in the GPT most of its device time is layout copies around SDPA.
+- **torch.compile captures a train step as several graphs** (4 programs per block step, 5 per GPT
+  step), and in the GPT most of its device time is layout copies around SDPA.
 - **The math matches.** At fp32 and precision "highest", every TorchTPU mode's step-0 loss equals
   JAX's and gradients agree to under 1e-5; `torch.optim.AdamW`, `torch.tpu.optimizers.AdamW` and
   `optax.adamw` agree to under 6e-7.
