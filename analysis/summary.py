@@ -196,10 +196,10 @@ def mlp_peaks(raw):
     return out
 
 
-def mlp(raw):
+def mlp(raw, sub="mlp", out="mlp.tsv"):
     rows = []
-    peaks = mlp_peaks(raw)
-    for f in sorted(glob.glob(os.path.join(raw, "mlp", "mlp_*.json"))):
+    peaks = mlp_peaks(raw) if sub == "mlp" else {}
+    for f in sorted(glob.glob(os.path.join(raw, sub, "mlp_*.json"))):
         d = load(f) or {}
         fw = "jax" if os.path.basename(f).startswith("mlp_jax") else "torch"
         for k, r in d.items():
@@ -221,15 +221,15 @@ def mlp(raw):
                          f"{r['rel_err_vs_f64']:.2e}" if r.get("rel_err_vs_f64") is not None else ""])
     order = ["JAX jit", "torch trainer", "torch.compile", "torch fuse", "torch strict", "JAX eager"]
     rows.sort(key=lambda r: (r[1], r[2], order.index(r[0]) if r[0] in order else 99))
-    return write("mlp.tsv", ["framework", "workload", "tokens", "ms", "p10", "p90", "ms_pipe", "host_ms", "first_ms",
+    return write(out, ["framework", "workload", "tokens", "ms", "p10", "p90", "ms_pipe", "host_ms", "first_ms",
                              "tflops", "tflops_pipe", "pct_of_roofline", "intensity_upper", "peak_mib", "xla_plan_mib",
                              "modules_per_step", "device_ms", "busy_pct", "fwd_rel_err"], rows)
 
 
 # ------------------------------------------------------------------------ training
-def train(raw):
+def train(raw, sub="train", out="train.tsv"):
     rows = []
-    for f in sorted(glob.glob(os.path.join(raw, "train", "train_*.json"))):
+    for f in sorted(glob.glob(os.path.join(raw, sub, "train_*.json"))):
         d = load(f)
         if not d or "losses" not in d:
             continue
@@ -244,7 +244,7 @@ def train(raw):
                      round(d["tflops"], 1), round(100 * d["mfu"], 1), round(d["val_loss"], 4), round(st.mean(l[-100:]), 4),
                      round(l[0], 4), tr(t, "modules_per_step", 1), tr(t, "device_ms_per_step"), tr(t, "busy_pct", 1)])
     rows.sort(key=lambda r: (r[1], r[3], r[0], r[2]))
-    return write("train.tsv", ["framework", "dtype", "data_seed", "variant", "step_ms", "first_step_s", "host_ms_per_step",
+    return write(out, ["framework", "dtype", "data_seed", "variant", "step_ms", "first_step_s", "host_ms_per_step",
                                "tflops", "mfu_pct", "val_loss", "loss_last100", "loss_step0", "modules_per_step",
                                "device_ms", "busy_pct"], rows)
 
@@ -368,6 +368,9 @@ TABLES = {
                                             "modules_per_step", "device_ms", "busy_pct", "peak_mib", "fwd_rel_err"],
                                 where=lambda r: r["workload"] == "fwd"),
     "train": lambda: md_table("train.tsv"),
+    "train_scale": lambda: md_table("train_scale.tsv"),
+    "mlp_relu": lambda: md_table("mlp_relu.tsv", ["framework", "tokens", "ms", "ms_pipe", "modules_per_step", "device_ms"],
+                                 where=lambda r: r["workload"] == "train"),
     "parity": lambda: md_table("parity.tsv"),
     "excess": lambda: md_table("excess_precision.tsv"),
 }
@@ -390,6 +393,6 @@ def refresh_docs():
 
 if __name__ == "__main__":
     raw = sys.argv[1]
-    micro(raw); mlp(raw); train(raw); losses(raw); parity(raw); probes(raw); excess(raw); env(raw)
+    micro(raw); mlp(raw); train(raw); train(raw, "train_scale", "train_scale.tsv"); mlp(raw, "mlp_relu", "mlp_relu.tsv"); losses(raw); parity(raw); probes(raw); excess(raw); env(raw)
     refresh_docs()
     print("wrote", sorted(os.listdir(RES)))
