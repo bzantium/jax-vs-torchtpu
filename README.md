@@ -29,8 +29,9 @@ weights and batches on both sides:
 
 The default JAX and trainer rows don't do the same arithmetic: `jax.nn.dot_product_attention` stores the
 attention scores in fp32 for bf16 inputs, TorchTPU's attention in the trainer stores them in bf16.
-With the score precision matched, JAX is faster both ways: 10.2 against 11.2 ms with bf16 scores,
-12.7 against 15.3 ms with fp32 scores. torch.compile drops to 21.4 ms with
+With the score precision matched, JAX leads (10.2 against 11.2 ms with bf16 scores, 12.7 against
+15.3 ms with fp32); that lead is TorchTPU's GELU lowering, and with ReLU in both the trainer is 4%
+ahead (9.9 against 10.3 ms). torch.compile drops to 21.4 ms with
 attention written as matmul + softmax. Times are per step over 997 steps after 3 warmup steps, one
 run per row. All numbers, with the file each comes from: [docs/results.md](docs/results.md).
 

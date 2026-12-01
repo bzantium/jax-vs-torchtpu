@@ -524,11 +524,19 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
 | torch strict | bf16 | 1 | O2 | 38.07 | 3.2 | 22.38 | 30.6 | 15.5 | 1.5878 | 1.3657 | 4.9055 | 438.0 | 33.624 | 83.0 |
 | JAX jit | bf16 | 1 | bf16attn | 10.23 | 7.0 | 6.95 | 113.8 | 57.8 | 1.6662 | 1.4826 | 4.9055 | 2.0 | 10.198 | 97.8 |
 | JAX jit | bf16 | 11 | bf16attn | 10.23 | 7.1 | 6.95 | 113.8 | 57.8 | 1.6404 | 1.4621 | 4.9037 | 2.0 | 10.199 | 97.5 |
+| JAX jit | bf16 | 1 | bf16attn_excess0 | 11.53 | 8.5 | 7.84 | 101.0 | 51.3 | 1.603 | 1.4066 | 4.9055 | 2.0 | 11.497 | 96.9 |
+| JAX jit | bf16 | 1 | bf16attn_gelusig | 11.64 | 7.0 | 7.91 | 100.1 | 50.8 | nan | nan | 4.9055 | 2.0 | 11.602 | 97.6 |
+| JAX jit | bf16 | 11 | bf16attn_gelusig | 11.64 | 7.5 | 7.91 | 100.0 | 50.8 | nan | nan | 4.9037 | 2.0 | 11.601 | 96.8 |
+| JAX jit | bf16 | 1 | bf16attn_relu | 10.25 | 6.5 | 6.97 | 113.6 | 57.7 | 1.5733 | 1.3301 | 4.8991 | 2.0 | 10.219 | 97.9 |
+| JAX jit | bf16 | 11 | bf16attn_relu | 10.25 | 6.9 | 6.97 | 113.6 | 57.7 | 1.5509 | 1.318 | 4.8978 | 2.0 | 10.218 | 96.8 |
 | JAX jit | bf16 | 1 | devbatch | 12.8 | 6.1 | 9.99 | 91.0 | 46.2 | 1.6795 | 1.5036 | 4.9055 | 3.0 | 12.756 | 96.2 |
 | torch trainer | bf16 | 1 | devbatch | 22.67 | 3.9 | 7.95 | 51.4 | 26.1 | 1.662 | 1.4931 | 4.9055 | 2.0 | 11.065 | 90.8 |
+| torch trainer | bf16 | 1 | devbatchidx | 23.5 | 14.2 | 8.18 | 49.5 | 25.2 | 1.662 | 1.4931 | 4.9055 | 3.0 | 11.068 | 90.7 |
 | JAX jit | bf16 | 1 | excess0 | 13.37 | 7.0 | 9.08 | 87.1 | 44.2 | 1.6342 | 1.4411 | 4.9054 | 2.0 | 13.333 | 98.3 |
 | torch trainer | bf16 | 1 | excess1 | 11.23 | 3.7 | 1.79 | 103.7 | 52.6 | 1.662 | 1.4931 | 4.9055 | 1.0 | 11.027 | 100.0 |
 | torch.compile | bf16 | 1 | excess1 | 42.27 | 10.5 | 17.06 | 27.5 | 14.0 | 1.5966 | 1.3909 | 4.9055 | 5.0 | 41.274 | 99.9 |
+| torch trainer | bf16 | 1 | excess1cold | 11.09 | 13.9 | 1.74 | 105.0 | 53.3 | 1.722 | 1.5566 | 4.9056 | 1.0 | 10.88 | 100.0 |
+| torch.compile | bf16 | 1 | excess1cold | 42.2 | 12.7 | 16.76 | 27.6 | 14.0 | 1.6229 | 1.3952 | 4.9055 | 5.0 | 41.252 | 99.9 |
 | JAX jit | bf16 | 1 | lboff | 12.69 | 5.7 | 8.62 | 91.8 | 46.6 | 1.6795 | 1.5036 | 4.9055 | 2.0 | 12.654 | 97.7 |
 | torch fuse | bf16 | 1 | lbon | 32.51 | 6.3 | 16.91 | 35.8 | 18.2 | 1.603 | 1.405 | 4.9055 | 154.0 | 26.294 | 87.5 |
 | torch strict | bf16 | 1 | lbon | 43.3 | 1.2 | 21.83 | 26.9 | 13.6 | 1.6509 | 1.4693 | 4.9055 | 438.0 | 40.662 | 92.0 |
@@ -538,6 +546,8 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
 | torch trainer | bf16 | 1 | manualattn | 12.09 | 17.5 | 1.78 | 96.3 | 48.9 | 1.5957 | 1.3715 | 4.9055 | 1.0 | 11.87 | 100.0 |
 | torch trainer | bf16 | 11 | manualattn | 12.09 | 17.8 | 1.88 | 96.3 | 48.9 | 1.6455 | 1.474 | 4.9037 | 1.0 | 11.871 | 100.0 |
 | torch.compile | bf16 | 1 | manualattn | 21.42 | 12.4 | 8.1 | 54.4 | 27.6 | 1.6325 | 1.434 | 4.9055 | 5.0 | 19.784 | 99.8 |
+| torch trainer | bf16 | 1 | relu | 9.88 | 13.0 | 1.63 | 117.9 | 59.8 | 1.5497 | 1.3117 | 4.8991 | 1.0 | 9.675 | 100.0 |
+| torch trainer | bf16 | 11 | relu | 9.89 | 12.9 | 1.91 | 117.8 | 59.8 | 1.5881 | 1.3451 | 4.8978 | 1.0 | 9.672 | 100.0 |
 | JAX jit | bf16 | 1 | splash | 14.39 | 6.1 | 9.78 | 80.9 | 41.1 | 1.637 | 1.4436 | 4.9055 | 2.0 | 14.355 | 97.6 |
 | torch fuse | bf16 | 1 | splash | 31.55 | 7.2 | 18.73 | 36.9 | 18.7 | 1.6905 | 1.5108 | 4.9055 | 154.0 | 25.434 | 84.2 |
 | torch strict | bf16 | 1 | splash | 44.13 | 1.5 | 23.37 | 26.4 | 13.4 | 1.6767 | 1.5137 | 4.9055 | 408.0 | 41.286 | 94.5 |
@@ -556,7 +566,7 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
   on each side). The two steps do not do the same arithmetic. In the HLO both compute softmax in
   fp32 inside fusions; the difference is the dtype the [64, 6, 256, 256] score tensors are stored
   in between kernels (fp32 in JAX, bf16 in the trainer), so JAX moves twice the bytes through HBM.
-- **With the score precision matched, JAX is faster in both directions** (`variant` bf16attn and
+- **With only the score precision matched, JAX is faster in both directions** (`variant` bf16attn and
   manual32attn; two batch orders each, step times within 0.02 ms):
 
   | Attention scores | JAX jit | SingleTraceTrainer |
@@ -568,6 +578,32 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
   TorchTPU's fp32 version upcasts q and k to fp32 copies before the matmul, which moves more bytes
   than JAX's bf16-in, fp32-out matmul, so the fp32 row probably overstates the gap. Losses stay in
   the band of the default runs.
+- **The other defaults, matched one at a time** (`scripts/run_gpt_defaults.sh`; all with bf16
+  scores, JAX `ATTN=bf16`, trainer default SDPA):
+
+  | Matched | JAX jit | SingleTraceTrainer |
+  |---|---:|---:|
+  | attention scores only | **10.23** (2 orders) | 11.22-11.24 (3) |
+  | excess precision on in both (trainer `excess1cold`) | **10.23** | 11.09 |
+  | excess precision off in both (JAX `bf16attn_excess0`) | 11.53 | **11.24** |
+  | ReLU instead of GELU in both (`bf16attn_relu`, `relu`; 2 orders each) | 10.25 | **9.88-9.89** |
+
+  The trainer's 1.0 ms deficit with scores matched is the GELU: with ReLU on both sides it is
+  0.37 ms ahead (each side keeps its excess-precision default there, which favors JAX). Excess
+  precision moves JAX by 1.3 ms and the trainer by 0.15 ms. `excess1cold` replaces the earlier
+  `excess1` trainer run, which came from before `cold_compile_cache` (commit b1adf60) and matched
+  the default run's losses exactly; the cold run's losses differ (1.557 against 1.493 over the
+  last 100 steps), so the flag now reaches the program.
+- **JAX with TorchTPU's GELU form on the GPT is not usable** (`bf16attn_gelusig`, 11.64 ms): JAX
+  differentiates `x / (1 + exp(-2u))` directly, and the loss turns NaN between steps 750 and 800
+  (probably `exp` overflowing in the backward; TorchTPU uses its own GELU backward). Its step time
+  may still be right, but a run that diverged isn't quoted. The run is kept for the
+  record; the ReLU runs answer the question instead.
+- **Batches already on the device slow the trainer, not JAX** (`devbatch`, `devbatchidx`): the
+  trainer's step is 22.67 ms with `dev_b[i].clone()` and 23.50 ms with `torch.index_select`,
+  against 11.2 ms when each batch is copied from the host, while its device time stays at
+  11.07 ms (host time per step 8.0-8.2 ms instead of 1.9). JAX: 12.80 against 12.69 ms. Cause not
+  found.
 - **torch.compile's GPT step is mostly layout copies:** 24 of its 41 ms on the device are `copy`,
   `as_strided_inverse` and `as_strided`. The optimized HLO names their source: 12 copies in the
   forward and 48 in the backward come from `scaled_dot_product_cudnn_attention` and its backward
