@@ -7,7 +7,7 @@ review workflow and a resumed session can read them.
 - **Topic:** What JAX and TorchTPU turn one training step into on a TPU, and why the speed differs
   when the math is the same.
 - **Environment:** Colab TPU v5e-1 runtime (Colab MCP), JAX 0.11.2, torch 2.14.1, torch_tpu 0.2.0,
-  libtpu 0.0.50. GCP credits are exhausted: Colab only.
+  libtpu 0.0.50.
 - **Reader:** An ML engineer who writes PyTorch (probably on GPUs) and is deciding whether and how
   to run on TPU. Has heard of JAX and XLA, has not looked at what a TPU actually runs per training
   step.
