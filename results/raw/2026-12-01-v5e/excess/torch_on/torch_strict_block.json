@@ -1,0 +1,58 @@
+{
+ "first_ms": 835.3281220006465,
+ "step_ms": 6.200633999924321,
+ "step_ms_pipe": 5.606465099981506,
+ "attn": "sdpa",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 65.0,
+  "unique_modules": 18,
+  "device_ms_per_step": 5.421383984375,
+  "step_span_ms": 7.0822517578125,
+  "busy_pct": 76.5488741401295,
+  "gaps_in_step_ms": 1.6608677734375,
+  "gap_between_ms": 0.484539794921875,
+  "top_modules": [
+   [
+    "tt_jit_linear_backward",
+    4.0,
+    1.516
+   ],
+   [
+    "tt_jit_linear",
+    4.0,
+    0.8273
+   ],
+   [
+    "tt_jit_mul",
+    15.0,
+    0.6398
+   ],
+   [
+    "tt_jit_scaled_dot_product_cudnn_attention_backward",
+    1.0,
+    0.5292
+   ],
+   [
+    "tt_jit_scaled_dot_product_cudnn_attention",
+    1.0,
+    0.3166
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    8.0,
+    0.3131
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:16:37",
+  "env": {
+   "MODE": "strict",
+   "ALLOW_EXCESS_PRECISION": "1"
+  }
+ }
+}

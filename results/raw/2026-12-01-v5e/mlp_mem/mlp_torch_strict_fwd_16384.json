@@ -1,0 +1,72 @@
+{
+ "strict/fwd/16384": {
+  "ms": 3.518880000228819,
+  "p10": 3.484745000150724,
+  "p90": 3.6124208998444374,
+  "host_ms": 0.32224499955191277,
+  "ms_pipe": 3.216222299988658,
+  "peak_mem_bytes": 655794176,
+  "first_ms": 716.3170690000698,
+  "tflops_pipe": 85.46607830713982,
+  "tflops": 78.11516929424299,
+  "pct_peak_flops": 39.65237020012334,
+  "min_gbps": 23.838857816846616,
+  "pct_peak_bw": 2.910727450164422,
+  "intensity": 3276.8,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 1.3953193245888325,
+  "pct_of_roofline": 39.65237020012334,
+  "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp_mem/trace_torch_strict_fwd_16384",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 12.0,
+   "unique_modules": 8,
+   "device_ms_per_step": 3.1768021484375,
+   "step_span_ms": 3.1975962890625,
+   "busy_pct": 99.34969462229715,
+   "gaps_in_step_ms": 0.020794140625,
+   "gap_between_ms": 0.443735107421875,
+   "top_modules": [
+    [
+     "tt_jit_mm",
+     2.0,
+     1.6854
+    ],
+    [
+     "tt_jit_gelu",
+     1.0,
+     0.413
+    ],
+    [
+     "tt_jit_to_copy_copy_",
+     2.0,
+     0.3141
+    ],
+    [
+     "tt_jit_mul",
+     2.0,
+     0.3079
+    ],
+    [
+     "tt_jit_pow",
+     1.0,
+     0.2105
+    ],
+    [
+     "tt_jit_add",
+     2.0,
+     0.1545
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:22:22",
+  "env": {
+   "MODE": "strict"
+  }
+ }
+}

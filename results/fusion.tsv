@@ -1,0 +1,6 @@
+framework	first_ms	ms	ms_pipe	modules_per_call	device_ms
+JAX jit	1555.8	0.41	0.209	1.0	0.202
+JAX eager		1.696	1.566	21.0	0.898
+torch strict	346.9	0.958	0.544	12.0	0.465
+torch fuse	4568.3	0.83	0.347	1.0	0.306
+torch.compile	4986.6	0.602	0.3	1.0	0.282

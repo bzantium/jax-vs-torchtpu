@@ -1,0 +1,24 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126431.159909  106999 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796126432.043499  106999 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126432.046368  106999 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode strict
+I0000 00:00:1796126432.215667  106999 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126433.004785  106999 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/mlp_torch.py:37: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  return model(x).float().pow(2).mean()
+I0000 00:00:1796126433.069096  107197 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796126433.069119  107197 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796126433.069122  107197 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+strict train 4096 {'ms': 3.083, 'p10': 2.977, 'p90': 3.27, 'host_ms': 1.18, 'ms_pipe': 2.564, 'first_ms': 739.917, 'tflops_pipe': 80.412, 'tflops': 66.875, 'pct_peak_flops': 33.947, 'min_gbps': 43.539, 'pct_peak_bw': 5.316, 'intensity': 1536.0, 'ridge': 240.537, 'roofline_ms': 1.046, 'pct_of_roofline': 33.947}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_strict_train_4096.json
+I0000 00:00:1796126434.998892  106999 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126434.999003  106999 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=2436
+num_cache_hits=2411 {98.9%}
+num_compilations=25
+peak_compilation_memory_bytes=unknown
+

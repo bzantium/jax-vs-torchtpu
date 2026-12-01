@@ -1,0 +1,1889 @@
+{
+ "sdpa_fwd_detect0": {
+  "ms": 1.7629554999984975,
+  "aten_ops": 33,
+  "heavy_ops": 6,
+  "modules": 1,
+  "heavy_op_list": [
+   "linear",
+   "_scaled_dot_product_cudnn_attention",
+   "linear",
+   "linear",
+   "gelu",
+   "linear"
+  ],
+  "aten_op_list": [
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "_scaled_dot_product_cudnn_attention",
+   "transpose",
+   "view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_add",
+    "ms": 0.8958,
+    "xla_ops": 40,
+    "top": [
+     [
+      "slice-start",
+      8
+     ],
+     [
+      "slice-done",
+      8
+     ],
+     [
+      "copy-start",
+      5
+     ],
+     [
+      "fusion",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ "sdpa_step_detect0": {
+  "ms": 5.703349499981414,
+  "aten_ops": 95,
+  "heavy_ops": 13,
+  "modules": 24,
+  "heavy_op_list": [
+   "linear",
+   "_scaled_dot_product_cudnn_attention",
+   "linear",
+   "linear",
+   "gelu",
+   "linear",
+   "linear_backward",
+   "gelu_backward",
+   "linear_backward",
+   "linear_backward",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "linear_backward",
+   "_foreach_add_"
+  ],
+  "aten_op_list": [
+   "_record_function_enter_new",
+   "_record_function_exit",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "_scaled_dot_product_cudnn_attention",
+   "detach",
+   "transpose",
+   "view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "detach",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "ones_like",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "linear_backward",
+   "detach",
+   "gelu_backward",
+   "linear_backward",
+   "detach",
+   "mul",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_to_copy",
+   "mul",
+   "mul",
+   "sum",
+   "detach",
+   "pow",
+   "mul",
+   "mul",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "add",
+   "_to_copy",
+   "add",
+   "linear_backward",
+   "detach",
+   "view",
+   "transpose",
+   "detach",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "cat",
+   "linear_backward",
+   "detach",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_record_function_enter_new",
+   "_foreach_add_",
+   "_record_function_exit"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0662,
+    "xla_ops": 6,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "custom-call",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0259,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1511,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention",
+    "ms": 0.1447,
+    "xla_ops": 4,
+    "top": [
+     [
+      "copy",
+      2
+     ],
+     [
+      "slice_bitcast_fusion",
+      1
+     ],
+     [
+      "scaled_dot_product_cudnn_attention",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention_as_strided_inverse",
+    "ms": 0.0252,
+    "xla_ops": 1,
+    "top": [
+     [
+      "copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_add",
+    "ms": 0.0719,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy-start",
+      2
+     ],
+     [
+      "copy-done",
+      2
+     ],
+     [
+      "as_strided",
+      1
+     ],
+     [
+      "convolution_add_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0394,
+    "xla_ops": 1,
+    "top": [
+     [
+      "copy_",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_rsqrt",
+    "ms": 0.0554,
+    "xla_ops": 4,
+    "top": [
+     [
+      "custom-call",
+      1
+     ],
+     [
+      "power_reduce_fusion",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0375,
+    "xla_ops": 2,
+    "top": [
+     [
+      "copy",
+      1
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0263,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1962,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_gelu",
+    "ms": 0.105,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.228,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mean",
+    "ms": 0.055,
+    "xla_ops": 1,
+    "top": [
+     [
+      "power_reduce_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0614,
+    "xla_ops": 4,
+    "top": [
+     [
+      "custom-call",
+      3
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.4117,
+    "xla_ops": 9,
+    "top": [
+     [
+      "copy-start",
+      3
+     ],
+     [
+      "copy-done",
+      3
+     ],
+     [
+      "convolution_bitcast_fusion",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.5049,
+    "xla_ops": 15,
+    "top": [
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ],
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0389,
+    "xla_ops": 1,
+    "top": [
+     [
+      "mul",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0262,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0134,
+    "xla_ops": 2,
+    "top": [
+     [
+      "sum",
+      2
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.2278,
+    "xla_ops": 29,
+    "top": [
+     [
+      "custom-call",
+      5
+     ],
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "fusion",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.616,
+    "xla_ops": 48,
+    "top": [
+     [
+      "copy",
+      12
+     ],
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "custom-call",
+      3
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0266,
+    "xla_ops": 2,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ],
+     [
+      "sum",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_foreach_add_",
+    "ms": 0.1098,
+    "xla_ops": 46,
+    "top": [
+     [
+      "slice-start",
+      16
+     ],
+     [
+      "slice-done",
+      16
+     ],
+     [
+      "add_convert_fusion",
+      6
+     ],
+     [
+      "custom-call",
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "manual_fwd_detect0": {
+  "ms": 2.00168500032305,
+  "aten_ops": 55,
+  "heavy_ops": 8,
+  "modules": 1,
+  "heavy_op_list": [
+   "linear",
+   "bmm",
+   "_softmax",
+   "bmm",
+   "linear",
+   "linear",
+   "gelu",
+   "linear"
+  ],
+  "aten_op_list": [
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "transpose",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "mul",
+   "ones",
+   "tril",
+   "bitwise_not",
+   "masked_fill",
+   "_softmax",
+   "expand",
+   "view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_add",
+    "ms": 0.9172,
+    "xla_ops": 51,
+    "top": [
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "fusion",
+      8
+     ],
+     [
+      "custom-call",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ "manual_step_detect0": {
+  "ms": 6.758669499959069,
+  "aten_ops": 137,
+  "heavy_ops": 19,
+  "modules": 29,
+  "heavy_op_list": [
+   "linear",
+   "bmm",
+   "_softmax",
+   "bmm",
+   "linear",
+   "linear",
+   "gelu",
+   "linear",
+   "linear_backward",
+   "gelu_backward",
+   "linear_backward",
+   "linear_backward",
+   "bmm",
+   "bmm",
+   "_softmax_backward_data",
+   "bmm",
+   "bmm",
+   "linear_backward",
+   "_foreach_add_"
+  ],
+  "aten_op_list": [
+   "_record_function_enter_new",
+   "_record_function_exit",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "transpose",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "mul",
+   "ones",
+   "tril",
+   "bitwise_not",
+   "masked_fill",
+   "_softmax",
+   "detach",
+   "expand",
+   "view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "detach",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "ones_like",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "linear_backward",
+   "detach",
+   "gelu_backward",
+   "linear_backward",
+   "detach",
+   "mul",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_to_copy",
+   "mul",
+   "mul",
+   "sum",
+   "detach",
+   "pow",
+   "mul",
+   "mul",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "add",
+   "_to_copy",
+   "add",
+   "linear_backward",
+   "detach",
+   "view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "transpose",
+   "bmm",
+   "transpose",
+   "bmm",
+   "view",
+   "view",
+   "detach",
+   "_softmax_backward_data",
+   "masked_fill",
+   "mul",
+   "view",
+   "transpose",
+   "bmm",
+   "transpose",
+   "bmm",
+   "view",
+   "view",
+   "transpose",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "transpose",
+   "view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "cat",
+   "linear_backward",
+   "detach",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_record_function_enter_new",
+   "_foreach_add_",
+   "_record_function_exit"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0662,
+    "xla_ops": 6,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "custom-call",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0262,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1509,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.0497,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy",
+      2
+     ],
+     [
+      "slice_bitcast_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.0477,
+    "xla_ops": 2,
+    "top": [
+     [
+      "copy",
+      1
+     ],
+     [
+      "slice_bitcast_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0741,
+    "xla_ops": 4,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "custom-call",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "convolution_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_bitwise_not",
+    "ms": 0.0008,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_softmax",
+    "ms": 0.1616,
+    "xla_ops": 8,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy",
+      1
+     ],
+     [
+      "convert",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.0498,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy",
+      2
+     ],
+     [
+      "slice_bitcast_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.0865,
+    "xla_ops": 4,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ],
+     [
+      "copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_add",
+    "ms": 0.072,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy-start",
+      2
+     ],
+     [
+      "copy-done",
+      2
+     ],
+     [
+      "as_strided",
+      1
+     ],
+     [
+      "convolution_add_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0393,
+    "xla_ops": 1,
+    "top": [
+     [
+      "copy_",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_rsqrt",
+    "ms": 0.0553,
+    "xla_ops": 4,
+    "top": [
+     [
+      "custom-call",
+      1
+     ],
+     [
+      "power_reduce_fusion",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0374,
+    "xla_ops": 2,
+    "top": [
+     [
+      "copy",
+      1
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0264,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1958,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_gelu",
+    "ms": 0.106,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.2281,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mean",
+    "ms": 0.0551,
+    "xla_ops": 1,
+    "top": [
+     [
+      "power_reduce_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0612,
+    "xla_ops": 4,
+    "top": [
+     [
+      "custom-call",
+      3
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.4116,
+    "xla_ops": 9,
+    "top": [
+     [
+      "copy-start",
+      3
+     ],
+     [
+      "copy-done",
+      3
+     ],
+     [
+      "convolution_bitcast_fusion",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.505,
+    "xla_ops": 15,
+    "top": [
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ],
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0388,
+    "xla_ops": 1,
+    "top": [
+     [
+      "mul",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0261,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0134,
+    "xla_ops": 2,
+    "top": [
+     [
+      "sum",
+      2
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.2275,
+    "xla_ops": 29,
+    "top": [
+     [
+      "custom-call",
+      5
+     ],
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "fusion",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.6572,
+    "xla_ops": 68,
+    "top": [
+     [
+      "slice-start",
+      20
+     ],
+     [
+      "slice-done",
+      20
+     ],
+     [
+      "copy",
+      8
+     ],
+     [
+      "fusion",
+      7
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0265,
+    "xla_ops": 2,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ],
+     [
+      "sum",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_foreach_add_",
+    "ms": 0.1099,
+    "xla_ops": 46,
+    "top": [
+     [
+      "slice-start",
+      16
+     ],
+     [
+      "slice-done",
+      16
+     ],
+     [
+      "add_convert_fusion",
+      6
+     ],
+     [
+      "custom-call",
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "sdpa_step_deferall_detect0": {
+  "ms": 5.862789500042709,
+  "aten_ops": 95,
+  "heavy_ops": 13,
+  "modules": 24,
+  "heavy_op_list": [
+   "linear",
+   "_scaled_dot_product_cudnn_attention",
+   "linear",
+   "linear",
+   "gelu",
+   "linear",
+   "linear_backward",
+   "gelu_backward",
+   "linear_backward",
+   "linear_backward",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "linear_backward",
+   "_foreach_add_"
+  ],
+  "aten_op_list": [
+   "_record_function_enter_new",
+   "_record_function_exit",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "_scaled_dot_product_cudnn_attention",
+   "detach",
+   "transpose",
+   "view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "detach",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "ones_like",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "linear_backward",
+   "detach",
+   "gelu_backward",
+   "linear_backward",
+   "detach",
+   "mul",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_to_copy",
+   "mul",
+   "mul",
+   "sum",
+   "detach",
+   "pow",
+   "mul",
+   "mul",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "add",
+   "_to_copy",
+   "add",
+   "linear_backward",
+   "detach",
+   "view",
+   "transpose",
+   "detach",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "cat",
+   "linear_backward",
+   "detach",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_record_function_enter_new",
+   "_foreach_add_",
+   "_record_function_exit"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0663,
+    "xla_ops": 6,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "custom-call",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.026,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.151,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention",
+    "ms": 0.1446,
+    "xla_ops": 4,
+    "top": [
+     [
+      "copy",
+      2
+     ],
+     [
+      "slice_bitcast_fusion",
+      1
+     ],
+     [
+      "scaled_dot_product_cudnn_attention",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention_as_strided_inverse",
+    "ms": 0.0254,
+    "xla_ops": 1,
+    "top": [
+     [
+      "copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_add",
+    "ms": 0.0718,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy-start",
+      2
+     ],
+     [
+      "copy-done",
+      2
+     ],
+     [
+      "as_strided",
+      1
+     ],
+     [
+      "convolution_add_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0393,
+    "xla_ops": 1,
+    "top": [
+     [
+      "copy_",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_rsqrt",
+    "ms": 0.0554,
+    "xla_ops": 4,
+    "top": [
+     [
+      "custom-call",
+      1
+     ],
+     [
+      "power_reduce_fusion",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0375,
+    "xla_ops": 2,
+    "top": [
+     [
+      "copy",
+      1
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0263,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1963,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_gelu",
+    "ms": 0.1052,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.2279,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mean",
+    "ms": 0.055,
+    "xla_ops": 1,
+    "top": [
+     [
+      "power_reduce_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy_copy_",
+    "ms": 0.0616,
+    "xla_ops": 4,
+    "top": [
+     [
+      "custom-call",
+      3
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.4117,
+    "xla_ops": 8,
+    "top": [
+     [
+      "copy-start",
+      3
+     ],
+     [
+      "copy-done",
+      3
+     ],
+     [
+      "convolution_bitcast_fusion",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.5048,
+    "xla_ops": 15,
+    "top": [
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ],
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0383,
+    "xla_ops": 1,
+    "top": [
+     [
+      "mul",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0261,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0134,
+    "xla_ops": 2,
+    "top": [
+     [
+      "sum",
+      2
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.2279,
+    "xla_ops": 29,
+    "top": [
+     [
+      "custom-call",
+      5
+     ],
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "fusion",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.616,
+    "xla_ops": 48,
+    "top": [
+     [
+      "copy",
+      12
+     ],
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "custom-call",
+      3
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0266,
+    "xla_ops": 2,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ],
+     [
+      "sum",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_foreach_add_",
+    "ms": 0.1101,
+    "xla_ops": 46,
+    "top": [
+     [
+      "slice-start",
+      16
+     ],
+     [
+      "slice-done",
+      16
+     ],
+     [
+      "add_convert_fusion",
+      6
+     ],
+     [
+      "custom-call",
+      4
+     ]
+    ]
+   }
+  ]
+ }
+}

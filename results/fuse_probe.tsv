@@ -1,0 +1,33 @@
+case	repeated_op_heuristic	modules_per_call	ms	module_sequence
+a_nograd	0	1	0.808	mean
+b_grad_fwd_only	0	1	0.985	mean
+c_nograd_keep_intermediates	0	1	0.967	mean
+d_fwd_bwd	0	7	2.167	mm | gelu | to_copy_copy_ | mean | to_copy_copy_ | mm | mm
+e_saved_hooks	0	1	0.979	mean
+h_manual_grad_main_thread	0	7	2.011	mm | gelu | mm | mean | to_copy_copy_ | mm | mm
+k_fanout_elementwise	0	3	0.735	mm | sum | sum
+l_fanout_matmul	0	3	1.157	mm | sum | sum
+m_two_outputs_no_fanout	0	1	0.858	sum
+n_input_used_twice	0	1	0.808	sum
+o_matmul_out_reused	0	3	0.979	mm | sum | sum
+a_nograd	default	1	0.802	mean
+b_grad_fwd_only	default	1	0.986	mean
+c_nograd_keep_intermediates	default	1	1.015	mean
+d_fwd_bwd	default	7	2.132	mm | gelu | to_copy_copy_ | mean | to_copy_copy_ | mm | mm
+e_saved_hooks	default	1	0.992	mean
+h_manual_grad_main_thread	default	7	2.01	mm | gelu | mm | mean | to_copy_copy_ | mm | mm
+k_fanout_elementwise	default	3	0.706	mm | sum | sum
+l_fanout_matmul	default	3	1.143	mm | sum | sum
+m_two_outputs_no_fanout	default	1	0.719	sum
+n_input_used_twice	default	1	0.796	sum
+o_matmul_out_reused	default	3	1.034	mm | sum | sum
+block_sdpa_fwd	0	1	1.763	add
+block_sdpa_step	0	24	5.703	to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_
+block_manual_fwd	0	1	2.002	add
+block_manual_step	0	29	6.759	to_copy_copy_ | mul | linear | copy__as_strided | copy__as_strided | mul | bitwise_not | softmax | copy__as_strided | copy__as_strided | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_
+block_sdpa_step_deferall	0	24	5.863	to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_
+block_sdpa_fwd	default	1	1.811	add
+block_sdpa_step	default	24	6.275	to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_
+block_manual_fwd	default	1	2.177	add
+block_manual_step	default	29	7.242	to_copy_copy_ | mul | linear | copy__as_strided | copy__as_strided | mul | bitwise_not | softmax | copy__as_strided | copy__as_strided | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_
+block_sdpa_step_deferall	default	24	6.305	to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_

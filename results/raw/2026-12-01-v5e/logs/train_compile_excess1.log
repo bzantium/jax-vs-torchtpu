@@ -1,0 +1,126 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796127549.504085  131453 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796127550.396344  131453 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796127550.399250  131453 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796127550.407448  131453 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796127551.164719  131453 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:63: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  torch.tpu.allow_excess_precision = v == "1"
+/content/jvt/bench/bench_torch.py:65: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu mode compile attn sdpa
+W1201 12:19:12.201000 131453 torch/_logging/_internal.py:1394] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+I0000 00:00:1796127554.917407  131453 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796127554.917439  131453 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796127554.917442  131453 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+step 50 loss 3.2550
+step 100 loss 2.8173
+step 150 loss 2.5483
+step 200 loss 2.4959
+step 250 loss 2.4616
+step 300 loss 2.3976
+step 350 loss 2.3039
+step 400 loss 2.2000
+step 450 loss 2.0859
+step 500 loss 1.9593
+step 550 loss 1.8936
+step 600 loss 1.7615
+step 650 loss 1.6881
+step 700 loss 1.5915
+step 750 loss 1.5403
+step 800 loss 1.4910
+step 850 loss 1.4576
+step 900 loss 1.4145
+step 950 loss 1.4312
+USDT:2026-12-01 12:20:05 131453:131453 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796127605.112690  131453 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796127605.112702  131453 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796127605.120699  131453 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796127605.423917  131453 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796127605.671724  131453 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796127605.671775  131453 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796127605.679124  131453 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_20_05/c632dda23c9a.xplane.pb
+I0000 00:00:1796127605.679145  131453 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:20:05 131453:131453 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 12:20:05.758281238 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_torch_compile_seed1_excess1.json {
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:20:06",
+  "env": {
+   "MODE": "compile",
+   "RUN_TAG": "_seed1_excess1",
+   "ALLOW_EXCESS_PRECISION": "1"
+  },
+  "device_batches": false
+ },
+ "val_loss": 1.5966163992881774,
+ "first_step_ms": 10534.116859999813,
+ "step_ms": 42.269617883650575,
+ "dispatch_ms_per_step": 17.057844902732597,
+ "tokens_per_s": 387607.0052276756,
+ "tflops": 27.548699667294727,
+ "mfu": 0.1398411150624098,
+ "attn": "sdpa",
+ "allow_excess_precision": true,
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "True",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 5.0,
+  "unique_modules": 4,
+  "device_ms_per_step": 41.27362734375,
+  "step_span_ms": 41.3240013671875,
+  "busy_pct": 99.87809984084093,
+  "gaps_in_step_ms": 0.050374023437500005,
+  "gap_between_ms": 4.147204345703125,
+  "top_modules": [
+   [
+    "tt_jit_export_L589C0_fx_to_mlir_traverse_and_compile_compile_mlir_as_strided",
+    2.0,
+    24.5359
+   ],
+   [
+    "tt_jit_ones_like",
+    1.0,
+    16.448
+   ],
+   [
+    "tt_jit_adam_L770C0__multi_tensor_adam_foreach_addcdiv",
+    1.0,
+    0.2892
+   ],
+   [
+    "tt_jit",
+    1.0,
+    0.0006
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_torch_compile_seed1_excess1",
+ "first_call_ms": 10534.116859999813,
+ "loss@0,100,500,last": [
+  4.905487537384033,
+  2.8172972202301025,
+  1.9593490362167358,
+  1.3740966320037842
+ ]
+}
+I0000 00:00:1796127607.881545  131453 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796127607.881611  131453 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=4368
+num_cache_hits=4332 {99.1%}
+num_compilations=36
+peak_compilation_memory_bytes=unknown
+

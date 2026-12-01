@@ -1,0 +1,40 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796127695.878544  139531 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 12:21:36.773137756 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796127696.784587  139531 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796127696.787532  139531 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796127696.795034  139531 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796127697.556615  139531 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:65: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu torch_tpu ? mode fuse allow_excess_precision False
+== recompile
+I0000 00:00:1796127697.655597  139729 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796127697.655628  139729 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796127697.655631  139729 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_fuse_recompile.json
+{
+ "shapes": 24,
+ "first_pass_ms": 11047.11538399988,
+ "second_pass_ms": 12.824488999285677,
+ "recompile_limit": 8,
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:21:49",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}
+I0000 00:00:1796127710.075964  139531 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796127710.076008  139531 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=49
+num_cache_hits=24 {48.9%}
+num_compilations=25
+peak_compilation_memory_bytes=unknown
+

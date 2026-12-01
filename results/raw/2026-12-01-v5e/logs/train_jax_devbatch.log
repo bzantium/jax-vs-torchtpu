@@ -1,0 +1,76 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+step 50 loss 3.3061
+step 100 loss 3.0690
+step 150 loss 2.6605
+step 200 loss 2.5545
+step 250 loss 2.4968
+step 300 loss 2.4414
+step 350 loss 2.4085
+step 400 loss 2.3642
+step 450 loss 2.2870
+step 500 loss 2.1694
+step 550 loss 2.0698
+step 600 loss 1.9396
+step 650 loss 1.8880
+step 700 loss 1.7580
+step 750 loss 1.6888
+step 800 loss 1.6304
+step 850 loss 1.6163
+step 900 loss 1.5476
+step 950 loss 1.5354
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_jax_seed1_devbatch.json {
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:10:47",
+  "env": {
+   "RUN_TAG": "_seed1_devbatch",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "device_batches": true
+ },
+ "val_loss": 1.6795387327671052,
+ "first_step_ms": 6053.319091999583,
+ "step_ms": 12.799139093279107,
+ "dispatch_ms_per_step": 9.985520565713337,
+ "tokens_per_s": 1280086.096462794,
+ "tflops": 90.98057296208856,
+ "mfu": 0.4618303196045105,
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_jax_seed1_devbatch",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 3.0,
+  "unique_modules": 3,
+  "device_ms_per_step": 12.756371781200002,
+  "step_span_ms": 13.254490031200001,
+  "busy_pct": 96.24189049275023,
+  "gaps_in_step_ms": 0.49811824999999876,
+  "gap_between_ms": 0.9166352734999992,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    12.6537
+   ],
+   [
+    "jit_dynamic_slice",
+    1.0,
+    0.1018
+   ],
+   [
+    "jit_squeeze",
+    1.0,
+    0.0009
+   ]
+  ]
+ },
+ "loss@0,100,500,last": [
+  4.905501365661621,
+  3.069045305252075,
+  2.1693601608276367,
+  1.4741765260696411
+ ]
+}

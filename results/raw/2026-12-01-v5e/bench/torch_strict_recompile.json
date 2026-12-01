@@ -1,0 +1,14 @@
+{
+ "shapes": 24,
+ "first_pass_ms": 5724.749697999869,
+ "second_pass_ms": 19.59046899992245,
+ "recompile_limit": 8,
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:21:31",
+  "env": {
+   "MODE": "strict"
+  }
+ }
+}

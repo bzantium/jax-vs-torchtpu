@@ -1,0 +1,78 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126183.889784   96677 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796126184.779137   96677 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126184.781999   96677 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode compile
+I0000 00:00:1796126184.911876   96677 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126185.688924   96677 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+USDT:2026-12-01 11:56:26 96677:96677 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796126186.050565   96677 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796126186.050573   96677 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796126186.058075   96677 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796126186.061114   96677 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796126186.089352   96677 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796126186.089368   96677 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796126186.089731   96677 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_56_26/c632dda23c9a.xplane.pb
+I0000 00:00:1796126186.089738   96677 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 11:56:26 96677:96677 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 11:56:26.081897476 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+I0000 00:00:1796126186.389693   96879 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796126186.389732   96879 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796126186.389736   96879 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+compile fwd 1024 {'ms': 0.446, 'p10': 0.436, 'p90': 0.496, 'host_ms': 0.116, 'ms_pipe': 0.157, 'first_ms': 335.342, 'tflops_pipe': 109.42, 'tflops': 38.534, 'pct_peak_flops': 19.56, 'min_gbps': 47.039, 'pct_peak_bw': 5.743, 'intensity': 819.2, 'ridge': 240.537, 'roofline_ms': 0.087, 'pct_of_roofline': 19.56, 'rel_err_vs_f64': 0.004}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_compile_fwd_1024.json
+I0000 00:00:1796126187.764026   96677 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126187.764081   96677 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=1
+num_cache_hits=0 {0.0%}
+num_compilations=1
+peak_compilation_memory_bytes=unknown
+
+https://symbolize.stripped_domain/r/?trace=79bd44d57abe,79bdb0a5032f,79bd44d579dc,79bd38519500,79bd3955bfc8,79bd39548770,79bd4835f044,79bd3953700d,79bd395400ee,79bd3954039d,79bd39598495,79bd536243af,79bd50ecde4a,79bd50ecdedd,79bd4a53012e,79bd4a5301a6,79bd2b17ae99,79bd2b17af42,79bd2b139fed,79bd2b139f2b,56eaee,5cc501,56ab95,5cc951,56aa6e,56ab95,5f0933,44c434,68ac13,471ef5,6813a2,63c6bc,79bdb0a351c9&map= 
+*** SIGSEGV, si_code=128, see go/general-protection-fault received by PID 96677 (TID 96677) on cpu 12; stack trace: ***
+PC: @     0x79bd44d57abe  (unknown)  tpu::ProgramHandle::~ProgramHandle()
+    @     0x79bd48300137       1888  FailureSignalHandler()
+    @     0x79bdb0a50330  1322985744  (unknown)
+    @     0x79bd44d579dd         32  tsl::AsyncValue::MakeTypeInfo<>()::{lambda()#1}::__invoke()
+    @     0x79bd38519501         32  tsl::AsyncValue::Destroy()
+    @     0x79bd3955bfc9         48  xla::TpuExecutableLoadState::LoadedProgramState::~LoadedProgramState()
+    @     0x79bd39548771         32  absl::container_internal::raw_hash_set<>::destroy_slot_fn_impl()
+    @     0x79bd4835f045        112  absl::container_internal::Clear<>()
+    @     0x79bd3953700e         64  xla::TpuExecutableLoadState::Delete()
+    @     0x79bd395400ef         48  xla::CommonPjRtLoadedExecutable::~CommonPjRtLoadedExecutable()
+    @     0x79bd3954039e         32  xla::TpuLoadedExecutable::~TpuLoadedExecutable()
+    @     0x79bd39598496         32  pjrt::PJRT_LoadedExecutable_Destroy()
+    @     0x79bd536243b0         48  std::_Function_handler<>::_M_invoke()
+    @     0x79bd50ecde4b         48  xla::PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable()
+    @     0x79bd50ecdede         32  xla::PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable()
+    @     0x79bd4a53012f         32  torch_tpu::LoadedExecutableWithMetadata::~LoadedExecutableWithMetadata()
+    @     0x79bd4a5301a7         32  std::_Sp_counted_ptr<>::_M_dispose()
+    @     0x79bd2b17ae9a         48  torch_tpu::CompiledExecutableRunner::~CompiledExecutableRunner()
+    @     0x79bd2b17af43         32  pybind11::cpp_function::initialize<>()::{lambda()#2}::__invoke()
+    @     0x79bd2b139fee         64  pybind11::cpp_function::destruct()
+    @     0x79bd2b139f2c         32  pybind11::detail::function_record_PyTypeObject_methods::tp_dealloc_impl()
+    @           0x56eaef         64  (unknown)
+    @           0x5cc502        128  (unknown)
+    @           0x56ab96         96  (unknown)
+    @           0x5cc952        128  (unknown)
+    @           0x56aa6f         96  (unknown)
+    @           0x56ab96         96  (unknown)
+    @           0x5f0934         48  (unknown)
+    @           0x44c435        352  (unknown)
+    @           0x68ac14         48  PyGC_Collect
+    @           0x471ef6        144  (unknown)
+    @           0x6813a3        288  Py_RunMain
+    @           0x63c6bd         48  Py_BytesMain
+    @     0x79bdb0a351ca        160  (unknown)
+    @     0x79bdb0a3528b         96  __libc_start_main
+    @           0x63bb55  (unknown)  _start
+https://symbolize.stripped_domain/r/?trace=79bd44d57abe,79bd48300136,79bdb0a5032f,79bd44d579dc,79bd38519500,79bd3955bfc8,79bd39548770,79bd4835f044,79bd3953700d,79bd395400ee,79bd3954039d,79bd39598495,79bd536243af,79bd50ecde4a,79bd50ecdedd,79bd4a53012e,79bd4a5301a6,79bd2b17ae99,79bd2b17af42,79bd2b139fed,79bd2b139f2b,56eaee,5cc501,56ab95,5cc951,56aa6e,56ab95,5f0933,44c434,68ac13,471ef5,6813a2,63c6bc,79bdb0a351c9,79bdb0a3528a,63bb54&map= 
+E1201 11:56:28.675219   96677 coredump_hook.cc:309] RAW: Remote crash data gathering hook invoked.
+E1201 11:56:28.675232   96677 client.cc:261] RAW: Coroner client retries enabled, will retry for up to 30 sec.
+E1201 11:56:28.675234   96677 coredump_hook.cc:404] RAW: Sending fingerprint to remote end.
+E1201 11:56:28.675263   96677 coredump_hook.cc:414] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory
+E1201 11:56:28.675265   96677 coredump_hook.cc:466] RAW: Dumping core locally.
+E1201 11:56:29.417346   96677 process_state.cc:794] RAW: Raising signal 11 with default behavior

@@ -221,6 +221,30 @@ def losses(raw):
     json.dump(out, open(os.path.join(RES, "train_losses.json"), "w"))
 
 
+# ------------------------------------------------------------------------ allow_excess_precision
+def excess(raw):
+    """Default vs flipped XLA allow_excess_precision (torch: off -> on; JAX: on -> off)."""
+    b, e = os.path.join(raw, "bench"), os.path.join(raw, "excess")
+    rows = []
+    def add(lab, flip, d0, d1, name, getc, getf, getb):
+        for which, d in [("default", d0), (flip, d1)]:
+            c, f, k = (load(os.path.join(d, f"{name}_{x}.json")) or {} for x in ("chain", "fusion", "block"))
+            if not c:
+                continue
+            cl = c.get("tensor/large", {})
+            rows.append([lab, which, tr(cl, getc[0]), tr(cl.get(getc[1]), "device_ms_per_step"),
+                         tr(f, getf[0]), tr(f.get(getf[1]), "device_ms_per_step"),
+                         tr(k, "step_ms_pipe"), tr(k.get("trace"), "device_ms_per_step")])
+    add("JAX jit", "excess off", b, os.path.join(e, "jax_off"), "jax", ("jit_ms_pipe", "trace_jit"),
+        ("jit_ms_pipe", "trace_jit"), None)
+    for m in ["strict", "fuse", "compile"]:
+        add(label("torch", m), "excess on", b, os.path.join(e, "torch_on"), f"torch_{m}", ("ms_pipe", "trace"),
+            ("ms_pipe", "trace"), None)
+    return write("excess_precision.tsv", ["framework", "allow_excess_precision", "chain_tensor_large_ms_pipe",
+                                          "chain_device_ms", "mlp_fwd_ms_pipe", "mlp_fwd_device_ms",
+                                          "block_step_ms_pipe", "block_device_ms"], rows)
+
+
 # ------------------------------------------------------------------------ parity and probes
 def parity(raw):
     d = load(os.path.join(raw, "parity", "parity_summary.json")) or {}
@@ -284,6 +308,7 @@ TABLES = {
                                 where=lambda r: r["workload"] == "fwd"),
     "train": lambda: md_table("train.tsv"),
     "parity": lambda: md_table("parity.tsv"),
+    "excess": lambda: md_table("excess_precision.tsv"),
 }
 
 
@@ -304,6 +329,6 @@ def refresh_docs():
 
 if __name__ == "__main__":
     raw = sys.argv[1]
-    micro(raw); mlp(raw); train(raw); losses(raw); parity(raw); probes(raw)
+    micro(raw); mlp(raw); train(raw); losses(raw); parity(raw); probes(raw); excess(raw)
     refresh_docs()
     print("wrote", sorted(os.listdir(RES)))

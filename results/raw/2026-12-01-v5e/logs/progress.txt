@@ -1,0 +1,8 @@
+[11:43:27] bench
+[11:52:50] probe
+[11:55:22] mlp
+[12:03:36] train
+[12:13:31] parity
+[12:14:44] ALL_DONE
+[12:16:24] excess
+[12:25:11] EXCESS_DONE

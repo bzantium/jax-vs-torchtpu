@@ -1,0 +1,68 @@
+{
+ "tensor/small": {
+  "first_ms": 408.97356100049365,
+  "ms": 1.2882000000900007,
+  "ms_pipe": 0.9513849000086338
+ },
+ "tensor/large": {
+  "first_ms": 103.32168199965963,
+  "ms": 2.0117500002925226,
+  "ms_pipe": 0.982639450012357,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.7104833984375,
+   "step_span_ms": 0.7104833984375,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 2.74513916015625,
+   "top_modules": [
+    [
+     "tt_jit_add",
+     1.0,
+     0.7105
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "first_ms": 108.90909200043097,
+  "ms": 1.7456550003771554,
+  "ms_pipe": 1.3840503999745124
+ },
+ "const/large": {
+  "first_ms": 109.29589199986367,
+  "ms": 2.483939999819995,
+  "ms_pipe": 1.4115048999883584,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.7116630859374999,
+   "step_span_ms": 0.7116630859374999,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 2.789,
+   "top_modules": [
+    [
+     "tt_jit_add",
+     1.0,
+     0.7117
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:48:01",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS": "0",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}

@@ -1,0 +1,124 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796125788.383059   86856 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 11:49:49.272839174 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796125789.284304   86856 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796125789.287233   86856 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796125789.294709   86856 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796125790.024966   86856 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+torch 2.14.1+cpu torch_tpu ? mode fuse
+== matmul
+I0000 00:00:1796125790.038723   87034 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796125790.038760   87034 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796125790.038765   87034 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep2/torch_fuse_matmul.json
+{
+ "1024": {
+  "ms": 0.2917249998972693,
+  "ms_pipe": 0.060658000029434334,
+  "tflops": 7.36132881568681,
+  "tflops_pipe": 35.40313968409661
+ },
+ "2048": {
+  "ms": 0.34485000014683465,
+  "ms_pipe": 0.09091900001294562,
+  "tflops": 49.81838241752917,
+  "tflops_pipe": 188.95796457895293
+ },
+ "4096": {
+  "ms": 1.01109000024735,
+  "ms_pipe": 0.417107949988349,
+  "tflops": 135.93147339838922,
+  "tflops_pipe": 329.50451669846876
+ },
+ "8192": {
+  "ms": 6.285555000431486,
+  "ms_pipe": 3.071407800007364,
+  "tflops": 174.92673720944634,
+  "tflops_pipe": 357.98295093649364
+ },
+ "1000": {
+  "ms": 0.18429000010655727,
+  "ms_pipe": 0.06345700003294041,
+  "tflops": 10.852460789210438,
+  "tflops_pipe": 31.517405470819664
+ },
+ "2000": {
+  "ms": 0.3695099999276863,
+  "ms_pipe": 0.07650849997844489,
+  "tflops": 43.300587272688766,
+  "tflops_pipe": 209.1270905129202
+ },
+ "4000": {
+  "ms": 1.0188050000579096,
+  "ms_pipe": 0.40313095000783505,
+  "tflops": 125.63738889456214,
+  "tflops_pipe": 317.5146934203694
+ },
+ "4100": {
+  "ms": 1.0906950005846738,
+  "ms_pipe": 0.44161699997857795,
+  "tflops": 126.37996866778425,
+  "tflops_pipe": 312.13019427849576
+ },
+ "8000": {
+  "ms": 5.859839499862574,
+  "ms_pipe": 2.872879799997463,
+  "tflops": 174.7488135168233,
+  "tflops_pipe": 356.436771215038
+ },
+ "8200": {
+  "ms": 6.480144500073948,
+  "ms_pipe": 3.1507723000231636,
+  "tflops": 170.1715139203171,
+  "tflops_pipe": 349.98911219065025
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:50:16",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}
+== precision
+/content/jvt/bench/bench_torch.py:128: UserWarning: <TorchTpu/Performance/> TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:70.)
+  f = maybe_compile(lambda a, b: a @ b)
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep2/torch_fuse_precision.json
+{
+ "medium": {
+  "ms": 1.0037994998128852,
+  "ms_pipe": 0.4120120000152383,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.48818999989453,
+  "ms_pipe": 1.1284144000001106,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.776968999976816,
+  "ms_pipe": 2.286673349999546,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:50:35",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}
+I0000 00:00:1796125836.587679   86856 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796125836.587776   86856 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=1061
+num_cache_hits=1020 {96.1%}
+num_compilations=41
+peak_compilation_memory_bytes=unknown
+

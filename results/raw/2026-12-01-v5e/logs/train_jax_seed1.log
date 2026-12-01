@@ -1,0 +1,72 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+step 50 loss 3.3061
+step 100 loss 3.0690
+step 150 loss 2.6605
+step 200 loss 2.5545
+step 250 loss 2.4968
+step 300 loss 2.4414
+step 350 loss 2.4085
+step 400 loss 2.3642
+step 450 loss 2.2870
+step 500 loss 2.1694
+step 550 loss 2.0698
+step 600 loss 1.9396
+step 650 loss 1.8880
+step 700 loss 1.7580
+step 750 loss 1.6888
+step 800 loss 1.6304
+step 850 loss 1.6163
+step 900 loss 1.5476
+step 950 loss 1.5354
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_jax_seed1.json {
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:04:00",
+  "env": {
+   "DATA_SEED": "1",
+   "RUN_TAG": "_seed1",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "device_batches": false
+ },
+ "val_loss": 1.6795387327671052,
+ "first_step_ms": 5978.295927000545,
+ "step_ms": 12.6899088615848,
+ "dispatch_ms_per_step": 8.623758663003462,
+ "tokens_per_s": 1291104.623264714,
+ "tflops": 91.76370144415463,
+ "mfu": 0.4658055910870794,
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_jax_seed1",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 12.6561984844,
+  "step_span_ms": 12.886827671999999,
+  "busy_pct": 98.21034940894646,
+  "gaps_in_step_ms": 0.23062918759999956,
+  "gap_between_ms": 0.5253588475000006,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    12.6553
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ },
+ "loss@0,100,500,last": [
+  4.905501365661621,
+  3.069045305252075,
+  2.1693601608276367,
+  1.4741765260696411
+ ]
+}

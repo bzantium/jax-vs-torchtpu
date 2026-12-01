@@ -1,0 +1,25 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126583.663104  112207 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 12:03:04.550086955 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796126584.561458  112207 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126584.564316  112207 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode fuse
+I0000 00:00:1796126585.497219  112207 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126586.245058  112207 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/mlp_torch.py:37: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  return model(x).float().pow(2).mean()
+I0000 00:00:1796126586.408483  112414 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796126586.408506  112414 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796126586.408509  112414 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+fuse train 65536 {'ms': 24.687, 'p10': 24.357, 'p90': 25.109, 'host_ms': 0.978, 'ms_pipe': 23.269, 'first_ms': 2649.174, 'tflops_pipe': 141.757, 'tflops': 133.616, 'pct_peak_flops': 67.826, 'min_gbps': 56.407, 'pct_peak_bw': 6.887, 'intensity': 2368.771, 'ridge': 240.537, 'roofline_ms': 16.744, 'pct_of_roofline': 67.826}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_fuse_train_65536.json
+I0000 00:00:1796126594.538393  112207 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126594.538437  112207 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=992
+num_cache_hits=978 {98.5%}
+num_compilations=14
+peak_compilation_memory_bytes=unknown
+
