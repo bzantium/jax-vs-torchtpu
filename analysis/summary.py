@@ -147,8 +147,22 @@ def micro(raw):
 
 
 # ------------------------------------------------------------------------ MLP sweep
+def mlp_peaks(raw):
+    """Peak memory from the mlp_mem re-run (read before queued calls), keyed (label, wl, n)."""
+    out = {}
+    for f in glob.glob(os.path.join(raw, "mlp_mem", "mlp_*.json")):
+        d = load(f) or {}
+        fw = "jax" if os.path.basename(f).startswith("mlp_jax") else "torch"
+        for k, r in d.items():
+            if not k.startswith("_") and isinstance(r, dict) and r.get("peak_mem_bytes"):
+                mode, wl, n = k.split("/")
+                out[(label(fw, mode), wl, int(n))] = r["peak_mem_bytes"]
+    return out
+
+
 def mlp(raw):
     rows = []
+    peaks = mlp_peaks(raw)
     for f in sorted(glob.glob(os.path.join(raw, "mlp", "mlp_*.json"))):
         d = load(f) or {}
         fw = "jax" if os.path.basename(f).startswith("mlp_jax") else "torch"
@@ -163,7 +177,8 @@ def mlp(raw):
             rows.append([label(fw, mode), wl, int(n), tr(r, "ms"), tr(r, "p10"), tr(r, "p90"), tr(r, "ms_pipe"),
                          tr(r, "host_ms"), tr(r, "first_ms", 0), tr(r, "tflops", 1), tr(r, "tflops_pipe", 1),
                          tr(r, "pct_of_roofline", 1), tr(r, "intensity", 0),
-                         round(r["peak_mem_bytes"] / 2**20) if r.get("peak_mem_bytes") else "",
+                         (round(peaks[(label(fw, mode), wl, int(n))] / 2**20)
+                          if (label(fw, mode), wl, int(n)) in peaks else ""),
                          tr(t, "modules_per_step", 1), tr(t, "device_ms_per_step"), tr(t, "busy_pct", 1),
                          f"{r['rel_err_vs_f64']:.2e}" if r.get("rel_err_vs_f64") is not None else ""])
     order = ["JAX jit", "torch trainer", "torch.compile", "torch fuse", "torch strict", "JAX eager"]

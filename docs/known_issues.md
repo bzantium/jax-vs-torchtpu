@@ -23,6 +23,9 @@ used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab 
   set before the first compile in a fresh process (`bench/precision_per_process` in the raw
   results). Strict eager and DeferAndFuse honor the setting. JAX's `precision=` argument works
   under jit.
+- **Views as compiled inputs recompile every step**: passing `batches_on_device[i]` (a view whose
+  storage offset changes each step) to `SingleTraceTrainer`'s step makes Dynamo recompile until
+  `FailOnRecompileLimitHit: Hard failure due to fullgraph=True`. Pass `batches_on_device[i].clone()`.
 - **XLA dumps**: `LIBTPU_INIT_ARGS=--xla_dump_to` is rejected (`Unknown command line flag
   'xla_dump_to'`). `TORCH_TPU_INTERNAL_XLA_OPTIONS="xla_dump_to=DIR"` works, but takes a single
   flag: everything after the first `=` becomes the path (a comma-separated second flag ends up in
