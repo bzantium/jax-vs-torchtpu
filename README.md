@@ -4,8 +4,8 @@ The same models and inputs, run through JAX (`jax.jit` and op-by-op eager) and
 [TorchTPU](https://torchtpu.readthedocs.io) 0.2.0 (strict eager, DeferAndFuse, `torch.compile`,
 `SingleTraceTrainer`) on one TPU v5e chip, with profiles of what each one launches on the device.
 Both compute the same math; how fast a step runs comes down to how many XLA programs it becomes
-and what goes into them. This is a benchmark and analysis repo, not a library. The write-up is a
-post on [bzantium.github.io](https://bzantium.github.io) (link added when it is published).
+and what goes into them. This is a benchmark and analysis repo, not a library. The write-up is the
+post [Same Math, Different Programs](https://bzantium.github.io/posts/jax-vs-torchtpu/).
 
 ## Results at a glance
 
@@ -94,7 +94,7 @@ bash scripts/figures.sh results/raw/2026-12-01-v5e               # docs/figures,
 | `analysis/` | `summary.py` (raw JSON to TSVs and docs tables), `parity.py`, `timeline.py`, `op_breakdown.py`, `plots.py` |
 | `results/` | TSVs behind every number, `env.tsv` (git SHA and env vars per result file), raw JSON per run ([README](results/README.md)) |
 | `docs/` | `results.md`, `known_issues.md`, `guide.md`, `notes.md` (TPU and framework background), figures |
-| `archive/2026-12-01/` | the first exploratory runs and their report |
+| `archive/` | the first exploratory runs and their report (`2026-12-01/`); the brief, plan, review ledger and journal of the research loop (`research-post/`) |
 
 Profiler traces and HLO dumps are not committed (hundreds of MB); the scripts write them next to
 the raw JSON.
