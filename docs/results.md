@@ -176,9 +176,11 @@ Source: `results/precision.tsv`, built from `results/raw/2026-12-01-v5e/` (bench
 - **Defaults match:** JAX `default` and TorchTPU `medium` give identical error (2.35e-3, one bf16
   pass). PyTorch on GPU defaults to full fp32 ("highest"), so ported code gets about 4,000x the
   matmul error on TPU unless it asks for more.
-- **torch.compile ignores the setting.** It returned the one-pass error at `high` and `highest`,
-  also when each setting ran in its own fresh process (`bench/precision_per_process` in the raw
-  results). Strict eager and DeferAndFuse honor it.
+- **Every mode honors the setting** when it compiles: with cold compile caches torch.compile gives
+  the same three errors as JAX. An earlier run showed torch.compile stuck at the one-pass error
+  for `high` and `highest`, also with one setting per process (`bench/precision_per_process`):
+  PyTorch's persistent compile cache served a program compiled at another setting. It doesn't
+  key on `float32_matmul_precision`.
 - Strict eager's one-pass matmul takes 1.96 ms against 1.03 ms for DeferAndFuse and torch.compile
   with the same error. The optimized HLO is the same except for one thing: at -O2 (DeferAndFuse)
   XLA prefetches the first operand into VMEM across programs (`copy-start`/`copy-done` into memory

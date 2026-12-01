@@ -18,11 +18,11 @@ used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab 
   `PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable` during the final garbage collection
   (`Py_RunMain -> PyGC_Collect`). It happens after the script has saved its results, so the data is
   fine, but the exit code is 139.
-- **`set_float32_matmul_precision` has no effect under `torch.compile`**: compiled fp32 matmuls
-  always ran as one bf16 pass (error 2.35e-3, the "medium" result), even with `high` or `highest`
-  set before the first compile in a fresh process (`bench/precision_per_process` in the raw
-  results). Strict eager and DeferAndFuse honor the setting. JAX's `precision=` argument works
-  under jit.
+- **PyTorch's compile cache ignores `set_float32_matmul_precision`**: with a warm cache,
+  torch.compile reused programs compiled at another precision, so `high` and `highest` gave the
+  one-pass error (2.35e-3), even with one setting per fresh process (`bench/precision_per_process`
+  in the raw results). With a cold cache (`TORCHINDUCTOR_CACHE_DIR` set to a new directory) it
+  honors the setting.
 - **Indexing a device tensor with a Python int compiles a program per index**: with all batches
   uploaded up front, `batches[i]` (a view, then `.clone()`) produced a new XLA program for every
   `i`: 45 compilations in 12 steps, 1,032 in 1,000 (no Dynamo recompiles in `TORCH_LOGS=recompiles`).
