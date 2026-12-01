@@ -72,3 +72,13 @@
 - **Decisions:** no further draft review round (limit of 3 reached; no high gap open). Remaining
   low gaps listed for Gate B.
 - **Next:** Phase 4 (README, publish checklist, preview, blog PR and /code-review, LinkedIn draft).
+
+## Phase 4, 2026-12-01
+
+- README updated to the final findings; publish checklist: secret scan clean, no private paths,
+  fresh clone (CPU) reproduces every TSV, AUTO table and figure byte for byte. Full fresh-clone
+  TPU run (about 2 h) needs approval (over the remaining cap).
+- Blog: branch rebased on main, draft PR bzantium/bzantium.github.io#42, /code-review: 2 important
+  (FINAL placeholders visible; future date), both pending user decisions; 5 nits, 4 fixed, 1 (MFU
+  rounding) checked and left.
+- **Next:** Gate B.
