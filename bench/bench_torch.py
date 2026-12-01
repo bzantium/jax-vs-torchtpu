@@ -161,6 +161,13 @@ def exp_precision():
 # WEIGHT_LAYOUT=in_out stores the MLP weights as (in, out) and computes x @ W, like the JAX side;
 # the default is nn.Linear's (out, in) with x @ W.T.
 WEIGHT_LAYOUT = os.environ.get("WEIGHT_LAYOUT", "out_in")
+# ACT=relu swaps the MLP's GELU for ReLU (run_layout.sh: does the layout cost depend on the
+# elementwise work XLA fuses into the second matmul?)
+ACT = os.environ.get("ACT", "gelu")
+
+
+def act(h):
+    return torch.relu(h) if ACT == "relu" else F.gelu(h, approximate="tanh")
 
 
 class MLP(torch.nn.Module):
@@ -175,9 +182,9 @@ class MLP(torch.nn.Module):
 
     def forward(self, x):
         if WEIGHT_LAYOUT == "in_out":
-            h = F.gelu(rms(x, self.g) @ self.w1 + self.fc1.bias, approximate="tanh")
+            h = act(rms(x, self.g) @ self.w1 + self.fc1.bias)
             return x + h @ self.w2 + self.fc2.bias
-        return x + self.fc2(F.gelu(self.fc1(rms(x, self.g)), approximate="tanh"))
+        return x + self.fc2(act(self.fc1(rms(x, self.g))))
 
 
 def exp_fusion():

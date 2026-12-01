@@ -1,0 +1,100 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796132798.933214  208440 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796132799.820283  208440 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796132799.823180  208440 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796132799.830722  208440 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796132800.650361  208440 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu torch_tpu ? mode strict allow_excess_precision False
+== block
+/content/jvt/bench/bench_torch.py:77: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  xf = x.float()
+/content/jvt/bench/bench_torch.py:78: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  return (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + eps)).to(x.dtype) * g
+/content/jvt/bench/bench_torch.py:252: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  loss = m(x).float().pow(2).mean()
+I0000 00:00:1796132800.789952  208651 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796132800.789972  208651 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796132800.789975  208651 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+USDT:2026-12-01 13:46:42 208440:208440 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796132802.623767  208440 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796132802.623779  208440 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796132802.633136  208440 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796132802.669449  208440 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796132802.732486  208440 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796132802.732523  208440 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796132802.734303  208440 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_13_46_42/c632dda23c9a.xplane.pb
+I0000 00:00:1796132802.734312  208440 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 13:46:42 208440:208440 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 13:46:42.737402797 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/2026-12-01-v5e/checks/lb_torch_on/torch_strict_block.json
+{
+ "first_ms": 1113.915571000689,
+ "step_ms": 6.3112395009738975,
+ "step_ms_pipe": 5.611136049992638,
+ "attn": "sdpa",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 65.0,
+  "unique_modules": 18,
+  "device_ms_per_step": 5.4355939453125,
+  "step_span_ms": 6.354190429687501,
+  "busy_pct": 85.54345365409237,
+  "gaps_in_step_ms": 0.918596484375,
+  "gap_between_ms": 0.466633544921875,
+  "top_modules": [
+   [
+    "tt_jit_linear_backward",
+    4.0,
+    1.5355
+   ],
+   [
+    "tt_jit_linear",
+    4.0,
+    0.8255
+   ],
+   [
+    "tt_jit_mul",
+    15.0,
+    0.6383
+   ],
+   [
+    "tt_jit_scaled_dot_product_cudnn_attention_backward",
+    1.0,
+    0.528
+   ],
+   [
+    "tt_jit_scaled_dot_product_cudnn_attention",
+    1.0,
+    0.3165
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    8.0,
+    0.3127
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "6a8850c",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:46:42",
+  "env": {
+   "MODE": "strict",
+   "LIBTPU_INIT_ARGS": "--xla_tpu_use_enhanced_launch_barrier=true",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_fj9qj2et"
+  }
+ }
+}
+I0000 00:00:1796132803.824485  208440 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796132803.824667  208440 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=8582
+num_cache_hits=8539 {99.4%}
+num_compilations=43
+peak_compilation_memory_bytes=unknown
+

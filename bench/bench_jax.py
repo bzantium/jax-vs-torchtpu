@@ -131,14 +131,27 @@ def rms(x, g):
 # WEIGHT_LAYOUT=out_in stores the MLP weights as (out, in) and computes x @ W.T, like nn.Linear;
 # the default is (in, out) with x @ W.
 WEIGHT_LAYOUT = os.environ.get("WEIGHT_LAYOUT", "in_out")
+# ACT=relu swaps GELU for ReLU; ACT=gelu_sigmoid writes the tanh GELU as x * sigmoid(2u), the form
+# TorchTPU's lowering produces (exp and divide instead of tanh). See run_layout.sh.
+ACT = os.environ.get("ACT", "gelu")
+
+
+def act(h):
+    if ACT == "relu":
+        return jax.nn.relu(h)
+    if ACT == "gelu_sigmoid":
+        hf = h.astype(jnp.float32)
+        u = 0.7978845608 * (hf + 0.044715 * hf * hf * hf)
+        return (hf / (1 + jnp.exp(-2 * u))).astype(h.dtype)
+    return jax.nn.gelu(h, approximate=True)
 
 
 def mlp_block(params, x):
     w1, b1, w2, b2, g = params
     if WEIGHT_LAYOUT == "out_in":
-        h = jax.nn.gelu(rms(x, g) @ w1.T + b1, approximate=True)
+        h = act(rms(x, g) @ w1.T + b1)
         return x + h @ w2.T + b2
-    h = jax.nn.gelu(rms(x, g) @ w1 + b1, approximate=True)
+    h = act(rms(x, g) @ w1 + b1)
     return x + h @ w2 + b2
 
 

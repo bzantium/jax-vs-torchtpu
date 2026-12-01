@@ -213,9 +213,35 @@ Source: `results/fusion.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_
   fusion takes 182 us in TorchTPU against 100 us in JAX, while the first matmul is 93 us on both.
   With the TorchTPU weights stored as (in, out) (`WEIGHT_LAYOUT=in_out`), DeferAndFuse's program
   drops to 0.219 ms and torch.compile's to 0.235 ms; JAX with (out, in) weights only moves from
-  0.202 to 0.212 ms. Why XLA handles the transposed weight well in JAX's program and not in
-  TorchTPU's is not established. The GPT and MLP-sweep models use (in, out) weights on both sides,
+  0.202 to 0.212 ms. The GPT and MLP-sweep models use (in, out) weights on both sides,
   so they don't have this difference; E4 to E6 use `nn.Linear`.
+- **The layout cost comes from the GELU fused into the second matmul, not from the matmul**
+  (`scripts/run_layout.sh`, `results/raw/2026-12-01-v5e/layout/`, HLO excerpts in
+  `checks/hlo_excerpts.txt`). In the optimized HLO both frameworks lower the transposed weight the
+  same way: no transpose, a convolution with `dim_labels=bf_oi->bf` for (out, in) and `bf_io` for
+  (in, out), and the same fusions and layouts in the entry computation. What differs is the GELU
+  that XLA fuses into the second matmul's operand: JAX's `jax.nn.gelu(approximate=True)` is
+  `0.5 x (1 + tanh(u))`; TorchTPU lowers `F.gelu(approximate="tanh")` as `x / (1 + exp(-2u))`, an
+  exponential and a divide. Device ms of the MLP forward (2048 tokens, one program each):
+
+  | Activation | Framework | (out, in) | (in, out) |
+  |---|---|---:|---:|
+  | GELU, tanh form | JAX jit | 0.212 | 0.202 |
+  | GELU, exp/divide form (`ACT=gelu_sigmoid`) | JAX jit | 0.284 | 0.237 |
+  | GELU (TorchTPU's lowering) | torch.compile | 0.282 | 0.235 |
+  | GELU (TorchTPU's lowering) | torch fuse | 0.306 | 0.219 |
+  | ReLU (`ACT=relu`) | JAX jit | 0.193 | 0.192 |
+  | ReLU | torch.compile | 0.191 | 0.190 |
+  | ReLU | torch fuse | 0.215 | 0.214 |
+
+  JAX with the exp/divide GELU matches torch.compile to 2 us in both layouts, and with ReLU the
+  layout makes no difference on any side. The (out, in) layout costs 1 us with ReLU, 10 us with
+  the tanh GELU and 47 us with the exp/divide GELU (JAX; 47 us in torch.compile too): the price of
+  the layout grows with the elementwise work fused in front of the matmul. Why the (out, in) contraction
+  makes the fused prologue dearer (recomputation per tile, or less overlap with the MXU) is not
+  visible in the HLO; it would need the TPU's per-op schedule. This also accounts for the
+  remaining 8-16% gap of the single TorchTPU program after the layout fix (0.219-0.235 against
+  0.202 ms): JAX with the same GELU form takes 0.237.
 - JAX eager dispatches 21 programs for the same forward.
 
 ## E5. Recompiling for 24 sequence lengths
@@ -277,8 +303,8 @@ Source: `results/block.tsv`, built from `results/raw/2026-12-01-v5e/` (bench/*_b
   Splitting itself (`CompileTraversal`, `SplitTraversal`) is about 0.1 ms. Probably the cause; it
   is also why its per-call time (5.9 ms) is far above its queued time (3.5 ms).
 - Written-out attention helps torch.compile (3.2 -> 2.7 ms queued). Its SDPA path spends most of
-  its time in layout copies (see the GPT section), probably because the attention op and its
-  transposes can't be fused with their neighbors. It costs strict eager and DeferAndFuse a little.
+  its time in layout copies (see the GPT section); the HLO traces them to the SDPA op's
+  `as_strided_inverse` (see "Checks"). It costs strict eager and DeferAndFuse a little.
 
 ## E7. A host read every step
 
@@ -495,6 +521,10 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
 | JAX jit | bf16 | 1 | excess0 | 13.37 | 7.0 | 9.08 | 87.1 | 44.2 | 1.6342 | 1.4411 | 4.9054 | 2.0 | 13.333 | 98.3 |
 | torch trainer | bf16 | 1 | excess1 | 11.23 | 3.7 | 1.79 | 103.7 | 52.6 | 1.662 | 1.4931 | 4.9055 | 1.0 | 11.027 | 100.0 |
 | torch.compile | bf16 | 1 | excess1 | 42.27 | 10.5 | 17.06 | 27.5 | 14.0 | 1.5966 | 1.3909 | 4.9055 | 5.0 | 41.274 | 99.9 |
+| JAX jit | bf16 | 1 | lboff | 12.69 | 5.7 | 8.62 | 91.8 | 46.6 | 1.6795 | 1.5036 | 4.9055 | 2.0 | 12.654 | 97.7 |
+| torch fuse | bf16 | 1 | lbon | 32.51 | 6.3 | 16.91 | 35.8 | 18.2 | 1.603 | 1.405 | 4.9055 | 154.0 | 26.294 | 87.5 |
+| torch strict | bf16 | 1 | lbon | 43.3 | 1.2 | 21.83 | 26.9 | 13.6 | 1.6509 | 1.4693 | 4.9055 | 438.0 | 40.662 | 92.0 |
+| torch trainer | bf16 | 1 | lbon | 11.22 | 14.6 | 1.87 | 103.8 | 52.7 | 1.662 | 1.4931 | 4.9055 | 1.0 | 11.026 | 100.0 |
 | torch trainer | bf16 | 1 | manual32attn | 15.25 | 15.0 | 1.71 | 76.4 | 38.8 | 1.5899 | 1.3847 | 4.9055 | 1.0 | 15.052 | 100.0 |
 | torch trainer | bf16 | 11 | manual32attn | 15.25 | 15.1 | 1.92 | 76.4 | 38.8 | 1.5955 | 1.3739 | 4.9037 | 1.0 | 15.053 | 100.0 |
 | torch trainer | bf16 | 1 | manualattn | 12.09 | 17.5 | 1.78 | 96.3 | 48.9 | 1.5957 | 1.3715 | 4.9055 | 1.0 | 11.87 | 100.0 |
@@ -531,8 +561,11 @@ Source: `results/train.tsv`, built from `results/raw/2026-12-01-v5e/` (train/tra
   than JAX's bf16-in, fp32-out matmul, so the fp32 row probably overstates the gap. Losses stay in
   the band of the default runs.
 - **torch.compile's GPT step is mostly layout copies:** 24 of its 41 ms on the device are `copy`,
-  `as_strided_inverse` and `as_strided` (StableHLO has no strided views, so the transposes around
-  SDPA become copies). With attention written out the copies drop to 5.8 ms and the step to 21 ms.
+  `as_strided_inverse` and `as_strided`. The optimized HLO names their source: 12 copies in the
+  forward and 48 in the backward come from `scaled_dot_product_cudnn_attention` and its backward
+  (`as_strided_inverse`), plus 32 `as_strided` from `copy_` in the backward; the written-out
+  attention has none of them ("Checks" below). With attention written out the copies drop to
+  5.8 ms and the step to 21 ms.
 - **Losses:** step 0 is identical (4.9055). Over the last 100 steps the three batch orders give
   1.35-1.50 for JAX and 1.39-1.56 for the trainer. The other modes land inside that band (a band
   over batch orders, one run each).
@@ -557,6 +590,28 @@ autograd.Function) or torch.compile (the backend fails on the reshape after it),
 - At these sequence lengths (256 and 512) the fused kernel doesn't beat XLA's attention in JAX;
   it is built for long sequences. In TorchTPU it doesn't change the program count, which is what
   sets the time in these modes.
+
+## Checks
+
+`scripts/run_checks.sh`, `results/raw/2026-12-01-v5e/checks/`, logs `logs/check_*.log`.
+
+- **Where torch.compile breaks the train step** (`TORCH_LOGS=graph_breaks`, block and GPT, same
+  three breaks in both): `Optimizer.zero_grad` is on Dynamo's skip list ("intentionally marked
+  ... should not be traced"); the optimizer step calls `torch._dynamo.graph_break()` itself
+  (`torch/optim/optimizer.py:78`, logged three times); and `loss.backward()` breaks because
+  "torch.autograd.grad() consumes grad_fns that are needed by tensors returned from this compiled
+  function".
+- **The launch-barrier flag** JAX adds at import (`--xla_tpu_use_enhanced_launch_barrier=true`)
+  doesn't change the comparison. GPT ms per step, default against flipped: JAX 12.69 / 12.69 (off),
+  trainer 11.24 / 11.22 (on), DeferAndFuse 32.78 / 32.51, strict eager 43.51 / 43.30. Transformer
+  block, queued: JAX 2.069 / 2.068, torch.compile 3.190 / 3.189, DeferAndFuse 3.497 / 3.515, strict
+  eager 5.83 / 5.61; per call strict eager is 6.31 both ways. The flag shrinks the gaps inside a
+  strict-eager step in the profile (2.37 -> 0.92 ms), which the unprofiled timing barely shows.
+- **torch.compile's copies around SDPA** come from the attention op itself: in the optimized HLO of
+  the GPT step (`ATTN=sdpa`), the forward has 12 copies with op_name
+  `scaled_dot_product_cudnn_attention/as_strided_inverse` (two per layer), the backward 36
+  `..._backward/as_strided_inverse`, 12 more from the backward op and 32 `copy_/as_strided`. With
+  `ATTN=manual` none of these appear. Excerpts: `checks/hlo_excerpts.txt`.
 
 ## Numerical parity
 
