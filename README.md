@@ -20,13 +20,14 @@ weights and batches on both sides:
 
 | Framework / mode | ms per step | MFU | XLA programs per step | Loss, last 100 steps |
 |---|---:|---:|---:|---:|
-| TorchTPU `SingleTraceTrainer` | **11.2** | **52.6%** | 1 | 1.39-1.56 (3 batch orders) |
-| `jax.jit` | 12.7 | 46.6% | 1 | 1.35-1.50 (3 batch orders) |
+| `jax.jit`, attention scores in bf16 | **10.2** | **57.8%** | 1 | 1.46-1.48 (2 batch orders) |
+| TorchTPU `SingleTraceTrainer` (scores in bf16) | 11.2 | 52.6% | 1 | 1.39-1.56 (3 batch orders) |
+| `jax.jit` with `jax.nn.dot_product_attention` (scores in fp32) | 12.7 | 46.6% | 1 | 1.35-1.50 (3 batch orders) |
 | TorchTPU DeferAndFuse | 32.8 | 18.0% | 154 | 1.41 |
 | `torch.compile(backend="tpu")` | 42.3 | 14.0% | 5 | 1.49 |
 | TorchTPU strict eager (default) | 43.5 | 13.6% | 438 | 1.47 |
 
-The two one-program rows don't do the same arithmetic: `jax.nn.dot_product_attention` stores the
+The default JAX and trainer rows don't do the same arithmetic: `jax.nn.dot_product_attention` stores the
 attention scores in fp32 for bf16 inputs, TorchTPU's attention in the trainer stores them in bf16.
 With the score precision matched, JAX is faster both ways: 10.2 against 11.2 ms with bf16 scores,
 12.7 against 15.3 ms with fp32 scores. torch.compile drops to 21.4 ms with
