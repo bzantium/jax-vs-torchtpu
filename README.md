@@ -32,7 +32,7 @@ The default JAX and trainer rows don't do the same arithmetic: `jax.nn.dot_produ
 attention scores in fp32 for bf16 inputs, TorchTPU's attention in the trainer stores them in bf16.
 With bf16 scores JAX leads by 1.0 ms; that lead is TorchTPU's GELU lowering (`exp` and a divide
 instead of `tanh`), and with ReLU in both the trainer is 4% ahead (9.9 against 10.3 ms). With
-identical written-out attention code the trainer is 18% behind (12.1 against 10.2 ms), for a
+identical written-out attention code the trainer is 15% behind (12.1 against 10.2 ms), for a
 reason not found. At seq 1024 and d 768, JAX with Pallas splash attention (46.7 ms) is 25% faster
 than the trainer's best (62.1 ms, SDPA); splash doesn't run inside the trainer. Times are the mean
 per step over 997 steps after 3 warmup steps, one run per row unless noted. All numbers, with the file each comes from: [docs/results.md](docs/results.md).
