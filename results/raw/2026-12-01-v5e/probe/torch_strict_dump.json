@@ -1,0 +1,28 @@
+{
+ "dir": "/content/jvt/results/raw/2026-12-01-v5e/dumps/mlp_strict",
+ "modules_after_opt": 13,
+ "modules": [
+  "module_0000.tt_jit_ones.cl_994787025.after_optimizations.txt",
+  "module_0001.tt_jit_to_copy_copy_.cl_994787025.after_optimizations.txt",
+  "module_0004.tt_jit_pow.cl_994787025.after_optimizations.txt",
+  "module_0008.tt_jit_mean.cl_994787025.after_optimizations.txt",
+  "module_0013.tt_jit_rsqrt.cl_994787025.after_optimizations.txt",
+  "module_0018.tt_jit_mul.cl_994787025.after_optimizations.txt",
+  "module_0019.tt_jit_add.cl_994787025.after_optimizations.txt",
+  "module_0022.tt_jit_to_copy_copy_.cl_994787025.after_optimizations.txt",
+  "module_0023.tt_jit_mul.cl_994787025.after_optimizations.txt",
+  "module_0027.tt_jit_linear.cl_994787025.after_optimizations.txt",
+  "module_0030.tt_jit_gelu.cl_994787025.after_optimizations.txt",
+  "module_0033.tt_jit_linear.cl_994787025.after_optimizations.txt",
+  "module_0035.tt_jit_add.cl_994787025.after_optimizations.txt"
+ ],
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:54:46",
+  "env": {
+   "MODE": "strict",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/2026-12-01-v5e/dumps/mlp_strict"
+  }
+ }
+}

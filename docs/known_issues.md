@@ -23,9 +23,21 @@ used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab 
   set before the first compile in a fresh process (`bench/precision_per_process` in the raw
   results). Strict eager and DeferAndFuse honor the setting. JAX's `precision=` argument works
   under jit.
-- **Views as compiled inputs recompile every step**: passing `batches_on_device[i]` (a view whose
-  storage offset changes each step) to `SingleTraceTrainer`'s step makes Dynamo recompile until
-  `FailOnRecompileLimitHit: Hard failure due to fullgraph=True`. Pass `batches_on_device[i].clone()`.
+- **Device-resident batches recompile `SingleTraceTrainer` every step**: with all batches uploaded
+  up front and `batches[i]` passed to the compiled step, Dynamo recompiled until
+  `FailOnRecompileLimitHit: Hard failure due to fullgraph=True`. Passing `batches[i].clone()`
+  avoids the failure, but the run still compiled 1,032 times in 1,000 steps (22.7 ms/step against
+  11.2 ms with a host upload per step; device time per step is unchanged). Cause not found; the
+  benchmarks upload each batch from the host.
+- **`torch.compile` first-call times can be warm across processes**: PyTorch's own compile caches
+  (FX graph / AOT autograd, under `/tmp/torchinductor_<user>`) persist between processes, so a
+  repeated `torch.compile` run can compile faster (E5 with `recompile_limit=64`: 12.2 s in an
+  earlier run, 2.2 s when rerun after the same shapes had been compiled). TorchTPU's own compile
+  cache does not persist by default (each repeat recompiled the same 33 programs), and JAX's
+  persistent cache is off. Clear `/tmp/torchinductor_*` for cold numbers.
+- **`allow_excess_precision` on TorchTPU changes numerics but not speed**: setting
+  `torch.tpu.allow_excess_precision = True` left every measured time unchanged, but changed the
+  `torch.compile` training loss curve (SingleTraceTrainer's stayed bit-identical).
 - **XLA dumps**: `LIBTPU_INIT_ARGS=--xla_dump_to` is rejected (`Unknown command line flag
   'xla_dump_to'`). `TORCH_TPU_INTERNAL_XLA_OPTIONS="xla_dump_to=DIR"` works, but takes a single
   flag: everything after the first `=` becomes the path (a comma-separated second flag ends up in

@@ -1,0 +1,68 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126610.415476  112942 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796126611.339615  112942 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126611.342541  112942 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode trainer
+I0000 00:00:1796126612.310317  112942 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126613.077565  112942 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/mlp_torch.py:76: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> SingleTraceTrainer is experimental and subject to change: SingleTraceTrainer is experimental and may change or be removed without notice.
+  tr = torch.tpu.optimizers.SingleTraceTrainer(
+/content/jvt/bench/mlp_torch.py:82: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> make_compiled_train_step is experimental and subject to change: make_compiled_train_step() is experimental and may change or be removed without notice.
+  step = tr.make_compiled_train_step(example_inputs=x)
+trainer train 65536 {'ms': 20.304, 'p10': 20.256, 'p90': 20.402, 'host_ms': 0.291, 'ms_pipe': 19.641, 'first_ms': 487.162, 'tflops_pipe': 167.94, 'tflops': 162.458, 'pct_peak_flops': 82.466, 'min_gbps': 68.583, 'pct_peak_bw': 8.374, 'intensity': 2368.771, 'ridge': 240.537, 'roofline_ms': 16.744, 'pct_of_roofline': 82.466}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_trainer_train_65536.json
+I0000 00:00:1796126615.334933  112942 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126615.334962  112942 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+peak_compilation_memory_bytes=unknown
+
+https://symbolize.stripped_domain/r/?trace=7f7103957ac4,7f716f6b532f,7f71039579dc,7f70f7119500,7f70f815bfc8,7f70f8148770,7f7106f5f044,7f70f813700d,7f70f81400ee,7f70f814039d,7f70f8198495,7f71122923af,7f710fb3be4a,7f710fb3bedd,7f710919e12e,7f710919e1a6,7f70e9dcae99,7f70e9dcaf42,7f70e9d89fed,7f70e9d89f2b,56eaee,5cc501,56ab95,5cc951,56aa6e,56ab95,5f0933,44c434,68ac13,471ef5,6813a2,63c6bc,7f716f69a1c9&map= 
+*** SIGSEGV (@0x88), si_code=1, see go/stacktraces#s15 received by PID 112942 (TID 112942) on cpu 4; stack trace: ***
+PC: @     0x7f7103957ac4  (unknown)  tpu::ProgramHandle::~ProgramHandle()
+    @     0x7f7106f00137       1888  FailureSignalHandler()
+    @     0x7f716f6b5330  2092139504  (unknown)
+    @     0x7f71039579dd         32  tsl::AsyncValue::MakeTypeInfo<>()::{lambda()#1}::__invoke()
+    @     0x7f70f7119501         32  tsl::AsyncValue::Destroy()
+    @     0x7f70f815bfc9         48  xla::TpuExecutableLoadState::LoadedProgramState::~LoadedProgramState()
+    @     0x7f70f8148771         32  absl::container_internal::raw_hash_set<>::destroy_slot_fn_impl()
+    @     0x7f7106f5f045        112  absl::container_internal::Clear<>()
+    @     0x7f70f813700e         64  xla::TpuExecutableLoadState::Delete()
+    @     0x7f70f81400ef         48  xla::CommonPjRtLoadedExecutable::~CommonPjRtLoadedExecutable()
+    @     0x7f70f814039e         32  xla::TpuLoadedExecutable::~TpuLoadedExecutable()
+    @     0x7f70f8198496         32  pjrt::PJRT_LoadedExecutable_Destroy()
+    @     0x7f71122923b0         48  std::_Function_handler<>::_M_invoke()
+    @     0x7f710fb3be4b         48  xla::PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable()
+    @     0x7f710fb3bede         32  xla::PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable()
+    @     0x7f710919e12f         32  torch_tpu::LoadedExecutableWithMetadata::~LoadedExecutableWithMetadata()
+    @     0x7f710919e1a7         32  std::_Sp_counted_ptr<>::_M_dispose()
+    @     0x7f70e9dcae9a         48  torch_tpu::CompiledExecutableRunner::~CompiledExecutableRunner()
+    @     0x7f70e9dcaf43         32  pybind11::cpp_function::initialize<>()::{lambda()#2}::__invoke()
+    @     0x7f70e9d89fee         64  pybind11::cpp_function::destruct()
+    @     0x7f70e9d89f2c         32  pybind11::detail::function_record_PyTypeObject_methods::tp_dealloc_impl()
+    @           0x56eaef         64  (unknown)
+    @           0x5cc502        128  (unknown)
+    @           0x56ab96         96  (unknown)
+    @           0x5cc952        128  (unknown)
+    @           0x56aa6f         96  (unknown)
+    @           0x56ab96         96  (unknown)
+    @           0x5f0934         48  (unknown)
+    @           0x44c435        352  (unknown)
+    @           0x68ac14         48  PyGC_Collect
+    @           0x471ef6        144  (unknown)
+    @           0x6813a3        288  Py_RunMain
+    @           0x63c6bd         48  Py_BytesMain
+    @     0x7f716f69a1ca        160  (unknown)
+    @     0x7f716f69a28b         96  __libc_start_main
+    @           0x63bb55  (unknown)  _start
+https://symbolize.stripped_domain/r/?trace=7f7103957ac4,7f7106f00136,7f716f6b532f,7f71039579dc,7f70f7119500,7f70f815bfc8,7f70f8148770,7f7106f5f044,7f70f813700d,7f70f81400ee,7f70f814039d,7f70f8198495,7f71122923af,7f710fb3be4a,7f710fb3bedd,7f710919e12e,7f710919e1a6,7f70e9dcae99,7f70e9dcaf42,7f70e9d89fed,7f70e9d89f2b,56eaee,5cc501,56ab95,5cc951,56aa6e,56ab95,5f0933,44c434,68ac13,471ef5,6813a2,63c6bc,7f716f69a1c9,7f716f69a28a,63bb54&map= 
+E1201 12:03:36.289615  112942 coredump_hook.cc:309] RAW: Remote crash data gathering hook invoked.
+E1201 12:03:36.289630  112942 client.cc:261] RAW: Coroner client retries enabled, will retry for up to 30 sec.
+E1201 12:03:36.289632  112942 coredump_hook.cc:404] RAW: Sending fingerprint to remote end.
+E1201 12:03:36.289660  112942 coredump_hook.cc:414] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory
+E1201 12:03:36.289663  112942 coredump_hook.cc:466] RAW: Dumping core locally.
+E1201 12:03:36.879238  112942 process_state.cc:794] RAW: Raising signal 11 with default behavior

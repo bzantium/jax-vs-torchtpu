@@ -1,0 +1,26 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796127905.431632  147671 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796127906.365904  147671 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796127906.368904  147671 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796127906.377167  147671 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796127907.137759  147671 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:65: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision False
+torch 2.14.1+cpu mode trainer
+/content/jvt/bench/mlp_torch.py:76: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> SingleTraceTrainer is experimental and subject to change: SingleTraceTrainer is experimental and may change or be removed without notice.
+  tr = torch.tpu.optimizers.SingleTraceTrainer(
+/content/jvt/bench/mlp_torch.py:82: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> make_compiled_train_step is experimental and subject to change: make_compiled_train_step() is experimental and may change or be removed without notice.
+  step = tr.make_compiled_train_step(example_inputs=x)
+trainer train 65536 {'ms': 20.376, 'p10': 20.292, 'p90': 20.475, 'host_ms': 0.313, 'ms_pipe': 19.64, 'first_ms': 473.777, 'tflops_pipe': 167.95, 'tflops': 161.887, 'pct_peak_flops': 82.176, 'min_gbps': 68.342, 'pct_peak_bw': 8.345, 'intensity': 2368.771, 'ridge': 240.537, 'roofline_ms': 16.744, 'pct_of_roofline': 82.176}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp_mem/mlp_torch_trainer_train_65536.json
+I0000 00:00:1796127910.426644  147671 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796127910.426672  147671 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+peak_compilation_memory_bytes=unknown
+

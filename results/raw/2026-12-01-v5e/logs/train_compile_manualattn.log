@@ -1,0 +1,121 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126931.800376  119013 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796126932.686324  119013 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126932.689262  119013 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode compile attn manual
+I0000 00:00:1796126932.941576  119013 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126933.693132  119013 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+W1201 12:08:54.584000 119013 torch/_logging/_internal.py:1394] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+I0000 00:00:1796126937.832604  119013 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796126937.832631  119013 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796126937.832635  119013 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+step 50 loss 3.2927
+step 100 loss 2.8095
+step 150 loss 2.5976
+step 200 loss 2.5333
+step 250 loss 2.4869
+step 300 loss 2.4322
+step 350 loss 2.3728
+step 400 loss 2.3166
+step 450 loss 2.1901
+step 500 loss 2.0588
+step 550 loss 1.9570
+step 600 loss 1.8553
+step 650 loss 1.7862
+step 700 loss 1.6749
+step 750 loss 1.6128
+step 800 loss 1.5605
+step 850 loss 1.5309
+step 900 loss 1.4776
+step 950 loss 1.4607
+USDT:2026-12-01 12:09:28 119013:119013 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796126968.338479  119013 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796126968.338493  119013 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796126968.348443  119013 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796126968.554632  119013 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796126968.826042  119013 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796126968.826074  119013 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796126968.834124  119013 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_09_28/c632dda23c9a.xplane.pb
+I0000 00:00:1796126968.834143  119013 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:09:28 119013:119013 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 12:09:28.922416512 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_torch_compile_seed1_manualattn.json {
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:09:30",
+  "env": {
+   "ATTN": "manual",
+   "MODE": "compile",
+   "RUN_TAG": "_seed1_manualattn"
+  },
+  "device_batches": false
+ },
+ "val_loss": 1.6324551105499268,
+ "first_step_ms": 12354.20789499949,
+ "step_ms": 21.415867510532024,
+ "dispatch_ms_per_step": 8.099155152440115,
+ "tokens_per_s": 765040.2203853091,
+ "tflops": 54.37430949529962,
+ "mfu": 0.276011723326394,
+ "attn": "manual",
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "True",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 5.0,
+  "unique_modules": 4,
+  "device_ms_per_step": 19.783863476562498,
+  "step_span_ms": 19.831166992187498,
+  "busy_pct": 99.76146882508914,
+  "gaps_in_step_ms": 0.047303515625,
+  "gap_between_ms": 3.6441220703125,
+  "top_modules": [
+   [
+    "tt_jit_export_L589C0_fx_to_mlir_traverse_and_compile_compile_mlir_as_strided",
+    2.0,
+    17.0962
+   ],
+   [
+    "tt_jit_ones_like",
+    1.0,
+    2.3979
+   ],
+   [
+    "tt_jit_adam_L770C0__multi_tensor_adam_foreach_addcdiv",
+    1.0,
+    0.2892
+   ],
+   [
+    "tt_jit",
+    1.0,
+    0.0006
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_torch_compile_seed1_manualattn",
+ "first_call_ms": 12354.20789499949,
+ "loss@0,100,500,last": [
+  4.905465602874756,
+  2.8094661235809326,
+  2.058750867843628,
+  1.4217907190322876
+ ]
+}
+I0000 00:00:1796126971.137313  119013 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126971.137372  119013 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=4608
+num_cache_hits=4569 {99.1%}
+num_compilations=39
+peak_compilation_memory_bytes=unknown
+

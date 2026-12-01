@@ -1,0 +1,39 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796127469.301637  129177 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796127470.188729  129177 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796127470.191761  129177 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796127470.203955  129177 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796127471.050358  129177 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:63: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  torch.tpu.allow_excess_precision = v == "1"
+/content/jvt/bench/bench_torch.py:65: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision True
+torch 2.14.1+cpu mode trainer
+/content/jvt/bench/mlp_torch.py:76: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> SingleTraceTrainer is experimental and subject to change: SingleTraceTrainer is experimental and may change or be removed without notice.
+  tr = torch.tpu.optimizers.SingleTraceTrainer(
+/content/jvt/bench/mlp_torch.py:82: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> make_compiled_train_step is experimental and subject to change: make_compiled_train_step() is experimental and may change or be removed without notice.
+  step = tr.make_compiled_train_step(example_inputs=x)
+USDT:2026-12-01 12:17:51 129177:129177 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796127471.676734  129177 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796127471.676764  129177 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796127471.684227  129177 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796127471.689447  129177 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796127471.721043  129177 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796127471.721058  129177 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796127471.721504  129177 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_17_51/c632dda23c9a.xplane.pb
+I0000 00:00:1796127471.721510  129177 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:17:51 129177:129177 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 12:17:51.714503203 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+trainer train 1024 {'ms': 0.878, 'p10': 0.852, 'p90': 0.903, 'host_ms': 0.25, 'ms_pipe': 0.366, 'first_ms': 445.93, 'tflops_pipe': 140.932, 'tflops': 58.699, 'pct_peak_flops': 29.796, 'min_gbps': 81.208, 'pct_peak_bw': 9.915, 'intensity': 722.824, 'ridge': 240.537, 'roofline_ms': 0.262, 'pct_of_roofline': 29.796}
+saved /content/jvt/results/raw/2026-12-01-v5e/excess/mlp_torch_on/mlp_torch_trainer_train_1024.json
+I0000 00:00:1796127471.736073  129177 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796127471.736092  129177 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+peak_compilation_memory_bytes=unknown
+

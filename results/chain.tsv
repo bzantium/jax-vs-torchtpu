@@ -1,0 +1,29 @@
+variant	size	framework	first_ms	ms	ms_pipe	modules_per_call	device_ms
+tensor	small	JAX jit	54.3	0.138	0.048		
+tensor	small	JAX eager		6.484	9.696		
+tensor	small	JAX eager (disable_jit)		14.616	14.57		
+tensor	large	JAX jit	289.4	0.561	0.376	1.0	0.364
+tensor	large	JAX eager		13.524	13.407	128.0	13.139
+tensor	large	JAX eager (disable_jit)		14.969	15.316		
+const	small	JAX jit	47.9	0.212	0.076		
+const	small	JAX eager		14.257	10.54		
+const	small	JAX eager (disable_jit)		36.795	37.192		
+const	large	JAX jit	128.6	0.29	0.111	1.0	0.102
+const	large	JAX eager		13.581	13.419	128.0	13.141
+const	large	JAX eager (disable_jit)		35.85	33.434		
+tensor	small	torch strict	333.9	10.012	9.503		
+tensor	large	torch strict	77.2	13.745	13.454	128.0	13.183
+const	small	torch strict	32.9	7.812	6.374		
+const	large	torch strict	70.0	13.843	13.544	128.0	13.247
+tensor	small	torch fuse	331.3	6.621	6.33		
+tensor	large	torch fuse	202.2	10.589	10.084	64.0	10.032
+const	small	torch fuse	38.4	7.807	6.592		
+const	large	torch fuse	207.5	10.75	10.23	64.0	10.131
+tensor	small	torch fuse, repeated-op heuristic off	409.0	1.288	0.951		
+tensor	large	torch fuse, repeated-op heuristic off	103.3	2.012	0.983	1.0	0.71
+const	small	torch fuse, repeated-op heuristic off	108.9	1.746	1.384		
+const	large	torch fuse, repeated-op heuristic off	109.3	2.484	1.412	1.0	0.712
+tensor	small	torch.compile	667.0	0.229	0.085		
+tensor	large	torch.compile	1002.6	1.028	0.729	1.0	0.71
+const	small	torch.compile	109.6	0.204	0.067		
+const	large	torch.compile	108.2	0.368	0.117	1.0	0.102

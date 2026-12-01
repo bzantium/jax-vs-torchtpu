@@ -30,6 +30,22 @@ scalars `1.0001` and `0.0001`.
 <!-- AUTO:chain -->
 <!-- /AUTO:chain -->
 
+- **Per-op dispatch costs the same on both sides.** Op by op, the large chain takes 13.5 ms in JAX
+  eager and 13.7 ms in torch strict: 128 programs of ~0.1 ms of device work each. JAX's
+  `disable_jit` mode is slower (15.0 ms; 36 ms with constant scalars) because it also unrolls JAX's
+  own jitted helpers; it is a debugging mode, not JAX's eager mode.
+- **Python scalars are not the same thing in the two frameworks.** With constants, JAX's jit
+  program is a single `x + 0.006409`: the scalars become bf16 constants, `1.0001` rounds to `1.0`,
+  and XLA folds 64 adds into one (0.10 ms on the device). TorchTPU passes Python scalars to the
+  program as runtime `f64[]` arguments, so all 128 ops run (0.71 ms in `torch.compile`).
+- **With runtime scalars (`tensor`), the fused programs still differ by 2x** (JAX 0.36 ms, torch.compile
+  and DeferAndFuse 0.71 ms on the device). That is XLA's `allow_excess_precision`, on in JAX and
+  off in TorchTPU: see the excess-precision section below.
+- **DeferAndFuse cuts this loop into 64 programs** of one mul and one add each (10.0 ms), because
+  its repeated-op heuristic sees the loop body repeat. With
+  `TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS=0` the chain is one program (2.0 ms per call, 0.71 ms of
+  it on the device).
+
 ## E2. bf16 matmul throughput
 
 Square matmuls, aligned and not aligned to 128. TFLOP/s median (min-max) over 3 runs, per-call
@@ -37,6 +53,13 @@ sync; `tflops_pipe` with 20 calls queued. v5e peak: 197 TFLOP/s.
 
 <!-- AUTO:matmul -->
 <!-- /AUTO:matmul -->
+
+- At 8192 every compiled path is within 2% (JAX 178, DeferAndFuse 175, torch.compile 175 TFLOP/s);
+  strict eager trails at 157. Misaligned sizes cost little (4100: JAX -6%, torch.compile -6%).
+- torch.compile drops to 148 / 146 TFLOP/s at 8000 / 8200 in all three runs, where DeferAndFuse,
+  which compiles the same matmul at -O2, holds 173 / 170. Not explained.
+- Below 4096 the per-call numbers are a host round trip, not the matmul: queued back to back, a
+  2048 matmul runs at 171 TFLOP/s in JAX instead of 68.
 
 ## E3. fp32 matmul precision
 
@@ -46,6 +69,15 @@ sync; `tflops_pipe` with 20 calls queued. v5e peak: 197 TFLOP/s.
 <!-- AUTO:precision -->
 <!-- /AUTO:precision -->
 
+- **Defaults match:** JAX `default` and TorchTPU `medium` give identical error (2.35e-3, one bf16
+  pass). PyTorch on GPU defaults to full fp32 ("highest"), so ported code gets about 4,000x the
+  matmul error on TPU unless it asks for more.
+- **torch.compile ignores the setting.** It returned the one-pass error at `high` and `highest`,
+  also when each setting ran in its own fresh process (`bench/precision_per_process` in the raw
+  results). Strict eager and DeferAndFuse honor it.
+- Strict eager's one-pass matmul takes 1.96 ms against 1.03 ms for DeferAndFuse and torch.compile
+  with the same error. Not explained.
+
 ## E4. One MLP block, forward
 
 2048x1024 bf16, RMSNorm (fp32) -> Linear 1024->4096 -> tanh GELU -> Linear -> residual.
@@ -53,12 +85,23 @@ sync; `tflops_pipe` with 20 calls queued. v5e peak: 197 TFLOP/s.
 <!-- AUTO:fusion -->
 <!-- /AUTO:fusion -->
 
+- DeferAndFuse and torch.compile both reduce the forward pass to one program; strict eager runs 12.
+  The one TorchTPU program is still 40-50% slower on the device than JAX's (0.28-0.31 against 0.20 ms).
+- JAX eager dispatches 21 programs for the same forward.
+
 ## E5. Recompiling for 24 sequence lengths
 
 The same MLP over lengths 64, 72, ..., 248, two passes.
 
 <!-- AUTO:recompile -->
 <!-- /AUTO:recompile -->
+
+- Every compiled path pays roughly 0.2-0.5 s per new shape, then reuses the program. Strict eager
+  compiles per op and reuses ops across shapes.
+- With the default `recompile_limit` of 8, torch.compile falls back to eager after 8 shapes, so
+  its cached pass looks like strict eager's. With 64 the cached pass is 10 ms, against JAX's 5.5 ms.
+- PyTorch's own compile caches persist between processes, so torch.compile first-pass times depend
+  on what ran before (see known issues).
 
 ## E6. Transformer block train step
 
@@ -69,12 +112,27 @@ masked softmax.
 <!-- AUTO:block -->
 <!-- /AUTO:block -->
 
+- **Programs per step:** JAX 1, torch.compile 4, DeferAndFuse 24, strict eager 65 (73 with
+  attention written out).
+- **Inside a step the TPU is busy in every compiled mode** (JAX 100%, torch.compile 99%,
+  DeferAndFuse 89-97%). Strict eager with SDPA idles 30% of the step (2.4 ms of gaps).
+- **Between steps** DeferAndFuse spends 3.4 ms (building and looking up graphs after the sync),
+  against 0.5 ms for JAX and strict eager. That is why its per-call time (5.9 ms) is far above its
+  queued time (3.5 ms).
+- Written-out attention helps torch.compile (3.2 -> 2.7 ms queued), so `F.scaled_dot_product_attention`
+  stays an opaque unit that XLA can't fuse into its neighbors. It costs strict eager and
+  DeferAndFuse a little.
+
 ## E7. A host read every step
 
 10 calls of the large tensor chain, without and with a `.item()` / `float()` after each.
 
 <!-- AUTO:sync -->
 <!-- /AUTO:sync -->
+
+- A host read every step adds about 0.4 ms per step to JAX jit and 0.5 ms to torch.compile (a
+  device-to-host round trip and the lost overlap with the next step). In strict eager and
+  DeferAndFuse dispatch dominates, so the read changes little.
 
 ## Where DeferAndFuse cuts graphs
 
@@ -83,6 +141,23 @@ compiled programs per call and their order.
 
 <!-- AUTO:fuse_probe -->
 <!-- /AUTO:fuse_probe -->
+
+**Why DeferAndFuse splits a train step.** Forward passes fuse into one program, with or without
+grad mode, even with intermediates kept alive or saved-tensor hooks. A forward plus backward of the
+same MLP becomes 7 programs, and so do hand-written gradients run on the main thread with no
+autograd at all. That rules out autograd's backward thread, although the backward ops do run on a
+different thread. The isolating cases:
+
+- a deferred intermediate feeding two elementwise ops: 3 programs;
+- a deferred intermediate feeding gelu and a matmul: 3;
+- a matmul output feeding two matmuls: 3;
+- two independent outputs: 1;
+- an already-materialized input used twice: 1.
+
+So **a deferred tensor with two or more consumers ends a graph**. DeferAndFuse fuses trees, not
+DAGs. A backward pass reuses forward activations everywhere, so a train step is full of fan-out.
+Turning the repeated-op heuristic off, or switching to the internal `INTERNAL_DEFER_ALL` mode,
+does not change the count (24 for the block). `jax.jit` puts the same DAG in one program.
 
 ## MLP sweep
 
@@ -95,10 +170,30 @@ traffic HBM model, so it is an upper bound on efficiency). `peak_mib`: peak devi
 <!-- AUTO:mlp_train -->
 <!-- /AUTO:mlp_train -->
 
+- **The ranking holds at every size**: JAX jit, then SingleTraceTrainer (one program each), then
+  torch.compile / DeferAndFuse (5 / 12 programs), then strict eager (29) and JAX eager.
+- At 16,384 tokens, queued: JAX 4.5 ms (182 TFLOP/s), trainer 4.9, DeferAndFuse 6.1, torch.compile
+  6.3, strict 9.6 ms.
+- **Small steps are host-bound.** At 256 tokens the step is 0.12 ms of work. JAX jit returns from a
+  call in 0.07 ms and SingleTraceTrainer in 0.23 ms; torch.compile and DeferAndFuse need about
+  0.8 ms of host time per call, more than the work. JAX eager pays 14-16 ms of host time per
+  step up to 16,384 tokens (37 ms at 65,536): `value_and_grad` is traced in Python on every call.
+- **Peak memory** at 16,384 tokens: JAX jit 64 MiB, trainer 197, DeferAndFuse 633, torch.compile 742,
+  strict 1,186 MiB. Each was measured in its own process, before the queued calls. The single
+  traced program frees intermediates early; per-op execution keeps them alive. JAX's figure is
+  below the size of one 16,384 x 4,096 bf16 activation (128 MiB), so XLA probably fuses or
+  rematerializes it. Not verified.
+- Small-N train sits below the v5e ridge (intensity 232 FLOP/B at 256 tokens against a ridge of
+  240), so it is memory-bound in principle as well as host-bound in practice.
+
 ### Forward
 
 <!-- AUTO:mlp_fwd -->
 <!-- /AUTO:mlp_fwd -->
+
+- Forward error against float64: JAX jit 3.2e-3, every TorchTPU mode 4.0e-3, JAX eager 4.3e-3.
+  That ordering fits JAX jit keeping fused intermediates in fp32 (allow_excess_precision) while
+  op-by-op execution rounds after every op. Probable, not verified.
 
 ## GPT training
 
@@ -111,6 +206,20 @@ tracing and compilation (for trainer, `make_compiled_train_step` too).
 <!-- AUTO:train -->
 <!-- /AUTO:train -->
 
+- **bf16:** SingleTraceTrainer 11.2 ms/step (52.6% MFU) and JAX jit 12.7 ms (46.6%), both one
+  program per step. JAX's second "program" is a tiny input-staging module. DeferAndFuse 32.8 ms
+  (154 programs), torch.compile 42.3 ms (5 programs; 21.4 ms with attention written out), strict
+  43.5 ms (438 programs; 38.1 ms with its programs compiled at -O2).
+- In fp32 the order flips (JAX 17.5 ms, trainer 18.6 ms). Why the trainer's bf16 program is 13%
+  faster on the device than JAX's is not explained.
+- **Losses:** step 0 is identical (4.9055). Over the last 100 steps the three batch orders give
+  1.35-1.50 for JAX and 1.39-1.56 for the trainer. The other modes land inside that band.
+- **Host time per step** (time inside the step call): trainer 1.9 ms, JAX 8.6 ms. JAX's number
+  doesn't drop with the batches already on the device (10.0 ms), so it is mostly waiting for the
+  device, not dispatch.
+- SingleTraceTrainer's first step, tracing included, is 3.6 s, against 6.0 s for JAX and 11 s for
+  torch.compile.
+
 ## Numerical parity
 
 fp32, matmul precision `highest`, same weights and batch: step-0 loss and gradients of each torch
@@ -119,3 +228,25 @@ mode against JAX, and parameters after 3 AdamW steps on fixed gradients (`torch.
 
 <!-- AUTO:parity -->
 <!-- /AUTO:parity -->
+
+- In fp32 with "highest" precision, the step-0 loss of every TorchTPU mode equals JAX's exactly.
+  Gradients agree to under 7.7e-6 relative (worst: an RMSNorm gain), and all three AdamW
+  implementations agree to under 6e-7 after 3 steps. The frameworks compute the same math, so the
+  bf16 differences above are rounding.
+
+## XLA allow_excess_precision
+
+XLA may keep intermediates of a fusion in higher precision than their bf16 type
+(`allow_excess_precision`). It is on by default in XLA and JAX, and off by default in TorchTPU
+(`torch.tpu.allow_excess_precision`, documented as "defaults to False if not set in the XLA_FLAGS
+environment variable"). Each side was rerun with the setting flipped (`scripts/run_excess.sh`).
+
+<!-- AUTO:excess -->
+<!-- /AUTO:excess -->
+
+- **Turning it off in JAX reproduces TorchTPU's chain exactly:** 0.364 -> 0.711 ms on the device,
+  against 0.710 for torch.compile. The MLP forward (+11%) and the block step (+3%) slow down less.
+  The bf16 GPT step goes from 12.7 to 13.4 ms.
+- **Turning it on in TorchTPU changed no timing** (chain, MLP, block, GPT training), although it
+  reads back as True. It did change torch.compile's training numerics (last-100 loss 1.49 -> 1.39)
+  and left SingleTraceTrainer's losses bit-identical. Why the speed doesn't follow is not explained.

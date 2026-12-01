@@ -1,0 +1,32 @@
+{
+ "first_ms": 100.14036299980944,
+ "ms": 0.6381049997798982,
+ "ms_pipe": 0.3002949499659735,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.281949609375,
+  "step_span_ms": 0.281949609375,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.443356201171875,
+  "top_modules": [
+   [
+    "tt_jit_bench_torch_L151C0_forward_add",
+    1.0,
+    0.2819
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:17:20",
+  "env": {
+   "MODE": "compile",
+   "ALLOW_EXCESS_PRECISION": "1"
+  }
+ }
+}

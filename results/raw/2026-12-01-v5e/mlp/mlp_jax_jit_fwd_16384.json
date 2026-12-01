@@ -1,0 +1,49 @@
+{
+ "jit/fwd/16384": {
+  "ms": 1.7555650001668255,
+  "p10": 1.7496480005320336,
+  "p90": 1.7765539997526503,
+  "host_ms": 0.07732450012554182,
+  "ms_pipe": 1.5440909000062675,
+  "first_ms": 1116.6671410001072,
+  "tflops_pipe": 178.01925193839574,
+  "tflops": 156.57518059307358,
+  "pct_peak_flops": 79.47978710308304,
+  "min_gbps": 47.782953061851074,
+  "pct_peak_bw": 5.83430440315642,
+  "intensity": 3276.8,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 1.3953193245888325,
+  "pct_of_roofline": 79.47978710308304,
+  "peak_mem_bytes": 723340800,
+  "xla_flops": 276052312064.0,
+  "xla_bytes": 579086848.0,
+  "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp/trace_jax_jit_fwd_16384",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 1.5317395156,
+   "step_span_ms": 1.5317395156,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.29764937499999994,
+   "top_modules": [
+    [
+     "jit_mlp",
+     1.0,
+     1.5317
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:57:10",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  }
+ }
+}

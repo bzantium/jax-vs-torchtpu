@@ -1,0 +1,23 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126290.779504  101143 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 11:58:11.664207331 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796126291.675578  101143 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126291.678433  101143 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode fuse
+I0000 00:00:1796126292.608519  101143 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126293.358609  101143 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796126293.544477  101353 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796126293.544501  101353 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796126293.544505  101353 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+fuse fwd 65536 {'ms': 7.907, 'p10': 7.819, 'p90': 8.016, 'host_ms': 0.196, 'ms_pipe': 7.972, 'first_ms': 2248.018, 'tflops_pipe': 137.915, 'tflops': 139.052, 'pct_peak_flops': 70.585, 'min_gbps': 36.07, 'pct_peak_bw': 4.404, 'intensity': 3855.059, 'ridge': 240.537, 'roofline_ms': 5.581, 'pct_of_roofline': 70.585}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_fuse_fwd_65536.json
+I0000 00:00:1796126303.935786  101143 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126303.935849  101143 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=82
+num_cache_hits=79 {96.3%}
+num_compilations=3
+peak_compilation_memory_bytes=unknown
+

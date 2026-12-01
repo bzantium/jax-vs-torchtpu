@@ -1,0 +1,62 @@
+{
+ "compile/train/16384": {
+  "ms": 6.953289499961102,
+  "p10": 6.882005899751675,
+  "p90": 7.018017999598669,
+  "host_ms": 1.0748100003183936,
+  "ms_pipe": 6.282112550024976,
+  "peak_mem_bytes": 777744384,
+  "first_ms": 4474.847534999753,
+  "tflops_pipe": 131.266944720486,
+  "tflops": 118.59620124210464,
+  "pct_peak_flops": 60.20111738177901,
+  "min_gbps": 55.49545549659031,
+  "pct_peak_bw": 6.776001892135569,
+  "intensity": 2137.0434782608695,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 4.185957973766498,
+  "pct_of_roofline": 60.201117381779014,
+  "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp_mem/trace_torch_compile_train_16384",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 5.0,
+   "unique_modules": 4,
+   "device_ms_per_step": 6.2028634765625,
+   "step_span_ms": 6.21269296875,
+   "busy_pct": 99.84178371220109,
+   "gaps_in_step_ms": 0.0098294921875,
+   "gap_between_ms": 0.98638818359375,
+   "top_modules": [
+    [
+     "tt_jit_export_L589C0_fx_to_mlir_traverse_and_compile_compile_mlir_as_strided",
+     2.0,
+     5.6133
+    ],
+    [
+     "tt_jit_ones_like",
+     1.0,
+     0.5145
+    ],
+    [
+     "tt_jit_sgd_L473C0__multi_tensor_sgd_foreach_add",
+     1.0,
+     0.0745
+    ],
+    [
+     "tt_jit",
+     1.0,
+     0.0006
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:24:07",
+  "env": {
+   "MODE": "compile"
+  }
+ }
+}

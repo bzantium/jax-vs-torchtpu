@@ -1,0 +1,105 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796125595.130923   80788 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 11:46:36.006702475 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796125596.018237   80788 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796125596.021196   80788 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796125596.028792   80788 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796125596.845445   80788 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+torch 2.14.1+cpu torch_tpu ? mode fuse
+== block
+/content/jvt/bench/bench_torch.py:200: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
+/content/jvt/bench/bench_torch.py:202: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  a = s.softmax(-1) @ v
+/content/jvt/bench/bench_torch.py:205: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  x = x + self.wo(a.transpose(1, 2).reshape(B, S, D))
+/content/jvt/bench/bench_torch.py:62: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  xf = x.float()
+/content/jvt/bench/bench_torch.py:63: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  return (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + eps)).to(x.dtype) * g
+/content/jvt/bench/bench_torch.py:216: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  loss = m(x).float().pow(2).mean()
+I0000 00:00:1796125596.997019   80987 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796125596.997038   80987 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796125596.997041   80987 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+USDT:2026-12-01 11:46:48 80788:80788 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796125608.284969   80788 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796125608.284984   80788 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796125608.292910   80788 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796125608.332493   80788 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796125608.392207   80788 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796125608.392236   80788 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796125608.393906   80788 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_46_48/c632dda23c9a.xplane.pb
+I0000 00:00:1796125608.393916   80788 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 11:46:48 80788:80788 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 11:46:48.396943735 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_fuse_block_manualattn.json
+{
+ "first_ms": 3864.2893630003528,
+ "step_ms": 6.443904000207112,
+ "step_ms_pipe": 3.867003749974174,
+ "attn": "manual",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 29.0,
+  "unique_modules": 13,
+  "device_ms_per_step": 3.6090333984375,
+  "step_span_ms": 3.7324109375,
+  "busy_pct": 96.69442778063609,
+  "gaps_in_step_ms": 0.1233775390625,
+  "gap_between_ms": 3.756185546875,
+  "top_modules": [
+   [
+    "tt_jit_linear_backward",
+    4.0,
+    1.8009
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    5.0,
+    0.4325
+   ],
+   [
+    "tt_jit_linear",
+    2.0,
+    0.3472
+   ],
+   [
+    "tt_jit_copy__as_strided",
+    4.0,
+    0.2339
+   ],
+   [
+    "tt_jit_mul",
+    5.0,
+    0.1934
+   ],
+   [
+    "tt_jit_softmax",
+    1.0,
+    0.1625
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:46:48",
+  "env": {
+   "ATTN": "manual",
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}
+I0000 00:00:1796125609.474900   80788 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796125609.475007   80788 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=3793
+num_cache_hits=3762 {99.1%}
+num_compilations=31
+peak_compilation_memory_bytes=unknown
+

@@ -1,0 +1,56 @@
+{
+ "first_ms": 346.86951600087923,
+ "ms": 0.9581350000189559,
+ "ms_pipe": 0.5441179499939608,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 12.0,
+  "unique_modules": 8,
+  "device_ms_per_step": 0.46508359375,
+  "step_span_ms": 0.8064822265625,
+  "busy_pct": 57.66817648695664,
+  "gaps_in_step_ms": 0.3413986328125,
+  "gap_between_ms": 0.26719775390625,
+  "top_modules": [
+   [
+    "tt_jit_linear",
+    2.0,
+    0.2712
+   ],
+   [
+    "tt_jit_gelu",
+    1.0,
+    0.0512
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    2.0,
+    0.039
+   ],
+   [
+    "tt_jit_mul",
+    2.0,
+    0.0389
+   ],
+   [
+    "tt_jit_pow",
+    1.0,
+    0.0303
+   ],
+   [
+    "tt_jit_add",
+    2.0,
+    0.0213
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:44:45",
+  "env": {
+   "MODE": "strict"
+  }
+ }
+}

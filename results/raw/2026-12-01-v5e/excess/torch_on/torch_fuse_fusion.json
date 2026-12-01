@@ -1,0 +1,33 @@
+{
+ "first_ms": 4606.881576999513,
+ "ms": 0.8227594998970744,
+ "ms_pipe": 0.3416850000121485,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.3051267578125,
+  "step_span_ms": 0.3051267578125,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.735418212890625,
+  "top_modules": [
+   [
+    "tt_jit_add",
+    1.0,
+    0.3051
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:17:04",
+  "env": {
+   "MODE": "fuse",
+   "ALLOW_EXCESS_PRECISION": "1",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}

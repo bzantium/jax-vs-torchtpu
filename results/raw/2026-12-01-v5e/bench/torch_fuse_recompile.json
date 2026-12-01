@@ -1,0 +1,15 @@
+{
+ "shapes": 24,
+ "first_pass_ms": 11047.11538399988,
+ "second_pass_ms": 12.824488999285677,
+ "recompile_limit": 8,
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:21:49",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}

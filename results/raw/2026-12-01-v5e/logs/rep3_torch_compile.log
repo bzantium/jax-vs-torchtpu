@@ -1,0 +1,124 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796125956.251048   89580 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796125957.145552   89580 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796125957.148527   89580 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796125957.156091   89580 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796125957.920994   89580 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+torch 2.14.1+cpu torch_tpu ? mode compile
+== matmul
+I0000 00:00:1796125957.940107   89754 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796125957.940127   89754 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796125957.940130   89754 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+W1201 11:52:43.566000 89580 torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1201 11:52:43.566000 89580 torch/_dynamo/convert_frame.py:2008] [0/8]    function: '<lambda>' (/content/jvt/bench/bench_torch.py:100)
+W1201 11:52:43.566000 89580 torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: tensor 'a' size mismatch at index 0. expected 4100, actual 8000
+W1201 11:52:43.566000 89580 torch/_dynamo/convert_frame.py:2008] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1201 11:52:43.566000 89580 torch/_dynamo/convert_frame.py:2008] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep3/torch_compile_matmul.json
+{
+ "1024": {
+  "ms": 0.26754999953482184,
+  "ms_pipe": 0.07795899996381195,
+  "tflops": 8.026475992277112,
+  "tflops_pipe": 27.546321130297304
+ },
+ "2048": {
+  "ms": 0.3813049997916096,
+  "ms_pipe": 0.10607300000629039,
+  "tflops": 45.05545217972259,
+  "tflops_pipe": 161.96269722720382
+ },
+ "4096": {
+  "ms": 1.049954999871261,
+  "ms_pipe": 0.7386314499854052,
+  "tflops": 130.89985141158613,
+  "tflops_pipe": 186.07243636148405
+ },
+ "8192": {
+  "ms": 6.293118999565195,
+  "ms_pipe": 5.91453859997273,
+  "tflops": 174.7164844414936,
+  "tflops_pipe": 185.8998143627078
+ },
+ "1000": {
+  "ms": 0.27553500012800214,
+  "ms_pipe": 0.08074500001384877,
+  "tflops": 7.258605981348587,
+  "tflops_pipe": 24.769335558325285
+ },
+ "2000": {
+  "ms": 0.39145450045907637,
+  "ms_pipe": 0.10348450000492448,
+  "tflops": 40.87320488392923,
+  "tflops_pipe": 154.61252650627497
+ },
+ "4000": {
+  "ms": 1.0296150003341609,
+  "ms_pipe": 0.7167959500293364,
+  "tflops": 124.31831311554093,
+  "tflops_pipe": 178.5724375183221
+ },
+ "4100": {
+  "ms": 1.1412244994062348,
+  "ms_pipe": 0.7983664499988663,
+  "tflops": 120.78429798143792,
+  "tflops_pipe": 172.65505082308476
+ },
+ "8000": {
+  "ms": 6.922724500327604,
+  "ms_pipe": 6.539090549995308,
+  "tflops": 147.91864098470788,
+  "tflops_pipe": 156.59669982712424
+ },
+ "8200": {
+  "ms": 7.60534450000705,
+  "ms_pipe": 7.168942950011115,
+  "tflops": 144.99487827263812,
+  "tflops_pipe": 153.82128267575212
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:52:46",
+  "env": {
+   "MODE": "compile"
+  }
+ }
+}
+== precision
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep3/torch_compile_precision.json
+{
+ "medium": {
+  "ms": 1.0330000004614703,
+  "ms_pipe": 0.7426129499890521,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 1.049569999850064,
+  "ms_pipe": 0.7394578999992518,
+  "rel_max_err": 0.002351916828734253
+ },
+ "highest": {
+  "ms": 1.0508699997444637,
+  "ms_pipe": 0.7392839500425907,
+  "rel_max_err": 0.002351916828734253
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:52:48",
+  "env": {
+   "MODE": "compile"
+  }
+ }
+}
+I0000 00:00:1796125969.336382   89580 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796125969.336427   89580 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=312
+num_cache_hits=290 {92.9%}
+num_compilations=22
+peak_compilation_memory_bytes=unknown
+

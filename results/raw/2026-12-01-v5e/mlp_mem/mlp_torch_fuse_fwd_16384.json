@@ -1,0 +1,48 @@
+{
+ "fuse/fwd/16384": {
+  "ms": 2.3516244996244495,
+  "p10": 2.310777999991842,
+  "p90": 2.4690420003935287,
+  "host_ms": 0.16492500026288326,
+  "ms_pipe": 1.9730019000235188,
+  "peak_mem_bytes": 221412352,
+  "first_ms": 2268.5643409995464,
+  "tflops_pipe": 139.3196362054813,
+  "tflops": 116.88851982444372,
+  "pct_peak_flops": 59.334274022560265,
+  "min_gbps": 35.67154535658073,
+  "pct_peak_bw": 4.35550004353855,
+  "intensity": 3276.8,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 1.3953193245888325,
+  "pct_of_roofline": 59.33427402256025,
+  "trace": "/content/jvt/results/raw/2026-12-01-v5e/mlp_mem/trace_torch_fuse_fwd_16384",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 1.9056294921875,
+   "step_span_ms": 1.9056294921875,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.8062705078125,
+   "top_modules": [
+    [
+     "tt_jit_add",
+     1.0,
+     1.9056
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:22:33",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}

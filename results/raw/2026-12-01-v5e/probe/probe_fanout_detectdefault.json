@@ -1,0 +1,140 @@
+{
+ "a_nograd": {
+  "ms": 0.8023909995245049,
+  "modules": 1,
+  "device_ms": 0.4372,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "b_grad_fwd_only": {
+  "ms": 0.9858699995675124,
+  "modules": 1,
+  "device_ms": 0.4233,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "c_nograd_keep_intermediates": {
+  "ms": 1.015180000649707,
+  "modules": 1,
+  "device_ms": 0.4169,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "d_fwd_bwd": {
+  "ms": 2.1319200004654704,
+  "modules": 7,
+  "device_ms": 1.3343,
+  "sequence": [
+   "mm",
+   "gelu",
+   "to_copy_copy_",
+   "mean",
+   "to_copy_copy_",
+   "mm",
+   "mm"
+  ]
+ },
+ "e_saved_hooks": {
+  "ms": 0.9916999997585663,
+  "modules": 1,
+  "device_ms": 0.4231,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "h_manual_grad_main_thread": {
+  "ms": 2.0098800005143858,
+  "modules": 7,
+  "device_ms": 1.301,
+  "sequence": [
+   "mm",
+   "gelu",
+   "mm",
+   "mean",
+   "to_copy_copy_",
+   "mm",
+   "mm"
+  ]
+ },
+ "k_fanout_elementwise": {
+  "ms": 0.706490000084159,
+  "modules": 3,
+  "device_ms": 0.37479999999999997,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "l_fanout_matmul": {
+  "ms": 1.143279999268998,
+  "modules": 3,
+  "device_ms": 0.722,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "m_two_outputs_no_fanout": {
+  "ms": 0.7194299996626796,
+  "modules": 1,
+  "device_ms": 0.2512,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "n_input_used_twice": {
+  "ms": 0.7961689998410293,
+  "modules": 1,
+  "device_ms": 0.1836,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "o_matmul_out_reused": {
+  "ms": 1.0337599997001234,
+  "modules": 3,
+  "device_ms": 0.6079,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "_backward_threads": {
+  "ops_by_thread": {
+   "main": 7,
+   "other": 15
+  },
+  "ops_on_other_thread": [
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "t",
+   "mm",
+   "t",
+   "mm",
+   "detach",
+   "gelu_backward",
+   "t",
+   "mm",
+   "detach"
+  ]
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:54:17",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}
