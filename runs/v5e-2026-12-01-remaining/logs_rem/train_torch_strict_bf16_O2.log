@@ -1,0 +1,79 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796124045.208420   57884 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796124046.101221   57884 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796124046.105940   57884 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode strict attn sdpa
+I0000 00:00:1796124046.359046   57884 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796124047.166378   57884 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/bench/train_torch.py:124: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> custom_compiler_options is experimental and subject to change: torch.tpu.compiler.custom_compiler_options is experimental and subject to change.
+  with torch.tpu.compiler.custom_compiler_options({"xla_optimization_level": opt_level}):
+/content/bench/train_torch.py:60: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  return F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), tgt.reshape(-1).long())
+I0000 00:00:1796124047.267112   58075 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796124047.267131   58075 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796124047.267134   58075 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+step 50 loss 3.3029
+step 100 loss 3.0054
+step 150 loss 2.5975
+step 200 loss 2.5235
+step 250 loss 2.4627
+step 300 loss 2.3435
+step 350 loss 2.2102
+step 400 loss 2.0591
+step 450 loss 1.9559
+step 500 loss 1.8277
+step 550 loss 1.7412
+step 600 loss 1.6597
+step 650 loss 1.6093
+step 700 loss 1.5214
+step 750 loss 1.4836
+step 800 loss 1.4505
+step 850 loss 1.4361
+step 900 loss 1.3883
+step 950 loss 1.3957
+USDT:2026-12-01 11:21:29 57884:57884 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796124089.667658   57884 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796124089.667669   57884 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796124089.676950   57884 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796124089.897307   57884 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796124090.274630   57884 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796124090.274670   57884 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796124090.298332   57884 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_21_30/c632dda23c9a.xplane.pb
+I0000 00:00:1796124090.298353   57884 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 11:21:30 57884:57884 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 11:21:30.470014861 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved results_rem/train_torch_strict_bf16_O2.json {
+ "val_loss": 1.5877850830554963,
+ "first_step_ms": 3170.546788000138,
+ "step_ms": 38.4891153380139,
+ "dispatch_ms_per_step": 22.300093273832502,
+ "tokens_per_s": 425678.78882418183,
+ "tflops": 30.254605695701823,
+ "mfu": 0.1535766786583849,
+ "attn": "sdpa",
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "False",
+  "fused": "None"
+ },
+ "eager_opt_level": "O2",
+ "trace_ok": true,
+ "trace": "results_rem/trace_train_torch_strict_bf16_O2",
+ "loss@0,100,500,last": [
+  4.905498504638672,
+  3.005441188812256,
+  1.8277345895767212,
+  1.34076988697052
+ ]
+}
+I0000 00:00:1796124092.612966   57884 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796124092.613122   57884 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=443511
+num_cache_hits=443419 {99.9%}
+num_compilations=92
+peak_compilation_memory_bytes=unknown
+
