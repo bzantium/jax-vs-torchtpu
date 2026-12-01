@@ -9,7 +9,11 @@ Metrics per (workload, N):
   ms (median, p10, p90), host_ms (time until the call returns, before sync),
   first_ms (first call: trace + compile), TFLOP/s and % of peak,
   GB/s against a minimum-traffic model, arithmetic intensity vs the roofline ridge,
-  peak device memory where the framework exposes it.
+  peak device memory where the framework exposes it (the driver runs one config per process, since
+  JAX's memory_stats has no reset and torch's reset can't free what the previous config still holds),
+  ms_pipe: PIPELINE_K calls back to back with one sync (throughput).
+Intensity = flops / min_bytes, where min_bytes is a lower bound on HBM traffic (perfect fusion), so
+the intensity is an upper bound; JAX also reports XLA's own "bytes accessed".
 Plus: profile traces at a small and a large N (modules/step, device busy, idle gaps),
 and the fwd output error against a float64 reference.
 """
@@ -45,7 +49,12 @@ def min_bytes(n, workload):
     return 3 * w + 2 * x + 2 * n * F * 2
 
 
-def time_calls(fn, sync, warmup=3, iters=20):
+PIPELINE_K = int(os.environ.get("PIPELINE_K", 20))
+
+
+def time_calls(fn, sync, warmup=3, iters=20, k=PIPELINE_K):
+    """Per-call latency (sync after each call: ms, p10, p90, host_ms = time until the call returns)
+    and throughput (k calls back to back, one sync: ms_pipe)."""
     for _ in range(warmup):
         fn()
         sync()
@@ -59,10 +68,19 @@ def time_calls(fn, sync, warmup=3, iters=20):
         tot.append((t2 - t0) * 1e3)
         host.append((t1 - t0) * 1e3)
     q = statistics.quantiles(tot, n=10)
-    return {"ms": statistics.median(tot), "p10": q[0], "p90": q[-1], "host_ms": statistics.median(host)}
+    pipe = []
+    for _ in range(3):
+        t0 = time.perf_counter()
+        for _ in range(k):
+            fn()
+        sync()
+        pipe.append((time.perf_counter() - t0) * 1e3 / k)
+    return {"ms": statistics.median(tot), "p10": q[0], "p90": q[-1], "host_ms": statistics.median(host),
+            "ms_pipe": statistics.median(pipe)}
 
 
 def derive(r, n, workload):
+    r["tflops_pipe"] = flops(n, workload) / (r["ms_pipe"] * 1e-3) / 1e12
     s = r["ms"] * 1e-3
     fl, by = flops(n, workload), min_bytes(n, workload)
     r.update(tflops=fl / s / 1e12, pct_peak_flops=100 * fl / s / PEAK_FLOPS,
@@ -74,10 +92,16 @@ def derive(r, n, workload):
 
 
 def save(name, data):
+    from common import meta
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name + ".json")
-    json.dump(data, open(path, "w"), indent=1)
+    json.dump(dict(data, _meta=meta()), open(path, "w"), indent=1)
     print("saved", path, flush=True)
+
+
+def tag():
+    """File-name suffix for one process's configs (the driver runs one config per process)."""
+    return "_".join(os.environ.get(k, "all").replace(",", "+") for k in ("MLP_WLS", "MLP_TOKENS"))
 
 
 def trace_summary(trace_dir, steps):

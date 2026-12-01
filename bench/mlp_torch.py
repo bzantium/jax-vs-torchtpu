@@ -12,7 +12,7 @@ import torch
 import torch.nn.functional as F
 
 from mlp_common import (ERR_TOKENS, LR, OUT, PROFILE_TOKENS, TOKENS, derive, init_np, reference_fwd,
-                        rel_err, save, time_calls, trace_summary)
+                        rel_err, save, tag, time_calls, trace_summary)
 
 DEV = torch.device("tpu")
 
@@ -98,7 +98,8 @@ def main():
     import torch_tpu  # noqa: F401
     print("torch", torch.__version__, "mode", MODE, flush=True)
     res = {}
-    for wl in (["train"] if MODE == "trainer" else ["fwd", "train"]):
+    wls = os.environ.get("MLP_WLS", "fwd,train").split(",")
+    for wl in [w for w in wls if not (MODE == "trainer" and w == "fwd")]:
         for n in TOKENS:
             try:
                 a = init_np(n)
@@ -126,7 +127,7 @@ def main():
                 r = {"error": repr(e)[:400]}
             res[f"{MODE}/{wl}/{n}"] = r
             print(MODE, wl, n, {k: round(v, 3) for k, v in r.items() if isinstance(v, float)}, flush=True)
-    save(f"mlp_torch_{MODE}", res)
+    save(f"mlp_torch_{MODE}_{tag()}", res)
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ import numpy as np
 CFG = dict(vocab=128,          # 65 chars, padded to a multiple of 128 for the MXU
            seq=256, batch=64, d=384, layers=6, heads=6,
            steps=int(os.environ.get("STEPS", 1000)), log_every=50,
-           dtype=os.environ.get("DTYPE", "fp32"),   # fp32 | bf16 (params, optimizer state, compute)
+           dtype=os.environ.get("DTYPE", "bf16"),   # fp32 | bf16 (params, optimizer state, compute)
            lr=1e-3, wd=0.1, b1=0.9, b2=0.95, eps=1e-8,
            eval_batches=20, seed=0, data_seed=int(os.environ.get("DATA_SEED", 1)))
 TAG = os.environ.get("RUN_TAG", "")   # suffix for output names of extra runs
@@ -62,6 +62,12 @@ def init_params():
     return p
 
 
+def fixed_grads(params, seed=123):
+    """Deterministic fake gradients for the optimizer parity check."""
+    rng = np.random.default_rng(seed)
+    return {k: (rng.standard_normal(v.shape) * 1e-2).astype(np.float32) for k, v in params.items()}
+
+
 def flops_per_step():
     """6 * N * tokens for the matmuls (embeddings excluded) + attention scores/values."""
     d, L, T, B, V = CFG["d"], CFG["layers"], CFG["seq"], CFG["batch"], CFG["vocab"]
@@ -72,7 +78,8 @@ def flops_per_step():
 
 def report(name, losses, val_loss, first_ms, step_ms, dispatch_ms, extra=None):
     toks = CFG["batch"] * CFG["seq"]
-    res = dict(cfg=CFG, losses=[float(x) for x in losses], val_loss=float(val_loss),
+    from common import meta
+    res = dict(cfg=CFG, _meta=meta({"device_batches": os.environ.get("DEVICE_BATCHES") == "1"}), losses=[float(x) for x in losses], val_loss=float(val_loss),
                first_step_ms=first_ms, step_ms=step_ms, dispatch_ms_per_step=dispatch_ms,
                tokens_per_s=toks / (step_ms * 1e-3),
                tflops=flops_per_step() / (step_ms * 1e-3) / 1e12,

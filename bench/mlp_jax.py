@@ -1,4 +1,6 @@
-"""MLP deep dive, JAX side. Usage: python mlp_jax.py   (eager and jit, fwd and train)"""
+"""MLP deep dive, JAX side. Usage: MLP_JAX_MODES=jit,plain python mlp_jax.py
+Modes: jit; plain = the same functions called without jit (JAX's op-by-op mode);
+eager = op by op under jax.disable_jit() (debug mode, kept for reference)."""
 import os
 
 import jax
@@ -6,7 +8,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from mlp_common import (ERR_TOKENS, LR, OUT, PROFILE_TOKENS, TOKENS, derive, init_np, reference_fwd,
-                        rel_err, save, time_calls, trace_summary)
+                        rel_err, save, tag, time_calls, trace_summary)
 
 
 def mlp(p, x):
@@ -35,7 +37,7 @@ def main():
     print("jax", jax.__version__, jax.devices(), flush=True)
     fwd_jit, train_jit = jax.jit(mlp), jax.jit(train_step, donate_argnums=0)
     res = {}
-    for mode in os.environ.get("MLP_JAX_MODES", "jit,eager").split(","):
+    for mode in os.environ.get("MLP_JAX_MODES", "jit,plain").split(","):
         for wl in os.environ.get("MLP_WLS", "fwd,train").split(","):
             for n in TOKENS:
                 a = {k: jnp.asarray(v, jnp.bfloat16) for k, v in init_np(n).items()}
@@ -57,7 +59,7 @@ def main():
                         call()
                     else:
                         call()
-                sync = lambda: jax.block_until_ready(state[1])
+                sync = lambda: jax.block_until_ready(state)   # loss and (for train) the updated params
                 import time
                 t = time.perf_counter(); run(); sync(); first = (time.perf_counter() - t) * 1e3
                 r = time_calls(run, sync, iters=20 if mode == "jit" else 5)
@@ -74,8 +76,9 @@ def main():
                 if n in PROFILE_TOKENS:
                     d = os.path.join(OUT, f"trace_jax_{mode}_{wl}_{n}")
                     with jax.profiler.trace(d):
-                        for _ in range(5):
-                            run(); sync()
+                        for i in range(5):
+                            with jax.profiler.StepTraceAnnotation("step", step_num=i):
+                                run(); sync()
                     r["trace"] = d
                     r["trace_stats"] = trace_summary(d, 5)
                 if wl == "fwd" and n == ERR_TOKENS:
@@ -84,7 +87,7 @@ def main():
                     r["rel_err_vs_f64"] = rel_err(np.asarray(state[1].astype(jnp.float32)), ref)
                 res[f"{mode}/{wl}/{n}"] = r
                 print(mode, wl, n, {k: round(v, 3) for k, v in r.items() if isinstance(v, float)}, flush=True)
-    save("mlp_jax" + os.environ.get("RUN_TAG", ""), res)
+    save(f"mlp_jax_{os.environ.get('MLP_JAX_MODES', 'jit,plain').replace(',', '+')}_{tag()}", res)
 
 
 if __name__ == "__main__":

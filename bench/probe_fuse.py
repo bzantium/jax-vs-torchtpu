@@ -12,8 +12,8 @@ blocks. So this probe looks at the result of that split:
     attention, norms, optimizer foreach ops) can be compared with the number of modules,
   * the same step under the internal INTERNAL_DEFER_ALL eager mode, if it can be set.
 
-Configs: impl (nn = bench_torch.Block: nn.RMSNorm, nn.Linear, SDPA; manual = same math in plain ops)
-x phase (fwd = forward under no_grad; step = zero_grad + fwd + bwd + SGD).
+Configs: attention (sdpa = F.scaled_dot_product_attention; manual = matmul + masked softmax) in
+bench_torch.Block x phase (fwd = forward under no_grad; step = zero_grad + fwd + bwd + SGD).
 """
 import collections
 import json
@@ -24,9 +24,9 @@ os.environ["MODE"] = "fuse"
 os.environ["TORCH_TPU_DEFER_AND_FUSE"] = "1"
 
 import torch
-import torch.nn.functional as F
 from torch.utils._python_dispatch import TorchDispatchMode
 
+import bench_torch  # noqa: E402
 from bench_torch import BLOCK, Block, DEV, profile, sync  # noqa: E402
 from common import timeit  # noqa: E402
 
@@ -34,19 +34,6 @@ OUT = os.environ.get("BENCH_OUT", "results_probe")
 DETECT = os.environ.get("TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS", "default")
 HEAVY = re.compile(r"^(mm|bmm|addmm|linear|matmul|_scaled_dot_product|scaled_dot_product|convolution|"
                    r"_fused_rms_norm|fused_rms_norm|rms_norm|native_layer_norm|gelu|_foreach|_fused_sgd|softmax|_softmax)")
-
-
-class ManualBlock(Block):
-    def forward(self, x):
-        B, S, D = x.shape
-        rms = lambda t, g: t * torch.rsqrt(t.float().pow(2).mean(-1, keepdim=True) + 1e-6).to(t.dtype) * g
-        q, k, v = (rms(x, self.n1.weight) @ self.wqkv.weight.t()).chunk(3, -1)
-        q, k, v = (t.reshape(B, S, self.h, D // self.h).transpose(1, 2) for t in (q, k, v))
-        s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
-        s = s.masked_fill(~torch.ones(S, S, dtype=torch.bool, device=s.device).tril(), float("-inf"))
-        a = (s.softmax(-1) @ v).transpose(1, 2).reshape(B, S, D)
-        x = x + a @ self.wo.weight.t()
-        return x + F.gelu(rms(x, self.n2.weight) @ self.w1.weight.t()) @ self.w2.weight.t()
 
 
 class OpLog(TorchDispatchMode):
@@ -85,7 +72,8 @@ def module_sequence(trace_dir, steps):
 
 
 def run_config(impl, phase, defer_all=False):
-    m = (ManualBlock() if impl == "manual" else Block()).to(DEV, torch.bfloat16)
+    bench_torch.ATTN = impl          # Block.forward reads it at call time
+    m = Block().to(DEV, torch.bfloat16)
     opt = torch.optim.SGD(m.parameters(), lr=1e-3)
     x = torch.randn(BLOCK["batch"], BLOCK["seq"], BLOCK["d"], dtype=torch.bfloat16, device=DEV)
     out = [None]
@@ -129,7 +117,7 @@ def run_config(impl, phase, defer_all=False):
 def main():
     import torch_tpu  # noqa: F401
     res = {}
-    configs = [(i, p, False) for i in ("nn", "manual") for p in ("fwd", "step")] + [("nn", "step", True)]
+    configs = [(i, p, False) for i in ("sdpa", "manual") for p in ("fwd", "step")] + [("sdpa", "step", True)]
     for impl, phase, da in configs:
         try:
             tag, r = run_config(impl, phase, da)
