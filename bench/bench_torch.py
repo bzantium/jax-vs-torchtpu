@@ -70,6 +70,8 @@ def set_excess_precision():
 
 
 def maybe_compile(fn):
+    if MODE == "compile" and os.environ.get("COMPILED_AUTOGRAD") == "1":
+        torch._dynamo.config.compiled_autograd = True   # trace loss.backward() into the graph too
     return torch.compile(fn, backend="tpu") if MODE == "compile" else fn
 
 
