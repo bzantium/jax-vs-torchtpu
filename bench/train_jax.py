@@ -11,6 +11,7 @@ import optax
 from train_common import CFG, OUT, TAG, batches, init_params, load_data, report
 
 H, L = CFG["heads"], CFG["layers"]
+ATTN = os.environ.get("ATTN", "xla")   # xla: jax.nn.dot_product_attention; splash: Pallas splash kernel
 
 
 def rms(x, g):
@@ -24,7 +25,11 @@ def forward(p, idx):
     for l in range(L):
         q, k, v = jnp.split(rms(x, p[f"l{l}_g1"]) @ p[f"l{l}_wqkv"], 3, -1)
         q, k, v = (t.reshape(B, T, H, d // H) for t in (q, k, v))
-        a = jax.nn.dot_product_attention(q, k, v, is_causal=True).reshape(B, T, d)
+        if ATTN == "splash":
+            from splash_jax import splash_attention
+            a = splash_attention(q, k, v).reshape(B, T, d)
+        else:
+            a = jax.nn.dot_product_attention(q, k, v, is_causal=True).reshape(B, T, d)
         x = x + a @ p[f"l{l}_wo"]
         x = x + jax.nn.gelu(rms(x, p[f"l{l}_g2"]) @ p[f"l{l}_w1"], approximate=True) @ p[f"l{l}_w2"]
     return rms(x, p["gf"]) @ p["head"]
@@ -99,7 +104,7 @@ def main():
     val_loss = np.mean([float(eval_loss(p, jnp.asarray(b))) for b in vb])
     import trace_stats
     report("jax", losses, val_loss, first_ms, step_ms, host * 1e3 / (N - 3),
-           {"trace": trace_dir, "trace_stats": trace_stats.stats(trace_stats.find_trace(trace_dir), 5)})
+           {"attn": ATTN, "trace": trace_dir, "trace_stats": trace_stats.stats(trace_stats.find_trace(trace_dir), 5)})
 
 
 if __name__ == "__main__":

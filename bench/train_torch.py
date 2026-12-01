@@ -23,7 +23,8 @@ import torch.nn.functional as F
 from train_common import CFG, OUT, TAG, batches, init_params, load_data, report
 
 DEV = torch.device("tpu")
-ATTN = os.environ.get("ATTN", "sdpa")   # sdpa: F.scaled_dot_product_attention; manual: matmul + softmax
+ATTN = os.environ.get("ATTN", "sdpa")   # sdpa: F.scaled_dot_product_attention; manual: matmul + softmax;
+                                        # splash: torch.tpu.ops.splash_sdpa (Pallas splash kernel)
 H, L = CFG["heads"], CFG["layers"]
 
 
@@ -53,6 +54,8 @@ class GPT(torch.nn.Module):
                 s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
                 s = s.masked_fill(~torch.ones(T, T, dtype=torch.bool, device=s.device).tril(), float("-inf"))
                 a = s.softmax(-1) @ v
+            elif ATTN == "splash":
+                a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
             else:
                 a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
             a = a.transpose(1, 2).reshape(B, T, d)

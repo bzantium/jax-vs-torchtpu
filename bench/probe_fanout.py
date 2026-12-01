@@ -10,6 +10,8 @@ counted from a torch.profiler trace:
   k  h feeds two elementwise consumers    l  h feeds gelu and a matmul
   m  two independent outputs              n  an already-materialized input used twice
   o  a matmul output feeding two matmuls
+  p  h feeds two ops that rejoin into one result      r  h kept as a result and feeding another
+  t  two reductions of h added into one result
 It also records which thread the backward ops run on."""
 import collections
 import json
@@ -82,8 +84,18 @@ def main():
         with torch.no_grad():
             h = x @ w1n; keep[:] = [(h @ w2n).sum(), (h.t() @ x).sum()]
 
+    def p_diamond_one_output():      # h feeds two ops that rejoin into one result
+        with torch.no_grad():
+            h = x @ w1n; keep[:] = [(F.gelu(h) + h * 2).sum()]
+    def r_kept_and_consumed():       # h is itself a kept result and also feeds another result
+        with torch.no_grad():
+            h = x @ w1n; keep[:] = [h, F.gelu(h).sum()]
+    def t_two_branches_summed():     # two reductions of h added into one scalar result
+        with torch.no_grad():
+            h = x @ w1n; keep[:] = [F.gelu(h).sum() + (h * 2).sum()]
+
     res = {}
-    for fn in [a_nograd, b_grad_fwd_only, c_nograd_keep_intermediates, d_fwd_bwd, e_saved_hooks,
+    for fn in [p_diamond_one_output, r_kept_and_consumed, t_two_branches_summed, a_nograd, b_grad_fwd_only, c_nograd_keep_intermediates, d_fwd_bwd, e_saved_hooks,
                h_manual_grad_main_thread, k_fanout_elementwise, l_fanout_matmul, m_two_outputs_no_fanout,
                n_input_used_twice, o_matmul_out_reused]:
         ms = timeit(fn, sync, warmup=3, iters=5)
