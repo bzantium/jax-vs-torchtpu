@@ -1,0 +1,163 @@
+"""Train the char-level GPT with TorchTPU. Usage: MODE=strict|fuse|compile|trainer python train_torch.py
+
+  strict  : default eager, torch.optim.AdamW
+  fuse    : TORCH_TPU_DEFER_AND_FUSE=1, torch.optim.AdamW
+  compile : torch.compile(backend="tpu") over the whole step (zero_grad, fwd, bwd, opt.step);
+            AdamW(capturable=True) so its step counter lives on the TPU
+  trainer : torch.tpu.optimizers.SingleTraceTrainer + torch.tpu.optimizers.AdamW:
+            make_fx traces fwd+bwd+optimizer into one graph (closest to jax.jit(train_step))
+"""
+import os
+import time
+
+MODE = os.environ.get("MODE", "strict")
+if MODE == "fuse":
+    os.environ["TORCH_TPU_DEFER_AND_FUSE"] = "1"
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from train_common import CFG, OUT, TAG, batches, init_params, load_data, report
+
+DEV = torch.device("tpu")
+ATTN = os.environ.get("ATTN", "sdpa")   # sdpa: F.scaled_dot_product_attention; manual: matmul + softmax
+H, L = CFG["heads"], CFG["layers"]
+
+
+def sync():
+    torch.accelerator.synchronize()
+
+
+def rms(x, g):
+    return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + 1e-5) * g
+
+
+class GPT(torch.nn.Module):
+    def __init__(self, params):
+        super().__init__()
+        self.p = torch.nn.ParameterDict({k: torch.nn.Parameter(torch.from_numpy(v)) for k, v in params.items()})
+
+    def forward(self, batch):
+        p = self.p
+        idx, tgt = batch[:, :-1], batch[:, 1:]
+        B, T = idx.shape
+        d = p["tok"].shape[1]
+        x = F.embedding(idx, p["tok"]) + p["pos"][:T]
+        for l in range(L):
+            q, k, v = (rms(x, p[f"l{l}_g1"]) @ p[f"l{l}_wqkv"]).chunk(3, -1)
+            q, k, v = (t.reshape(B, T, H, d // H).transpose(1, 2) for t in (q, k, v))
+            if ATTN == "manual":
+                s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
+                s = s.masked_fill(~torch.ones(T, T, dtype=torch.bool, device=s.device).tril(), float("-inf"))
+                a = s.softmax(-1) @ v
+            else:
+                a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+            a = a.transpose(1, 2).reshape(B, T, d)
+            x = x + a @ p[f"l{l}_wo"]
+            x = x + F.gelu(rms(x, p[f"l{l}_g2"]) @ p[f"l{l}_w1"], approximate="tanh") @ p[f"l{l}_w2"]
+        logits = rms(x, p["gf"]) @ p["head"]
+        return F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), tgt.reshape(-1).long())
+
+
+def profile(run, trace_dir, n=5):
+    try:
+        acts = [torch.profiler.ProfilerActivity.CPU]
+        if hasattr(torch.profiler.ProfilerActivity, "TPU"):
+            acts.append(torch.profiler.ProfilerActivity.TPU)
+        with torch.profiler.profile(activities=acts,
+                                    on_trace_ready=torch.profiler.tensorboard_trace_handler(trace_dir)) as prof:
+            for i in range(n):
+                run(i)
+                sync()
+                prof.step()
+        return True
+    except Exception as e:
+        return f"profiler failed: {e!r}"[:300]
+
+
+def main():
+    import torch_tpu  # noqa: F401
+    print("torch", torch.__version__, "mode", MODE, "attn", ATTN, flush=True)
+    train, val = load_data()
+    N = CFG["steps"]
+    tb, vb = batches(train, N, seed=CFG["data_seed"]), batches(val, CFG["eval_batches"], seed=2)
+    model = GPT(init_params()).to(DEV, torch.bfloat16 if CFG["dtype"] == "bf16" else torch.float32)
+    extra = {"attn": ATTN}
+
+    if MODE == "trainer":
+        topt = torch.tpu.optimizers.AdamW(lr=CFG["lr"], weight_decay=CFG["wd"], beta1=CFG["b1"],
+                                          beta2=CFG["b2"], eps=CFG["eps"],
+                                          use_bfloat16_moments=CFG["dtype"] == "bf16")
+        trainer = torch.tpu.optimizers.SingleTraceTrainer(
+            model, topt, compile_fn=lambda gm: torch.compile(gm, backend="tpu", fullgraph=True))
+        example = torch.from_numpy(tb[0]).to(DEV)
+        t = time.perf_counter()
+        train_step = trainer.make_compiled_train_step(example_inputs=example)
+        extra["trace_ms"] = (time.perf_counter() - t) * 1e3
+        params_now = lambda: trainer.params
+    else:
+        opt = torch.optim.AdamW(model.parameters(), lr=CFG["lr"], betas=(CFG["b1"], CFG["b2"]),
+                                eps=CFG["eps"], weight_decay=CFG["wd"],
+                                # compile: keep the step counter on the TPU, or the compiled graph
+                                # gets a CPU tensor ("expected tensor to be on tpu, got cpu").
+                                capturable=(MODE == "compile"),
+                                fused=True if os.environ.get("ADAMW_FUSED") == "1" else None)
+        extra["adamw_fused"] = os.environ.get("ADAMW_FUSED") == "1"
+        extra["optim_defaults"] = {k: str(v) for k, v in opt.defaults.items() if k in ("foreach", "fused", "capturable")}
+
+        def eager_step(batch):
+            opt.zero_grad(set_to_none=True)
+            loss = model(batch)
+            loss.backward()
+            opt.step()
+            return loss.detach()
+        train_step = torch.compile(eager_step, backend="tpu") if MODE == "compile" else eager_step
+        params_now = lambda: dict(model.named_parameters())
+
+    losses = []
+    opt_level = os.environ.get("EAGER_OPT_LEVEL")   # e.g. O2: compile every eager program at -O2
+    extra["eager_opt_level"] = opt_level
+    if opt_level:
+        _inner = train_step
+        def train_step(b):
+            with torch.tpu.compiler.custom_compiler_options({"xla_optimization_level": opt_level}):
+                return _inner(b)
+
+    def step(i):
+        loss = train_step(torch.from_numpy(tb[i]).to(DEV))
+        losses.append(loss)
+        return loss
+
+    t = time.perf_counter()
+    step(0)
+    sync()
+    first_ms = (time.perf_counter() - t) * 1e3
+    for i in (1, 2):
+        step(i)
+        sync()
+
+    host = 0.0
+    t0 = time.perf_counter()
+    for i in range(3, N):
+        t = time.perf_counter()
+        loss = step(i)
+        host += time.perf_counter() - t
+        if i % CFG["log_every"] == 0:
+            print(f"step {i} loss {loss.item():.4f}", flush=True)
+    sync()
+    step_ms = (time.perf_counter() - t0) * 1e3 / (N - 3)
+    losses = torch.stack(losses).cpu().tolist()
+
+    trace_dir = os.path.join(OUT, f"trace_train_torch_{MODE}{TAG}")
+    extra["trace_ok"] = profile(lambda i: train_step(torch.from_numpy(tb[i]).to(DEV)), trace_dir)
+    extra["trace"] = trace_dir
+
+    with torch.no_grad():
+        P = params_now()
+        vl = [torch.func.functional_call(model, P, (torch.from_numpy(b).to(DEV),)).item() for b in vb]
+    report(f"torch_{MODE}", losses, np.mean(vl), first_ms, step_ms, host * 1e3 / (N - 3), extra)
+
+
+if __name__ == "__main__":
+    main()

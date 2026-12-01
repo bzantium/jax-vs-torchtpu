@@ -17,8 +17,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from common import (BLOCK, CHAIN_SHAPES, CHAIN_STEPS, D_MODEL, MATMUL_SIZES,
+from common import (BLOCK, CHAIN_SHAPES, CHAIN_STEPS, D_MODEL, MATMUL_SIZES, OUT,
                     RECOMPILE_LENGTHS, first_call, save, timeit)
+
+if os.environ.get("RECOMPILE_LIMIT"):
+    torch._dynamo.config.recompile_limit = int(os.environ["RECOMPILE_LIMIT"])
 
 DEV = torch.device("tpu")
 torch.manual_seed(0)
@@ -26,6 +29,27 @@ torch.manual_seed(0)
 
 def sync():
     torch.accelerator.synchronize()
+
+
+def profile(run, trace_dir, n=5):
+    """Record n calls of run() with torch.profiler (CPU + TPU). Returns True or an error string."""
+    try:
+        from torch_tpu.profiler import TpuProfilerConfig  # noqa: F401  (name per the TorchTPU docs)
+        cfg = dict(experimental_config=TpuProfilerConfig())
+    except Exception:
+        cfg = {}
+    try:
+        acts = [torch.profiler.ProfilerActivity.CPU]
+        if hasattr(torch.profiler.ProfilerActivity, "TPU"):
+            acts.append(torch.profiler.ProfilerActivity.TPU)
+        with torch.profiler.profile(activities=acts, on_trace_ready=torch.profiler.tensorboard_trace_handler(trace_dir), **cfg) as prof:
+            for _ in range(n):
+                run()
+                sync()
+                prof.step()
+        return True
+    except Exception as e:
+        return f"profiler failed: {e!r}"[:300]
 
 
 def maybe_compile(fn):
@@ -159,24 +183,8 @@ def exp_block():
         out[0] = step_fn()
     first = first_call(run, sync)
     ms = timeit(run, sync, iters=20)
-    trace_dir = f"results/trace_torch_{MODE}_block"
-    trace_ok = True
-    try:
-        from torch_tpu.profiler import TpuProfilerConfig  # noqa: F401  (name per the TorchTPU docs)
-        cfg = dict(experimental_config=TpuProfilerConfig())
-    except Exception:
-        cfg = {}
-    try:
-        acts = [torch.profiler.ProfilerActivity.CPU]
-        if hasattr(torch.profiler.ProfilerActivity, "TPU"):
-            acts.append(torch.profiler.ProfilerActivity.TPU)
-        with torch.profiler.profile(activities=acts, on_trace_ready=torch.profiler.tensorboard_trace_handler(trace_dir), **cfg) as prof:
-            for _ in range(5):
-                run()
-                sync()
-                prof.step()
-    except Exception as e:
-        trace_ok = f"profiler failed: {e!r}"[:300]
+    trace_dir = os.path.join(OUT, f"trace_torch_{MODE}_block")
+    trace_ok = profile(run, trace_dir)
     save(f"torch_{MODE}_block", {"first_ms": first, "step_ms": ms, "trace": trace_dir, "trace_ok": trace_ok})
 
 
@@ -195,13 +203,47 @@ def exp_sync():
                                 "10_steps_read_each_ms": timeit(read, sync, iters=10)})
 
 
+def exp_chainprof():
+    """Profile 3 calls of the large chain: how many XLA modules does one call launch?"""
+    f = maybe_compile(chain)
+    x = torch.ones(CHAIN_SHAPES["large"], dtype=torch.bfloat16, device=DEV)
+    out = [x]
+    def run():
+        out[0] = f(x)
+    timeit(run, sync, warmup=3, iters=3)
+    trace_dir = os.path.join(OUT, f"trace_torch_{MODE}_chain")
+    save(f"torch_{MODE}_chainprof", {"calls": 3, "trace": trace_dir, "trace_ok": profile(run, trace_dir, n=3)})
+
+
+def exp_dump():
+    """MLP forward inside torch.tpu.compiler.custom_compiler_options with an XLA dump dir."""
+    d = os.path.abspath(os.environ.get("DUMP_DIR", "dumps/torch_opts"))
+    m = MLP().to(DEV, torch.bfloat16)
+    f = maybe_compile(m)
+    x = torch.ones(2048, D_MODEL, dtype=torch.bfloat16, device=DEV)
+    res = {"dir": d}
+    try:
+        with torch.tpu.compiler.custom_compiler_options({"xla_dump_to": d, "xla_dump_hlo_as_text": "true"}):
+            with torch.no_grad():
+                for _ in range(2):
+                    y = f(x)
+                    y.cpu()
+        res["ok"] = True
+    except Exception as e:
+        res["ok"] = f"{e!r}"[:400]
+    res["files"] = len(os.listdir(d)) if os.path.isdir(d) else 0
+    res["modules_after_opt"] = sum(n.endswith("after_optimizations.txt") for n in os.listdir(d)) if os.path.isdir(d) else 0
+    save(f"torch_{MODE}_dump", res)
+
+
 EXPS = {"chain": exp_chain, "matmul": exp_matmul, "precision": exp_precision, "fusion": exp_fusion,
-        "recompile": exp_recompile, "block": exp_block, "sync": exp_sync}
+        "recompile": exp_recompile, "block": exp_block, "sync": exp_sync,
+        "chainprof": exp_chainprof, "dump": exp_dump}
 
 if __name__ == "__main__":
     import torch_tpu  # noqa: F401
     print("torch", torch.__version__, "torch_tpu", getattr(torch_tpu, "__version__", "?"), "mode", MODE)
-    names = list(EXPS) if sys.argv[1] == "all" else sys.argv[1:]
+    names = list(EXPS)[:7] if sys.argv[1] == "all" else sys.argv[1:]
     for n in names:
         print("==", n)
         try:

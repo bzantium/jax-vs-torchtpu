@@ -1,0 +1,73 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796121379.033957   16838 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 10:36:19.926896734 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796121379.938368   16838 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796121379.941588   16838 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode fuse
+I0000 00:00:1796121380.193643   16838 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796121380.945208   16838 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796121381.083406   17019 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796121381.083435   17019 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796121381.083438   17019 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+step 50 loss 3.1154
+step 100 loss 2.7279
+step 150 loss 2.5472
+step 200 loss 2.5027
+step 250 loss 2.4618
+step 300 loss 2.4057
+step 350 loss 2.3300
+step 400 loss 2.2543
+step 450 loss 2.1407
+step 500 loss 2.0074
+step 550 loss 1.9276
+step 600 loss 1.8127
+step 650 loss 1.7278
+step 700 loss 1.6311
+step 750 loss 1.5685
+step 800 loss 1.5247
+step 850 loss 1.4903
+step 900 loss 1.4358
+step 950 loss 1.4250
+USDT:2026-12-01 10:37:21 16838:16838 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796121441.580627   16838 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796121441.580639   16838 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796121441.588259   16838 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796121441.871802   16838 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796121442.152098   16838 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796121442.152140   16838 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796121442.168719   16838 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_10_37_22/c632dda23c9a.xplane.pb
+I0000 00:00:1796121442.168738   16838 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 10:37:22 16838:16838 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 10:37:22.292143190 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: Wait for donation holds This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved results_followup/train_torch_fuse.json {
+ "val_loss": 1.6147339940071106,
+ "first_step_ms": 6371.178870999984,
+ "step_ms": 53.25642387261781,
+ "dispatch_ms_per_step": 16.63704151253521,
+ "tokens_per_s": 307643.6382433098,
+ "tflops": 21.865399954628245,
+ "mfu": 0.11099187794227536,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "False",
+  "fused": "None"
+ },
+ "trace_ok": true,
+ "trace": "results_followup/trace_train_torch_fuse",
+ "loss@0,100,500,last": [
+  4.905539512634277,
+  2.727902412414551,
+  2.007385730743408,
+  1.370579481124878
+ ]
+}
+I0000 00:00:1796121448.723884   16838 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796121448.724085   16838 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=154012
+num_cache_hits=153958 {99.9%}
+num_compilations=54
+peak_compilation_memory_bytes=unknown
+

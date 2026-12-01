@@ -1,0 +1,73 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796121451.831364   17864 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796121452.724675   17864 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796121452.727664   17864 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode compile
+I0000 00:00:1796121452.977759   17864 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796121453.731010   17864 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+W1201 10:37:34.576000 17864 torch/_logging/_internal.py:1394] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+I0000 00:00:1796121457.305819   17864 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796121457.305847   17864 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796121457.305850   17864 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+step 50 loss 3.0818
+step 100 loss 2.7002
+step 150 loss 2.5365
+step 200 loss 2.5135
+step 250 loss 2.4595
+step 300 loss 2.3905
+step 350 loss 2.2939
+step 400 loss 2.2406
+step 450 loss 2.1364
+step 500 loss 2.0366
+step 550 loss 2.0208
+step 600 loss 1.8543
+step 650 loss 1.8150
+step 700 loss 1.7162
+step 750 loss 1.6705
+step 800 loss 1.5948
+step 850 loss 1.5571
+step 900 loss 1.5109
+step 950 loss 1.4976
+USDT:2026-12-01 10:38:57 17864:17864 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796121537.155627   17864 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796121537.155638   17864 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796121537.163440   17864 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796121537.618965   17864 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796121537.871024   17864 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796121537.871063   17864 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796121537.879962   17864 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_10_38_57/c632dda23c9a.xplane.pb
+I0000 00:00:1796121537.879982   17864 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 10:38:57 17864:17864 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 10:38:57.975036837 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved results_followup/train_torch_compile.json {
+ "val_loss": 1.6602448165416717,
+ "first_step_ms": 11581.520819999923,
+ "step_ms": 70.93286997693073,
+ "dispatch_ms_per_step": 27.518584182551145,
+ "tokens_per_s": 230978.95242823975,
+ "tflops": 16.416550021262605,
+ "mfu": 0.08333274122468327,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "True",
+  "fused": "None"
+ },
+ "trace_ok": true,
+ "trace": "results_followup/trace_train_torch_compile",
+ "loss@0,100,500,last": [
+  4.90554141998291,
+  2.7002272605895996,
+  2.036626100540161,
+  1.430350422859192
+ ]
+}
+I0000 00:00:1796121539.990812   17864 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796121539.990913   17864 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=4348
+num_cache_hits=4313 {99.1%}
+num_compilations=35
+peak_compilation_memory_bytes=unknown
+

@@ -5,11 +5,15 @@ hardware, then show with experiments how each framework turns Python into TPU wo
 
 ## Status (2026-12-01)
 
-- Research done (below). Experiment scripts written, not run yet.
+- Research done (below). All experiments ran on a Colab v5e-1 on 2026-12-01 (TPU came up
+  after ~20 create_runtime retries). Results summary: RESULTS.md; raw: runs/v5e-2026-12-01/.
+  Follow-ups (traces, DeferAndFuse, repeats, GPT training comparison, MLP deep dive) ran the
+  same day: runs/v5e-2026-12-01-followup/ and runs/v5e-2026-12-01-mlp/. Open items: RESULTS.md.
 - Target hardware: a single v5e-1 (or v6e-1) on Colab. Colab had no TPU capacity on
   2026-12-01 afternoon (15+ create_runtime attempts timed out or returned UNAVAILABLE;
-  CPU runtimes worked). Fallback: a Spot/Flex-start v6e-1 TPU VM on GCP project
-  torchtpu-sprint-2026 (needs the user's OK, it spends credits).
+  CPU runtimes worked). Evening retry, same day: 14 more create_runtime calls (7x V6E1,
+  7x V5E1, both listed as eligible) all timed out; list_runtimes stayed empty. No GCP fallback: the credits on
+  torchtpu-sprint-2026 are used up, so Colab is the only option.
 - Colab TPU image already ships torch 2.14 + torch_tpu 0.2.0 + jax + libtpu 0.0.50 in
   system Python. The verl work used a Python 3.12 venv with jax 0.12.0.1 and torch 2.13.
   On Colab, `UV_SYSTEM_PYTHON=1` makes uv ignore the venv: pass `--python <venv>/bin/python`.

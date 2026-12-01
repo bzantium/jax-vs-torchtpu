@@ -1,0 +1,8 @@
+__pycache__/
+data/
+# profiler traces and XLA/HLO dumps: large (~230 MB per run); regenerate with the scripts
+runs/**/trace_*/
+runs/**/dumps*/
+*.xplane.pb
+*.pt.trace.json
+*.trace.json.gz
