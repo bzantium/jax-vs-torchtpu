@@ -60,7 +60,7 @@ def programs_per_step(tokens=16384):
     for i, x in enumerate(r):
         v, mods = num(x["ms_pipe"]), num(x["modules_per_step"])
         pk.bar(ax, i, v, h, role(x["framework"], t), horizontal=True)
-        pk.value_label(ax, f"{v:.2f} ms  ·  {mods:.0f} program{'s' if mods != 1 else ''}", (v, i), 8, 0,
+        pk.value_label(ax, f"{v:.2f} ms, {mods:.0f} program{'s' if mods != 1 else ''}", (v, i), 8, 0,
                        ha="left", va="center", size=9.5)  # fmt: skip
     return fig
 
