@@ -220,6 +220,8 @@ class Block(torch.nn.Module):
             s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
             s = s.masked_fill(~torch.ones(S, S, dtype=torch.bool, device=s.device).tril(), float("-inf"))
             a = s.softmax(-1) @ v
+        elif ATTN == "splash":
+            a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
         else:
             a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
         x = x + self.wo(a.transpose(1, 2).reshape(B, S, D))
@@ -244,8 +246,8 @@ def exp_block():
     first = first_call(run, sync)
     ms = timeit(run, sync, iters=20)
     mp = timeit_pipelined(run, sync, keep=lambda: out[0])
-    st = profile(run, os.path.join(OUT, f"trace_torch_{MODE}_block{'_manualattn' if ATTN == 'manual' else ''}"))
-    save(f"torch_{MODE}_block{'_manualattn' if ATTN == 'manual' else ''}",
+    st = profile(run, os.path.join(OUT, f"trace_torch_{MODE}_block{'_' + ATTN + 'attn' if ATTN != 'sdpa' else ''}"))
+    save(f"torch_{MODE}_block{'_' + ATTN + 'attn' if ATTN != 'sdpa' else ''}",
          {"first_ms": first, "step_ms": ms, "step_ms_pipe": mp, "attn": ATTN, "trace": st})
 
 

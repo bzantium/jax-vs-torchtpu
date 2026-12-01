@@ -202,7 +202,11 @@ def block(p, x):
     H = BLOCK["heads"]
     q, k, v = jnp.split(rms(x, p["g1"]) @ p["wqkv"], 3, -1)
     q, k, v = (t.reshape(B, S, H, D // H) for t in (q, k, v))
-    a = jax.nn.dot_product_attention(q, k, v, is_causal=True).reshape(B, S, D)
+    if os.environ.get("ATTN") == "splash":
+        from splash_jax import splash_attention
+        a = splash_attention(q, k, v).reshape(B, S, D)
+    else:
+        a = jax.nn.dot_product_attention(q, k, v, is_causal=True).reshape(B, S, D)
     x = x + a @ p["wo"]
     return x + jax.nn.gelu(rms(x, p["g2"]) @ p["w1"], approximate=True) @ p["w2"]
 
@@ -227,8 +231,9 @@ def exp_block():
     first = first_call(run, sync)
     ms = timeit(run, sync, iters=20)
     mp = timeit_pipelined(run, sync, keep=lambda: state[1])
-    st = profile(run, sync, os.path.join(OUT, "trace_jax_block"))
-    save("jax_block", {"first_ms": first, "step_ms": ms, "step_ms_pipe": mp, "trace": st})
+    st = profile(run, sync, os.path.join(OUT, "trace_jax_block" + ("_splash" if os.environ.get("ATTN") == "splash" else "")))
+    tag = "_splash" if os.environ.get("ATTN") == "splash" else ""
+    save("jax_block" + tag, {"first_ms": first, "step_ms": ms, "step_ms_pipe": mp, "trace": st})
 
 
 # ---------------------------------------------------------------- E7 host read every step
