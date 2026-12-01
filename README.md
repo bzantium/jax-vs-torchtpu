@@ -49,9 +49,10 @@ What the experiments show:
   JAX's and gradients agree to under 1e-5; `torch.optim.AdamW`, `torch.tpu.optimizers.AdamW` and
   `optax.adamw` agree to under 6e-7.
 - **Defaults differ.** XLA's `allow_excess_precision` is on in JAX and off in TorchTPU; flipping it
-  on either side moves a fused elementwise chain between 0.36 and 0.71 ms. `torch.compile` ignored
-  `torch.set_float32_matmul_precision`. `nn.Linear`'s (out, in) weight layout made one MLP matmul
-  1.8x slower in TorchTPU.
+  on either side moves a fused elementwise chain between 0.36 and 0.71 ms. PyTorch's persistent
+  compile cache doesn't key on those settings (or on `set_float32_matmul_precision`), so a warm
+  cache can hide them. `nn.Linear`'s (out, in) weight layout made one MLP matmul 1.8x slower in
+  TorchTPU.
 
 Surprises and workarounds: [docs/known_issues.md](docs/known_issues.md).
 
