@@ -69,8 +69,8 @@ export GIT_SHA=$(git rev-parse --short HEAD)
 # the main experiments, one process per framework and mode
 bash scripts/run_all.sh 2026-12-01-v5e
 # the follow-ups: excess precision, fixes, DeferAndFuse probes, splash, attention precision,
-# weight layout and GELU, the checks (graph breaks, launch barrier, SDPA copies), GPT defaults
-for s in excess fixes investigate splash attn_precision layout checks gpt_defaults; do
+# weight layout and GELU, the checks (graph breaks, launch barrier, SDPA copies), GPT defaults, size
+for s in excess fixes investigate splash attn_precision layout checks gpt_defaults scale; do
   bash scripts/run_$s.sh 2026-12-01-v5e
 done
 ```
@@ -79,7 +79,7 @@ Then, on any machine with [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv run python analysis/summary.py results/raw/2026-12-01-v5e   # results/*.tsv and the tables in docs/results.md
-bash scripts/figures.sh                                          # docs/figures, light and dark
+bash scripts/figures.sh results/raw/2026-12-01-v5e               # docs/figures, light and dark
 ```
 
 
