@@ -52,7 +52,7 @@ history; the ones from the draft's pass 3 are listed for the reviewers' "known" 
 | D8-4 | draft | text | medium | why excess precision is faster; asymmetric effect | reduce-precision sentence; asymmetry stated unknown | done |
 | D8-5 | draft | text | medium | seq-1024 model under-described; same-code gap; TorchTPU splash elsewhere | layers, batch, MFU; stated | done |
 | D8-6 | draft | experiment | medium | same attention code lowers slower in TorchTPU (1.9 ms at 256, 13.1 ms at 1024) | parked (third level); stated unexplained in post | parked |
-| D8-7 | draft | experiment | medium | compiled autograd not tried for torch.compile | E22 run_compiled_autograd.sh | open |
+| D8-7 | draft | experiment | medium | compiled autograd not tried for torch.compile | E22: no change (autograd.grad unsupported with compiled autograd) | done |
 | D8-8 | draft | scope | low | GELU/layout section too deep, dead-end arc | rewritten around GELU, table cut to 3 rows | done |
 | D8-9 | draft | text | low | single-run excess rows | named | done |
 | D8-10 | draft | text | low | -O1 implied as matmul cause | left: sentence states level, numbers per call (low) | dropped |

@@ -53,3 +53,22 @@
   the guidance); judged it a narrowing of H5, not a contradiction of the promise (the kernel is
   "what goes into each program"), so no stop. TL;DR, defaults section and guidance updated.
 - **Next:** draft review round 8 (third and last draft round), with the scope lens.
+
+## Round 8: draft review, 2026-12-01 (third and last draft round)
+
+- **Ran:** review workflow with the scope lens (16 gaps kept, 0 dropped: 0 high, 7 medium, 9 low).
+- **Decisions:** D8-6 (same-code attention slower in TorchTPU) parked: a third level of "why"
+  under the attention thread; the post states the gap and that it isn't a default. D8-7
+  (compiled autograd) run: it would change the torch.compile guidance either way. D8-10 dropped
+  as low. Scope trims: GELU section rewritten without the layout dead-end arc, DeferAndFuse
+  repeated-op paragraph shortened, device-batch attempt cut, size thread closed and parked.
+
+## Round 9: experiments, 2026-12-01
+
+- **Ran:** E22 (`scripts/run_compiled_autograd.sh`, about 4 min of TPU).
+- **Compute:** about 0.1 h (total about 7.0 h; by thread: T4 3.8 h, T5 1.35 h, T3 0.4 h).
+- **Result:** compiled autograd changes nothing: autograd.grad() is unsupported inside torch.compile
+  with it on; still 4 / 5 programs.
+- **Decisions:** no further draft review round (limit of 3 reached; no high gap open). Remaining
+  low gaps listed for Gate B.
+- **Next:** Phase 4 (README, publish checklist, preview, blog PR and /code-review, LinkedIn draft).
