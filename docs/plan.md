@@ -20,3 +20,6 @@ Retroactive: every experiment below has run; numbers are in docs/results.md.
 | E14 | splash on both sides | Pallas splash in GPT and block | ms | 1 | 0.3 | done (splash) |
 | E15 | layout cause | (out,in)/(in,out) both sides, ReLU, exp-GELU in JAX, HLO dumps | device ms | 1 | 0.2 | done (E4) |
 | E16 | checks | graph breaks, launch barrier, SDPA copies | logs, ms, HLO | 1 | 0.3 | done (Checks) |
+| E17 | H5 on the GPT: is the remaining gap the GELU? | GPT bf16 scores, ReLU both sides; JAX exp/divide GELU | ms/step, loss | 2 | 0.2 | done (GPT, other defaults); gelusig diverged |
+| E18 | H5: excess precision matched on the GPT | trainer and compile excess on (cold), JAX off | ms/step | 1 | 0.1 | done (GPT, other defaults) |
+| E19 | device-resident batches in the trainer | DEVICE_BATCHES=index | ms/step, device ms | 1 | 0.05 | done; cause open |

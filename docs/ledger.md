@@ -11,20 +11,20 @@ history; the ones from the draft's pass 3 are listed for the reviewers' "known" 
 | D0-4 | draft | text | medium | layout cause "not established" | traced to GELU lowering (E15) | done (0a3a2ac) |
 | D0-5 | draft | text | medium | SDPA copies cause "probably" | HLO op_name attribution (E16) | done (0a3a2ac) |
 | D0-6 | draft | text | medium | "4x", "within 10%", medians, MFU definition overstated or loose | softened / defined | done (post 2c73950) |
-| D4-1 | draft | experiment | high | GPT gap with attention matched (10.2 vs 11.2 ms) not shown to be defaults; GELU untested on GPT | E17: GELU form and ReLU on the GPT | open |
-| D4-2 | draft | experiment | medium | GPT "precision matched" matches attention only; trainer excess1 run predates cold cache | E18: excess precision matched on GPT, cold cache | open |
-| D4-3 | draft | experiment | medium | trainer with device-resident batches doubles step time, unmentioned | E19: index_select variant; caveat in post | open |
-| D4-4 | draft | code | medium | summary.py reads unscripted bench/layout_* instead of run_layout.sh output | point summary at raw/layout, AUTO table for act x layout | open |
-| D4-5 | draft | text | medium | JAX bf16-score run is written-out attention; rows 1-2 share it; 4.3x vs default 3.4x | label rows, say how bf16 scores were obtained | open |
-| D4-6 | draft | text | medium | torch.compile written-out 21.4 ms (5 programs) unexplained vs 10.2 | account from profile or state unexplained; soften "almost all" | open |
-| D4-7 | draft | text | medium | program count doesn't order fuse vs compile on MLP sweep | narrow the lesson | open |
-| D4-8 | draft | text | medium | strict eager's -O1 cost unmentioned (O2 GPT 38.1 ms, lone matmul 11% slower) | add | open |
-| D4-9 | draft | text | low | GPT loop's sync/read pattern unstated | state it | open |
-| D4-10 | draft | text | low | TL;DR "33-44 ms" omits 21.4 ms | fix | open |
-| D4-11 | draft | text | low | final GPT table not ordered | regroup | open |
-| D4-12 | draft | code | low | probe rows p/r/t missing from fuse_probe.tsv | summary reads investigate/probe | open |
-| D4-13 | draft | code | low | README Reproduce omits newer scripts; GIT_SHA not exported for the loop | fix README and post | open |
-| D4-14 | draft | text | low | "one program per primitive" vs 26 primitives / 21 programs | "about one" | open |
-| D4-15 | draft | text | low | chain 0.10 vs 0.36 ms variants unexplained | name the variant | open |
-| D4-16 | draft | text | low | MLP train step 7 programs (probe) vs 12 (figure) | explain | open |
-| D4-17 | draft | text | low | "14-16 ms" vs 13.7-15.6 | fix | open |
+| D4-1 | draft | experiment | high | GPT gap with attention matched (10.2 vs 11.2 ms) not shown to be defaults; GELU untested on GPT | E17: GELU form and ReLU on the GPT | done: E17, ReLU closes the gap (b818194 runs) |
+| D4-2 | draft | experiment | medium | GPT "precision matched" matches attention only; trainer excess1 run predates cold cache | E18: excess precision matched on GPT, cold cache | done: E18 cold runs; table in post |
+| D4-3 | draft | experiment | medium | trainer with device-resident batches doubles step time, unmentioned | E19: index_select variant; caveat in post | done: E19 caveat in post; cause open |
+| D4-4 | draft | code | medium | summary.py reads unscripted bench/layout_* instead of run_layout.sh output | point summary at raw/layout, AUTO table for act x layout | done (b88ef56) |
+| D4-5 | draft | text | medium | JAX bf16-score run is written-out attention; rows 1-2 share it; 4.3x vs default 3.4x | label rows, say how bf16 scores were obtained | done (post 609ddd0) |
+| D4-6 | draft | text | medium | torch.compile written-out 21.4 ms (5 programs) unexplained vs 10.2 | account from profile or state unexplained; soften "almost all" | done: device-bound, 5.8 ms copies, rest not broken down |
+| D4-7 | draft | text | medium | program count doesn't order fuse vs compile on MLP sweep | narrow the lesson | done |
+| D4-8 | draft | text | medium | strict eager's -O1 cost unmentioned (O2 GPT 38.1 ms, lone matmul 11% slower) | add | done |
+| D4-9 | draft | text | low | GPT loop's sync/read pattern unstated | state it | done |
+| D4-10 | draft | text | low | TL;DR "33-44 ms" omits 21.4 ms | fix | done |
+| D4-11 | draft | text | low | final GPT table not ordered | regroup | done |
+| D4-12 | draft | code | low | probe rows p/r/t missing from fuse_probe.tsv | summary reads investigate/probe | done (b88ef56) |
+| D4-13 | draft | code | low | README Reproduce omits newer scripts; GIT_SHA not exported for the loop | fix README and post | done (b88ef56) |
+| D4-14 | draft | text | low | "one program per primitive" vs 26 primitives / 21 programs | "about one" | done |
+| D4-15 | draft | text | low | chain 0.10 vs 0.36 ms variants unexplained | name the variant | done |
+| D4-16 | draft | text | low | MLP train step 7 programs (probe) vs 12 (figure) | explain | done |
+| D4-17 | draft | text | low | "14-16 ms" vs 13.7-15.6 | fix | done |

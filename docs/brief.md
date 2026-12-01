@@ -25,7 +25,8 @@ review workflow and a resumed session can read them.
   - H3: Programs per step predicts the ranking of modes on a train step.
   - H4: DeferAndFuse cuts a train step at deferred tensors shared by several results.
   - H5: With one program per step on both sides, JAX and TorchTPU are within ~10%; the rest is
-    defaults, not the compiler.
+    defaults, not the compiler. (Round 5: holds; with attention and activation matched the
+    trainer is 4% ahead.)
 - **Structure:**
 
   | part | section | job | words |
