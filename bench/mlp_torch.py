@@ -95,7 +95,9 @@ def build(wl, a, x):
 
 
 def main():
+    from bench_torch import set_excess_precision
     import torch_tpu  # noqa: F401
+    print("allow_excess_precision", set_excess_precision(), flush=True)
     print("torch", torch.__version__, "mode", MODE, flush=True)
     res = {}
     wls = os.environ.get("MLP_WLS", "fwd,train").split(",")

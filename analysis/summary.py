@@ -87,7 +87,7 @@ def micro(raw):
         if mm:
             for n in [k for k in mm[0] if not k.startswith("_")]:
                 tf = [x[n]["tflops"] for x in mm if n in x]
-                tp = [x[n]["tflops_pipe"] for x in mm if n in x and "tflops_pipe" in x]
+                tp = [x[n]["tflops_pipe"] for x in mm if n in x and "tflops_pipe" in x[n]]
                 rows.append([n, label(fw, m), round(st.median(tf), 1), round(min(tf), 1), round(max(tf), 1),
                              round(st.median(tp), 1) if tp else "", len(tf)])
         pr = [load(os.path.join(r, f"{fname}_precision.json")) for r in reps]
