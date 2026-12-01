@@ -14,7 +14,8 @@ from mlp_common import (ERR_TOKENS, LR, OUT, PROFILE_TOKENS, TOKENS, derive, ini
 def mlp(p, x):
     xf = x.astype(jnp.float32)
     h = (xf * jax.lax.rsqrt(jnp.mean(xf * xf, -1, keepdims=True) + 1e-6)).astype(x.dtype) * p["g"]
-    return x + jax.nn.gelu(h @ p["w1"], approximate=True) @ p["w2"]
+    a = h @ p["w1"]
+    return x + (jax.nn.relu(a) if os.environ.get("ACT") == "relu" else jax.nn.gelu(a, approximate=True)) @ p["w2"]
 
 
 def loss_fn(p, x):

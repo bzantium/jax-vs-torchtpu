@@ -32,7 +32,8 @@ class MLP(torch.nn.Module):
     def forward(self, x):
         xf = x.float()
         h = (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + 1e-6)).to(x.dtype) * self.g
-        return x + F.gelu(h @ self.w1, approximate="tanh") @ self.w2
+        a = h @ self.w1
+        return x + (torch.relu(a) if os.environ.get("ACT") == "relu" else F.gelu(a, approximate="tanh")) @ self.w2
 
 
 def loss_of(model, x):

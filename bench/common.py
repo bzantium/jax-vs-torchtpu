@@ -87,7 +87,7 @@ def first_call(fn, sync):
 def meta(extra=None):
     """Provenance stored next to every result: code version, host, relevant env vars."""
     env = {k: v for k, v in os.environ.items()
-           if k.startswith(("TORCH_TPU_", "XLA_", "LIBTPU_", "JAX_")) or k in
+           if k.startswith(("TORCH_TPU_", "XLA_", "LIBTPU_", "JAX_", "GPT_", "MLP_")) or k in
            ("MODE", "DTYPE", "ATTN", "WEIGHT_LAYOUT", "ACT", "ALLOW_EXCESS_PRECISION", "TORCHINDUCTOR_CACHE_DIR", "EAGER_STYLE", "RECOMPILE_LIMIT", "PIPELINE_K", "DATA_SEED", "RUN_TAG")}
     m = {"git_sha": os.environ.get("GIT_SHA", "unknown"), "python": platform.python_version(),
          "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "env": env}

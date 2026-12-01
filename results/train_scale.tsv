@@ -1,0 +1,1 @@
+framework	dtype	data_seed	variant	step_ms	first_step_s	host_ms_per_step	tflops	mfu_pct	val_loss	loss_last100	loss_step0	modules_per_step	device_ms	busy_pct

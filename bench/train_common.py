@@ -12,7 +12,10 @@ import urllib.request
 import numpy as np
 
 CFG = dict(vocab=128,          # 65 chars, padded to a multiple of 128 for the MXU
-           seq=256, batch=64, d=384, layers=6, heads=6,
+           # GPT_SEQ etc. change the model size (run_scale.sh); the defaults are the post's GPT
+           seq=int(os.environ.get("GPT_SEQ", 256)), batch=int(os.environ.get("GPT_BATCH", 64)),
+           d=int(os.environ.get("GPT_D", 384)), layers=int(os.environ.get("GPT_LAYERS", 6)),
+           heads=int(os.environ.get("GPT_HEADS", 6)),
            steps=int(os.environ.get("STEPS", 1000)), log_every=50,
            dtype=os.environ.get("DTYPE", "bf16"),   # fp32 | bf16 (params, optimizer state, compute)
            lr=1e-3, wd=0.1, b1=0.9, b2=0.95, eps=1e-8,
