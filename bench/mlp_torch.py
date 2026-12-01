@@ -111,10 +111,9 @@ def main():
                 run, out = build(wl, a, x)
                 run(); sync()
                 first = (time.perf_counter() - t) * 1e3
-                r = time_calls(run, sync, iters=20)
+                r = time_calls(run, sync, iters=20, before_pipe=peak_mem)
                 r["first_ms"] = first
                 derive(r, n, wl)
-                r["peak_mem_bytes"] = peak_mem()
                 if n in PROFILE_TOKENS:
                     d = os.path.join(OUT, f"trace_torch_{MODE}_{wl}_{n}")
                     profile(run, d)

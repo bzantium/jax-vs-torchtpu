@@ -52,7 +52,7 @@ def min_bytes(n, workload):
 PIPELINE_K = int(os.environ.get("PIPELINE_K", 20))
 
 
-def time_calls(fn, sync, warmup=3, iters=20, k=PIPELINE_K):
+def time_calls(fn, sync, warmup=3, iters=20, k=PIPELINE_K, before_pipe=None):
     """Per-call latency (sync after each call: ms, p10, p90, host_ms = time until the call returns)
     and throughput (k calls back to back, one sync: ms_pipe)."""
     for _ in range(warmup):
@@ -68,6 +68,9 @@ def time_calls(fn, sync, warmup=3, iters=20, k=PIPELINE_K):
         tot.append((t2 - t0) * 1e3)
         host.append((t1 - t0) * 1e3)
     q = statistics.quantiles(tot, n=10)
+    # Peak memory is read here, after one-call-at-a-time runs: the queued calls below keep up to
+    # k outputs in flight, which would inflate it.
+    peak = before_pipe() if before_pipe else None
     pipe = []
     for _ in range(3):
         t0 = time.perf_counter()
@@ -76,7 +79,7 @@ def time_calls(fn, sync, warmup=3, iters=20, k=PIPELINE_K):
         sync()
         pipe.append((time.perf_counter() - t0) * 1e3 / k)
     return {"ms": statistics.median(tot), "p10": q[0], "p90": q[-1], "host_ms": statistics.median(host),
-            "ms_pipe": statistics.median(pipe)}
+            "ms_pipe": statistics.median(pipe), "peak_mem_bytes": peak}
 
 
 def derive(r, n, workload):

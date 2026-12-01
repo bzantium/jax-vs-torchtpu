@@ -62,10 +62,9 @@ def main():
                 sync = lambda: jax.block_until_ready(state)   # loss and (for train) the updated params
                 import time
                 t = time.perf_counter(); run(); sync(); first = (time.perf_counter() - t) * 1e3
-                r = time_calls(run, sync, iters=20 if mode == "jit" else 5)
+                r = time_calls(run, sync, iters=20 if mode == "jit" else 5, before_pipe=peak_mem)
                 r["first_ms"] = first
                 derive(r, n, wl)
-                r["peak_mem_bytes"] = peak_mem()
                 if mode == "jit":
                     try:
                         ca = (fwd_jit if wl == "fwd" else jax.jit(train_step)).lower(state[0], x).compile().cost_analysis()

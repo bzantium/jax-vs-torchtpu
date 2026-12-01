@@ -129,7 +129,9 @@ def main():
     # DEVICE_BATCHES=1: put every batch on the device up front, so the loop has no host->device copy.
     if os.environ.get("DEVICE_BATCHES") == "1":
         dev_b = torch.from_numpy(tb).to(DEV)
-        get = lambda i: dev_b[i]
+        # clone: a view dev_b[i] has a different storage offset every step, which makes Dynamo
+        # (torch.compile, SingleTraceTrainer) recompile each step until it hits the limit.
+        get = lambda i: dev_b[i].clone()
     else:
         get = lambda i: torch.from_numpy(tb[i]).to(DEV)
 
