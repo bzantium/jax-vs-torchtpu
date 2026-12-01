@@ -20,20 +20,22 @@ weights and batches on both sides:
 
 | Framework / mode | ms per step | MFU | XLA programs per step | Loss, last 100 steps |
 |---|---:|---:|---:|---:|
-| `jax.jit`, attention scores in bf16 | **10.2** | **57.8%** | 1 | 1.46-1.48 (2 batch orders) |
-| TorchTPU `SingleTraceTrainer` (scores in bf16) | 11.2 | 52.6% | 1 | 1.39-1.56 (3 batch orders) |
-| `jax.jit` with `jax.nn.dot_product_attention` (scores in fp32) | 12.7 | 46.6% | 1 | 1.35-1.50 (3 batch orders) |
+| `jax.jit`, attention written out (scores in bf16) | **10.2** | **57.8%** | 1 | 1.46-1.48 (2 batch orders) |
+| TorchTPU `SingleTraceTrainer` (SDPA, scores in bf16) | 11.2 | 52.6% | 1 | 1.39-1.56 (3 batch orders) |
+| `jax.jit` with `jax.nn.dot_product_attention` (scores in fp32, the default) | 12.7 | 46.6% | 1 | 1.35-1.50 (3 batch orders) |
+| `torch.compile(backend="tpu")`, attention written out | 21.4 | 27.6% | 5 | 1.43 |
 | TorchTPU DeferAndFuse | 32.8 | 18.0% | 154 | 1.41 |
 | `torch.compile(backend="tpu")` | 42.3 | 14.0% | 5 | 1.49 |
 | TorchTPU strict eager (default) | 43.5 | 13.6% | 438 | 1.47 |
 
 The default JAX and trainer rows don't do the same arithmetic: `jax.nn.dot_product_attention` stores the
 attention scores in fp32 for bf16 inputs, TorchTPU's attention in the trainer stores them in bf16.
-With the score precision matched, JAX leads (10.2 against 11.2 ms with bf16 scores, 12.7 against
-15.3 ms with fp32); that lead is TorchTPU's GELU lowering, and with ReLU in both the trainer is 4%
-ahead (9.9 against 10.3 ms). torch.compile drops to 21.4 ms with
-attention written as matmul + softmax. Times are per step over 997 steps after 3 warmup steps, one
-run per row. All numbers, with the file each comes from: [docs/results.md](docs/results.md).
+With bf16 scores JAX leads by 1.0 ms; that lead is TorchTPU's GELU lowering (`exp` and a divide
+instead of `tanh`), and with ReLU in both the trainer is 4% ahead (9.9 against 10.3 ms). With
+identical written-out attention code the trainer is 18% behind (12.1 against 10.2 ms), for a
+reason not found. At seq 1024 and d 768, JAX with Pallas splash attention (46.7 ms) is 25% faster
+than the trainer's best (62.1 ms, SDPA); splash doesn't run inside the trainer. Times are the mean
+per step over 997 steps after 3 warmup steps, one run per row unless noted. All numbers, with the file each comes from: [docs/results.md](docs/results.md).
 
 What the experiments show:
 
@@ -52,8 +54,8 @@ What the experiments show:
 - **Defaults differ.** XLA's `allow_excess_precision` is on in JAX and off in TorchTPU; flipping it
   on either side moves a fused elementwise chain between 0.36 and 0.71 ms. PyTorch's persistent
   compile cache doesn't key on those settings (or on `set_float32_matmul_precision`), so a warm
-  cache can hide them. `nn.Linear`'s (out, in) weight layout made one MLP matmul 1.8x slower in
-  TorchTPU.
+  cache can hide them. TorchTPU lowers the tanh GELU with `exp` and a divide; JAX with that form
+  matches torch.compile on the MLP forward pass, and with ReLU the two frameworks tie.
 
 Surprises and workarounds: [docs/known_issues.md](docs/known_issues.md).
 
