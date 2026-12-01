@@ -26,3 +26,18 @@
   answers the question. The device-batch slowdown stays a caveat (cause not found) rather than a
   longer investigation: it's off the promise.
 - **Next:** draft review round 6.
+
+## Round 6: draft review, 2026-12-01
+
+- **Ran:** review workflow, stage draft (18 gaps kept, 1 dropped: 1 high, 5 medium, 12 low).
+- **Decisions:** D6 experiments E20 (size) and E21 (MLP ReLU) pass the "would the post change"
+  test: E20 decides whether the 10% bound and the trainer advice hold beyond one size, E21 whether
+  "the compiler decides" names the GELU. D6 repeats for close GPT rows answered from existing
+  batch-order runs (timings within 0.02 ms) instead of new repeats. Trainer SDPA copies answered
+  from the existing dump (analysis/hlo_copies.py), no run.
+- **Scope rules adopted mid-run (skill update):** plan gets serves/thread; parked: device-batch
+  slowdown, the (out,in) x exp-GELU mechanism, torch.compile written-out breakdown.
+- **Compute by thread so far:** T4 about 3.6 h, T5 1.3 h, T2 0.5 h, T1 0.5 h, T3 0.3 h, T6 0.1 h
+  (total about 6.6 h incl. E20-E21 estimate). T4 is over 30% of the run's compute: it is the
+  promise's own comparison (H5), so it stays.
+- **Next:** E20-E21 results; fix D6 text gaps; review round 8 with the scope lens.

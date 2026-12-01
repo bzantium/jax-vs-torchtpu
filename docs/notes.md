@@ -92,3 +92,31 @@ Run: `bash run_all.sh` on the TPU host; results land in results/ and logs/.
 - https://docs.jax.dev/en/latest/async_dispatch.html
 - https://docs.jax.dev/en/latest/jit-compilation.html
 - https://docs.jax.dev/en/latest/profiling.html
+
+
+## Parked threads
+
+### Why SingleTraceTrainer idles with batches already on the device
+
+- **Seen so far:** train.tsv `devbatch` 22.67 ms, `devbatchidx` 23.50 ms against 11.2 ms; device
+  time 11.07 ms; host 8.0-8.2 ms per step; 2-3 programs per step instead of 1. JAX unaffected.
+- **Next experiment:** a profile of the devbatch run (host and device timelines) to find the wait.
+- **Why parked:** the post's runs copy batches from the host; this is a caveat, not the comparison.
+- **Own post?** Part of a "TorchTPU input pipelines" note, for people moving data loaders to TPU.
+
+### Why the (out, in) layout makes a fused exp GELU dearer than a tanh one
+
+- **Seen so far:** layout.tsv: the (out, in) cost is 1 us with ReLU, 10 us with tanh GELU, 47 us
+  with exp/divide GELU; the HLO has the same fusions and dim_labels.
+- **Next experiment:** the TPU per-op schedule (XProf op profile / LLO dump) of the two fusions.
+- **Why parked:** a third level of "why" under the layout surprise; the post only needs that the
+  GELU, not the layout, is the cost.
+- **Own post?** An XLA-on-TPU fusion deep dive, for compiler-minded readers.
+
+### Where torch.compile's written-out GPT step spends its device time
+
+- **Seen so far:** 21.4 ms step, 19.8 ms device, 99.8% busy, 5.8 ms copies; JAX 10.2 ms.
+- **Next experiment:** an op breakdown of that profile (analysis/op_breakdown.py).
+- **Why parked:** the post's guidance for training is SingleTraceTrainer; torch.compile's step is
+  context, not the comparison.
+- **Own post?** No, a line in known_issues.md once broken down.
