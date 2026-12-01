@@ -1,0 +1,28 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796124267.141344   62876 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796124268.045180   62876 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796124268.048136   62876 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796124268.055420   62876 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796124268.808251   62876 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796124268.826509   63050 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796124268.826530   63050 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796124268.826533   63050 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+torch 2.14.1+cpu torch_tpu ? mode compile
+== matmul
+saved results_rem/d_mm_compile/torch_compile_matmul.json
+{
+ "8000": {
+  "ms": 5.878394999854208,
+  "tflops": 174.1972085961213
+ }
+}
+I0000 00:00:1796124271.077048   62876 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796124271.077102   62876 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=5
+num_cache_hits=2 {40.0%}
+num_compilations=3
+peak_compilation_memory_bytes=unknown
+
