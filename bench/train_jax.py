@@ -11,6 +11,8 @@ import optax
 from train_common import CFG, OUT, TAG, batches, init_params, load_data, report
 
 H, L = CFG["heads"], CFG["layers"]
+ACT = os.environ.get("ACT", "gelu")   # gelu: jax.nn.gelu(approximate=True) (tanh form);
+#   gelu_sigmoid: the same function as x / (1 + exp(-2u)), TorchTPU's lowering; relu
 ATTN = os.environ.get("ATTN", "xla")   # xla: jax.nn.dot_product_attention (fp32 logits and softmax);
                                        # bf16: same math with the scores kept in bf16, like TorchTPU's
                                        # SDPA; splash: Pallas splash kernel
@@ -37,8 +39,18 @@ def forward(p, idx):
         else:
             a = jax.nn.dot_product_attention(q, k, v, is_causal=True).reshape(B, T, d)
         x = x + a @ p[f"l{l}_wo"]
-        x = x + jax.nn.gelu(rms(x, p[f"l{l}_g2"]) @ p[f"l{l}_w1"], approximate=True) @ p[f"l{l}_w2"]
+        x = x + act(rms(x, p[f"l{l}_g2"]) @ p[f"l{l}_w1"]) @ p[f"l{l}_w2"]
     return rms(x, p["gf"]) @ p["head"]
+
+
+def act(h):
+    if ACT == "relu":
+        return jax.nn.relu(h)
+    if ACT == "gelu_sigmoid":
+        hf = h.astype(jnp.float32)
+        u = 0.7978845608 * (hf + 0.044715 * hf * hf * hf)
+        return (hf / (1 + jnp.exp(-2 * u))).astype(h.dtype)
+    return jax.nn.gelu(h, approximate=True)
 
 
 def loss_fn(p, batch):

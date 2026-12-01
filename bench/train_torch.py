@@ -23,6 +23,7 @@ import torch.nn.functional as F
 from train_common import CFG, OUT, TAG, batches, init_params, load_data, report
 
 DEV = torch.device("tpu")
+ACT = os.environ.get("ACT", "gelu")     # gelu: F.gelu(approximate="tanh"); relu
 ATTN = os.environ.get("ATTN", "sdpa")   # sdpa: F.scaled_dot_product_attention; manual: matmul + softmax;
                                         # splash: torch.tpu.ops.splash_sdpa (Pallas splash kernel);
                                         # manual32: manual with fp32 scores and softmax, like
@@ -68,7 +69,8 @@ class GPT(torch.nn.Module):
                 a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
             a = a.transpose(1, 2).contiguous().reshape(B, T, d) if ATTN == "splash" else a.transpose(1, 2).reshape(B, T, d)
             x = x + a @ p[f"l{l}_wo"]
-            x = x + F.gelu(rms(x, p[f"l{l}_g2"]) @ p[f"l{l}_w1"], approximate="tanh") @ p[f"l{l}_w2"]
+            h = rms(x, p[f"l{l}_g2"]) @ p[f"l{l}_w1"]
+            x = x + (torch.relu(h) if ACT == "relu" else F.gelu(h, approximate="tanh")) @ p[f"l{l}_w2"]
         logits = rms(x, p["gf"]) @ p["head"]
         return F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]), tgt.reshape(-1).long())
 
@@ -140,7 +142,12 @@ def main():
                 return _inner(b)
 
     # DEVICE_BATCHES=1: put every batch on the device up front, so the loop has no host->device copy.
-    if os.environ.get("DEVICE_BATCHES") == "1":
+    if os.environ.get("DEVICE_BATCHES") == "index":
+        # all batches on the device, each step picked with a device index tensor (no view, no clone)
+        dev_b = torch.from_numpy(tb).to(DEV)
+        idx = torch.arange(len(tb), device=DEV)
+        get = lambda i: torch.index_select(dev_b, 0, idx[i:i + 1]).squeeze(0)
+    elif os.environ.get("DEVICE_BATCHES") == "1":
         dev_b = torch.from_numpy(tb).to(DEV)
         # clone: a view dev_b[i] has a different storage offset every step, which makes Dynamo
         # (torch.compile, SingleTraceTrainer) recompile each step until it hits the limit.
