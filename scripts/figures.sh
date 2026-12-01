@@ -1,6 +1,5 @@
 #!/bin/bash
-# Light and dark figure sets in docs/figures (needs matplotlib; fonts in docs/fonts).
+# Light and dark figures in docs/figures, drawn with plotkit (a uv dependency, see pyproject.toml).
 set -eu
 cd "$(dirname "$0")/.."
-python analysis/plots.py
-PLOTS_THEME=brand_dark PLOTS_SUFFIX=-dark python analysis/plots.py
+uv run python analysis/plots.py

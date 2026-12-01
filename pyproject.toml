@@ -5,7 +5,14 @@ description = "JAX and TorchTPU on one TPU chip: what each turns Python into, me
 requires-python = ">=3.11"
 # The benchmarks (bench/) run on the TPU host with jax, torch, torch_tpu and optax from the TPU
 # image (see docs/guide.md). These are only what analysis/ needs on a laptop.
-dependencies = ["numpy>=2.0", "matplotlib>=3.9"]
+dependencies = [
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "plotkit",
+]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+plotkit = { git = "https://github.com/bzantium/plotkit", rev = "v0.1.0" }
