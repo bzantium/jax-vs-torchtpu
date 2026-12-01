@@ -116,8 +116,9 @@ def micro(raw):
         if "ms" in d:
             rows.append([label("torch", m), tr(d, "first_ms", 1), tr(d, "ms"), tr(d, "ms_pipe"),
                          tr(d.get("trace"), "modules_per_step", 1), tr(d.get("trace"), "device_ms_per_step")])
-    for src, lab in [(os.path.join(b, "layout_out_in", "jax_fusion.json"), "JAX jit, weights (out, in)")] + \
-                    [(os.path.join(b, "layout_in_out", f"torch_{m}_fusion.json"), f"{label('torch', m)}, weights (in, out)")
+    lay = os.path.join(raw, "layout")   # scripts/run_layout.sh
+    for src, lab in [(os.path.join(lay, "out_in", "jax_fusion.json"), "JAX jit, weights (out, in)")] + \
+                    [(os.path.join(lay, "in_out", f"torch_{m}_fusion.json"), f"{label('torch', m)}, weights (in, out)")
                      for m in ["strict", "fuse", "compile"]]:
         d = load(src) or {}
         if "jit_ms" in d:
@@ -127,6 +128,23 @@ def micro(raw):
             rows.append([lab, tr(d, "first_ms", 1), tr(d, "ms"), tr(d, "ms_pipe"),
                          tr(d.get("trace"), "modules_per_step", 1), tr(d.get("trace"), "device_ms_per_step")])
     out["fusion"] = write("fusion.tsv", ["framework", "first_ms", "ms", "ms_pipe", "modules_per_call", "device_ms"], rows)
+    # activation x weight layout (run_layout.sh): device ms of the one-program MLP forward
+    lrows = []
+    def dev(d):
+        t = (d or {}).get("trace_jit") or (d or {}).get("trace") or {}
+        return tr(t, "device_ms_per_step")
+    for act, sub in [("gelu (tanh form in JAX)", None), ("gelu_sigmoid (exp/divide form)", "act_gelu_sigmoid"),
+                     ("relu", "act_relu")]:
+        for fw, name in [("JAX jit", "jax_fusion.json"), (label("torch", "fuse"), "torch_fuse_fusion.json"),
+                         (label("torch", "compile"), "torch_compile_fusion.json")]:
+            if sub is None:
+                oi = load(os.path.join(lay, "out_in", name)) if fw == "JAX jit" else load(os.path.join(b, name))
+                io = load(os.path.join(b, name)) if fw == "JAX jit" else load(os.path.join(lay, "in_out", name))
+            else:
+                oi, io = load(os.path.join(lay, f"{sub}_out_in", name)), load(os.path.join(lay, f"{sub}_in_out", name))
+            if oi or io:
+                lrows.append([act, fw, dev(oi), dev(io)])
+    out["layout"] = write("layout.tsv", ["activation", "framework", "device_ms_out_in", "device_ms_in_out"], lrows)
     for src, lab in [(os.path.join(b, "jax_recompile.json"), "JAX jit")] + \
                     [(os.path.join(b, f"torch_{m}_recompile.json"), label("torch", m)) for m in ["strict", "fuse", "compile"]] + \
                     [(os.path.join(b, "recompile64", "torch_compile_recompile.json"), "torch.compile, recompile_limit 64")]:
@@ -282,12 +300,16 @@ def parity(raw):
 
 def probes(raw):
     rows = []
-    for f in sorted(glob.glob(os.path.join(raw, "probe", "probe_fanout_detect*.json"))):
+    seen = set()
+    # probe/ from run_all.sh, then the extra cases run_investigate.sh added (investigate/probe/)
+    for f in sorted(glob.glob(os.path.join(raw, "probe", "probe_fanout_detect*.json"))) + \
+             sorted(glob.glob(os.path.join(raw, "investigate", "probe", "probe_fanout_detect*.json"))):
         d = load(f) or {}
         det = os.path.basename(f)[len("probe_fanout_detect"):-5]
         for case, r in d.items():
-            if case.startswith("_"):
+            if case.startswith("_") or (case, det) in seen:
                 continue
+            seen.add((case, det))
             rows.append([case, det, r["modules"], round(r["ms"], 3), " | ".join(r["sequence"])])
     for f in sorted(glob.glob(os.path.join(raw, "probe", "probe_detect*.json"))):
         d = load(f) or {}
@@ -334,6 +356,7 @@ TABLES = {
     "matmul": lambda: md_table("matmul.tsv"),
     "precision": lambda: md_table("precision.tsv"),
     "fusion": lambda: md_table("fusion.tsv"),
+    "layout": lambda: md_table("layout.tsv"),
     "recompile": lambda: md_table("recompile.tsv"),
     "block": lambda: md_table("block.tsv"),
     "sync": lambda: md_table("sync.tsv"),

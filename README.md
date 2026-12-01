@@ -64,8 +64,14 @@ notebook cells.
 
 ```bash
 git clone https://github.com/bzantium/jax-vs-torchtpu && cd jax-vs-torchtpu
-# every experiment, one process per framework and mode (about an hour on a v5e-1)
-GIT_SHA=$(git rev-parse --short HEAD) bash scripts/run_all.sh 2026-12-01-v5e
+export GIT_SHA=$(git rev-parse --short HEAD)
+# the main experiments, one process per framework and mode
+bash scripts/run_all.sh 2026-12-01-v5e
+# the follow-ups: excess precision, fixes, DeferAndFuse probes, splash, attention precision,
+# weight layout and GELU, the checks (graph breaks, launch barrier, SDPA copies), GPT defaults
+for s in excess fixes investigate splash attn_precision layout checks gpt_defaults; do
+  bash scripts/run_$s.sh 2026-12-01-v5e
+done
 ```
 
 Then, on any machine with [uv](https://docs.astral.sh/uv/):
@@ -75,8 +81,6 @@ uv run python analysis/summary.py results/raw/2026-12-01-v5e   # results/*.tsv a
 bash scripts/figures.sh                                          # docs/figures, light and dark
 ```
 
-The committed results also include the follow-up stages (`scripts/run_excess.sh`,
-`run_fixes.sh`, `run_investigate.sh`, `run_splash.sh`), which `run_all.sh` doesn't repeat.
 
 ## Layout
 
