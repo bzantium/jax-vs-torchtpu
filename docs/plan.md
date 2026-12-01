@@ -25,5 +25,5 @@ T5 throughput across sizes, T6 numerics. Retroactive for E1-E16 (they ran before
 | E17 | H5 on the GPT: is the remaining gap the GELU? | attention/defaults table, TL;DR | T4 | GPT bf16 scores, ReLU both sides; JAX exp/divide GELU | ms/step, loss | 2 | 0.2 | done; gelusig diverged |
 | E18 | H5: excess precision matched on the GPT | attention/defaults table | T4 | trainer and compile excess on (cold), JAX off | ms/step | 1 | 0.1 | done |
 | E19 | device-resident batches in the trainer | SingleTraceTrainer caveat | T4 | DEVICE_BATCHES=index | ms/step, device ms | 1 | 0.05 | done; cause parked |
-| E20 | H5 at another size: does the one-program ranking and the 10% bound hold? | defaults table bound; guidance | T4 | GPT seq 1024, d 768, batch 16, 300 steps: JAX default, bf16, trainer SDPA, written-out, ReLU pair | ms/step | 1 | 0.3 | running |
-| E21 | is the MLP sweep's one-program gap the GELU? | "At large sizes the compiler decides" | T5 | MLP train 16,384 and 65,536 tokens, ReLU, JAX jit and trainer | ms, ms_pipe | 1 | 0.1 | running |
+| E20 | H5 at another size: does the one-program ranking and the 10% bound hold? | defaults table bound; guidance | T4 | GPT seq 1024, d 768, batch 16, 300 steps: JAX default, bf16, trainer SDPA, written-out, ReLU pair | ms/step | 1 | 0.3 | done (A larger GPT); + JAX splash |
+| E21 | is the MLP sweep's one-program gap the GELU? | "At large sizes the compiler decides" | T5 | MLP train 16,384 and 65,536 tokens, ReLU, JAX jit and trainer | ms, ms_pipe | 1 | 0.1 | done (MLP sweep train) |

@@ -41,3 +41,15 @@
   (total about 6.6 h incl. E20-E21 estimate). T4 is over 30% of the run's compute: it is the
   promise's own comparison (H5), so it stays.
 - **Next:** E20-E21 results; fix D6 text gaps; review round 8 with the scope lens.
+
+## Round 7: experiments, 2026-12-01
+
+- **Ran:** E20 (GPT seq 1024, 7 runs incl. a JAX splash follow-up), E21 (MLP ReLU).
+- **Compute:** about 0.25 h (total about 6.9 h; by thread: T4 3.8 h, T5 1.35 h).
+- **Result:** E21: the MLP sweep's 9% one-program gap is the GELU (within 1% with ReLU). E20: at
+  seq 1024 the attention kernel decides: trainer SDPA 62.1 ms beats JAX default 81.5 and JAX
+  written-out 65.5, but JAX splash 46.7 is 25% faster, and splash can't run in the trainer.
+- **Decisions:** added the JAX splash run to E20 (second level on the size question, would change
+  the guidance); judged it a narrowing of H5, not a contradiction of the promise (the kernel is
+  "what goes into each program"), so no stop. TL;DR, defaults section and guidance updated.
+- **Next:** draft review round 8 (third and last draft round), with the scope lens.
