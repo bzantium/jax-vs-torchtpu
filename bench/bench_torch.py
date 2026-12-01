@@ -15,6 +15,8 @@ MODE = os.environ.get("MODE", "strict")
 if MODE == "fuse":
     os.environ["TORCH_TPU_DEFER_AND_FUSE"] = "1"
 
+from common import cold_compile_cache  # noqa: E402  (before torch is imported)
+cold_compile_cache()
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -101,7 +103,7 @@ def exp_chain():
             out = [x]
             def run():
                 out[0] = f(x, *args)
-            r = {"first_ms": first_call(run, sync), "ms": timeit(run, sync), "ms_pipe": timeit_pipelined(run, sync)}
+            r = {"first_ms": first_call(run, sync), "ms": timeit(run, sync), "ms_pipe": timeit_pipelined(run, sync, keep=lambda: out[0])}
             if name == "large":
                 r["trace"] = profile(run, os.path.join(OUT, f"trace_torch_{MODE}_chain_{variant}"), 3)
             res[f"{variant}/{name}"] = r
@@ -110,16 +112,20 @@ def exp_chain():
 
 # ---------------------------------------------------------------- E2 matmul
 def exp_matmul():
-    f = maybe_compile(lambda a, b: a @ b)
     res = {}
     for n in MATMUL_SIZES:
+        # a fresh compile per size: one compiled function over 10 shapes hits Dynamo's
+        # recompile_limit (8) and runs the last sizes in eager mode
+        if MODE == "compile":
+            torch._dynamo.reset()
+        f = maybe_compile(lambda a, b: a @ b)
         a = torch.randn(n, n, dtype=torch.bfloat16, device=DEV)
         b = torch.randn(n, n, dtype=torch.bfloat16, device=DEV)
         out = [None]
         def run():
             out[0] = f(a, b)
         ms = timeit(run, sync, iters=30)
-        mp = timeit_pipelined(run, sync)
+        mp = timeit_pipelined(run, sync, keep=lambda: out[0])
         res[n] = {"ms": ms, "ms_pipe": mp, "tflops": 2 * n**3 / (ms * 1e-3) / 1e12,
                   "tflops_pipe": 2 * n**3 / (mp * 1e-3) / 1e12}
     save(f"torch_{MODE}_matmul", res)
@@ -144,7 +150,7 @@ def exp_precision():
             out[0] = f(a, b)
         ms = timeit(run, sync)
         err = float(np.abs(out[0].cpu().double().numpy() - ref).max() / np.abs(ref).max())
-        res[prec] = {"ms": ms, "ms_pipe": timeit_pipelined(run, sync), "rel_max_err": err}
+        res[prec] = {"ms": ms, "ms_pipe": timeit_pipelined(run, sync, keep=lambda: out[0]), "rel_max_err": err}
         if MODE == "compile":
             torch._dynamo.reset()   # precision is read at trace time
     torch.set_float32_matmul_precision("medium")
@@ -172,7 +178,7 @@ def exp_fusion():
         with torch.no_grad():
             out[0] = f(x)
     save(f"torch_{MODE}_fusion", {"first_ms": first_call(run, sync), "ms": timeit(run, sync),
-                                  "ms_pipe": timeit_pipelined(run, sync),
+                                  "ms_pipe": timeit_pipelined(run, sync, keep=lambda: out[0]),
                                   "trace": profile(run, os.path.join(OUT, f"trace_torch_{MODE}_fusion"))})
 
 
@@ -237,7 +243,7 @@ def exp_block():
         out[0] = step_fn()
     first = first_call(run, sync)
     ms = timeit(run, sync, iters=20)
-    mp = timeit_pipelined(run, sync)
+    mp = timeit_pipelined(run, sync, keep=lambda: out[0])
     st = profile(run, os.path.join(OUT, f"trace_torch_{MODE}_block{'_manualattn' if ATTN == 'manual' else ''}"))
     save(f"torch_{MODE}_block{'_manualattn' if ATTN == 'manual' else ''}",
          {"first_ms": first, "step_ms": ms, "step_ms_pipe": mp, "attn": ATTN, "trace": st})

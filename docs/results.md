@@ -28,6 +28,36 @@ Mode names: **JAX jit**; **JAX eager** (the function called without `jax.jit`); 
 scalars `1.0001` and `0.0001`.
 
 <!-- AUTO:chain -->
+| variant | size | framework | first_ms | ms | ms_pipe | modules_per_call | device_ms |
+|---|---|---|---|---|---|---|---|
+| tensor | small | JAX jit | 54.3 | 0.138 | 0.048 |  |  |
+| tensor | small | JAX eager |  | 6.484 | 9.696 |  |  |
+| tensor | small | JAX eager (disable_jit) |  | 14.616 | 14.57 |  |  |
+| tensor | large | JAX jit | 289.4 | 0.561 | 0.376 | 1.0 | 0.364 |
+| tensor | large | JAX eager |  | 13.524 | 13.407 | 128.0 | 13.139 |
+| tensor | large | JAX eager (disable_jit) |  | 14.969 | 15.316 |  |  |
+| const | small | JAX jit | 47.9 | 0.212 | 0.076 |  |  |
+| const | small | JAX eager |  | 14.257 | 10.54 |  |  |
+| const | small | JAX eager (disable_jit) |  | 36.795 | 37.192 |  |  |
+| const | large | JAX jit | 128.6 | 0.29 | 0.111 | 1.0 | 0.102 |
+| const | large | JAX eager |  | 13.581 | 13.419 | 128.0 | 13.141 |
+| const | large | JAX eager (disable_jit) |  | 35.85 | 33.434 |  |  |
+| tensor | small | torch strict | 333.9 | 10.012 | 9.503 |  |  |
+| tensor | large | torch strict | 77.2 | 13.745 | 13.454 | 128.0 | 13.183 |
+| const | small | torch strict | 32.9 | 7.812 | 6.374 |  |  |
+| const | large | torch strict | 70.0 | 13.843 | 13.544 | 128.0 | 13.247 |
+| tensor | small | torch fuse | 331.3 | 6.621 | 6.33 |  |  |
+| tensor | large | torch fuse | 202.2 | 10.589 | 10.084 | 64.0 | 10.032 |
+| const | small | torch fuse | 38.4 | 7.807 | 6.592 |  |  |
+| const | large | torch fuse | 207.5 | 10.75 | 10.23 | 64.0 | 10.131 |
+| tensor | small | torch fuse, repeated-op heuristic off | 409.0 | 1.288 | 0.951 |  |  |
+| tensor | large | torch fuse, repeated-op heuristic off | 103.3 | 2.012 | 0.983 | 1.0 | 0.71 |
+| const | small | torch fuse, repeated-op heuristic off | 108.9 | 1.746 | 1.384 |  |  |
+| const | large | torch fuse, repeated-op heuristic off | 109.3 | 2.484 | 1.412 | 1.0 | 0.712 |
+| tensor | small | torch.compile | 667.0 | 0.229 | 0.085 |  |  |
+| tensor | large | torch.compile | 1002.6 | 1.028 | 0.729 | 1.0 | 0.71 |
+| const | small | torch.compile | 109.6 | 0.204 | 0.067 |  |  |
+| const | large | torch.compile | 108.2 | 0.368 | 0.117 | 1.0 | 0.102 |
 <!-- /AUTO:chain -->
 
 - **Per-op dispatch costs the same on both sides.** Op by op, the large chain takes 13.5 ms in JAX
@@ -52,6 +82,48 @@ Square matmuls, aligned and not aligned to 128. TFLOP/s median (min-max) over 3 
 sync; `tflops_pipe` with 20 calls queued. v5e peak: 197 TFLOP/s.
 
 <!-- AUTO:matmul -->
+| n | framework | tflops_median | tflops_min | tflops_max | tflops_pipe | runs |
+|---|---|---|---|---|---|---|
+| 1024 | JAX jit | 13.9 | 13.8 | 14.4 | 33.4 | 3 |
+| 2048 | JAX jit | 68.3 | 66.2 | 75.5 | 170.8 | 3 |
+| 4096 | JAX jit | 145.2 | 144.0 | 147.2 | 187.4 | 3 |
+| 8192 | JAX jit | 177.6 | 176.3 | 178.0 | 186.2 | 3 |
+| 1000 | JAX jit | 12.9 | 10.1 | 13.7 | 30.7 | 3 |
+| 2000 | JAX jit | 64.3 | 53.3 | 65.7 | 161.8 | 3 |
+| 4000 | JAX jit | 136.1 | 135.8 | 142.8 | 180.0 | 3 |
+| 4100 | JAX jit | 136.7 | 135.0 | 141.4 | 174.0 | 3 |
+| 8000 | JAX jit | 176.8 | 176.4 | 178.0 | 185.6 | 3 |
+| 8200 | JAX jit | 173.3 | 172.6 | 173.6 | 180.6 | 3 |
+| 1024 | torch strict | 9.6 | 8.1 | 10.2 | 39.5 | 3 |
+| 2048 | torch strict | 45.8 | 42.7 | 49.9 | 131.2 | 3 |
+| 4096 | torch strict | 121.1 | 120.9 | 121.5 | 161.3 | 3 |
+| 8192 | torch strict | 157.2 | 155.8 | 158.1 | 165.4 | 3 |
+| 1000 | torch strict | 7.0 | 6.6 | 9.1 | 31.7 | 3 |
+| 2000 | torch strict | 44.2 | 40.9 | 45.5 | 126.3 | 3 |
+| 4000 | torch strict | 116.6 | 114.0 | 116.9 | 152.9 | 3 |
+| 4100 | torch strict | 108.2 | 108.2 | 111.4 | 142.4 | 3 |
+| 8000 | torch strict | 148.2 | 146.7 | 149.1 | 156.6 | 3 |
+| 8200 | torch strict | 146.2 | 144.5 | 147.0 | 153.9 | 3 |
+| 1024 | torch fuse | 7.4 | 6.7 | 9.3 | 32.4 | 3 |
+| 2048 | torch fuse | 49.8 | 46.8 | 50.8 | 221.5 | 3 |
+| 4096 | torch fuse | 135.8 | 134.7 | 135.9 | 329.5 | 3 |
+| 8192 | torch fuse | 174.9 | 174.9 | 176.4 | 353.7 | 3 |
+| 1000 | torch fuse | 10.0 | 9.4 | 10.9 | 31.5 | 3 |
+| 2000 | torch fuse | 47.4 | 43.3 | 47.6 | 220.6 | 3 |
+| 4000 | torch fuse | 128.3 | 125.6 | 131.0 | 317.5 | 3 |
+| 4100 | torch fuse | 127.3 | 126.4 | 129.0 | 312.1 | 3 |
+| 8000 | torch fuse | 172.7 | 172.0 | 174.7 | 355.7 | 3 |
+| 8200 | torch fuse | 170.2 | 169.8 | 170.4 | 343.4 | 3 |
+| 1024 | torch.compile | 8.0 | 6.8 | 9.2 | 27.5 | 3 |
+| 2048 | torch.compile | 45.1 | 43.0 | 46.5 | 162.0 | 3 |
+| 4096 | torch.compile | 130.9 | 130.6 | 131.6 | 186.1 | 3 |
+| 8192 | torch.compile | 174.7 | 173.2 | 176.5 | 185.9 | 3 |
+| 1000 | torch.compile | 6.2 | 5.9 | 7.3 | 23.1 | 3 |
+| 2000 | torch.compile | 40.9 | 39.2 | 42.2 | 154.2 | 3 |
+| 4000 | torch.compile | 125.4 | 124.3 | 125.4 | 178.6 | 3 |
+| 4100 | torch.compile | 123.4 | 120.8 | 124.0 | 172.9 | 3 |
+| 8000 | torch.compile | 148.0 | 147.9 | 148.9 | 156.6 | 3 |
+| 8200 | torch.compile | 146.4 | 145.0 | 146.8 | 153.9 | 3 |
 <!-- /AUTO:matmul -->
 
 - At 8192 every compiled path is within 2% (JAX 178, DeferAndFuse 175, torch.compile 175 TFLOP/s);
@@ -67,6 +139,20 @@ sync; `tflops_pipe` with 20 calls queued. v5e peak: 197 TFLOP/s.
 `torch.set_float32_matmul_precision`. 3 runs.
 
 <!-- AUTO:precision -->
+| framework | precision | ms_median | ms_min | ms_max | rel_max_err | runs |
+|---|---|---|---|---|---|---|
+| JAX jit | default | 0.938 | 0.915 | 0.945 | 2.35e-03 | 3 |
+| JAX jit | high | 2.428 | 2.407 | 2.446 | 1.30e-05 | 3 |
+| JAX jit | highest | 4.709 | 4.699 | 4.723 | 5.68e-07 | 3 |
+| torch strict | medium | 1.958 | 1.901 | 2.015 | 2.35e-03 | 3 |
+| torch strict | high | 2.715 | 2.687 | 2.742 | 1.30e-05 | 3 |
+| torch strict | highest | 4.983 | 4.974 | 4.989 | 6.53e-07 | 3 |
+| torch fuse | medium | 1.026 | 1.004 | 1.036 | 2.35e-03 | 3 |
+| torch fuse | high | 2.553 | 2.488 | 2.574 | 1.30e-05 | 3 |
+| torch fuse | highest | 4.827 | 4.777 | 4.849 | 5.68e-07 | 3 |
+| torch.compile | medium | 1.035 | 1.033 | 1.073 | 2.35e-03 | 3 |
+| torch.compile | high | 1.05 | 1.033 | 1.058 | 2.35e-03 | 3 |
+| torch.compile | highest | 1.051 | 1.022 | 1.054 | 2.35e-03 | 3 |
 <!-- /AUTO:precision -->
 
 - **Defaults match:** JAX `default` and TorchTPU `medium` give identical error (2.35e-3, one bf16
@@ -83,6 +169,13 @@ sync; `tflops_pipe` with 20 calls queued. v5e peak: 197 TFLOP/s.
 2048x1024 bf16, RMSNorm (fp32) -> Linear 1024->4096 -> tanh GELU -> Linear -> residual.
 
 <!-- AUTO:fusion -->
+| framework | first_ms | ms | ms_pipe | modules_per_call | device_ms |
+|---|---|---|---|---|---|
+| JAX jit | 1555.8 | 0.41 | 0.209 | 1.0 | 0.202 |
+| JAX eager |  | 1.696 | 1.566 | 21.0 | 0.898 |
+| torch strict | 346.9 | 0.958 | 0.544 | 12.0 | 0.465 |
+| torch fuse | 4568.3 | 0.83 | 0.347 | 1.0 | 0.306 |
+| torch.compile | 4986.6 | 0.602 | 0.3 | 1.0 | 0.282 |
 <!-- /AUTO:fusion -->
 
 - DeferAndFuse and torch.compile both reduce the forward pass to one program; strict eager runs 12.
@@ -94,6 +187,13 @@ sync; `tflops_pipe` with 20 calls queued. v5e peak: 197 TFLOP/s.
 The same MLP over lengths 64, 72, ..., 248, two passes.
 
 <!-- AUTO:recompile -->
+| framework | shapes | first_pass_ms | second_pass_ms |
+|---|---|---|---|
+| JAX jit | 24 | 11439 | 5.48 |
+| torch strict | 24 | 5725 | 19.59 |
+| torch fuse | 24 | 11047 | 12.82 |
+| torch.compile | 24 | 5301 | 18.61 |
+| torch.compile, recompile_limit 64 | 24 | 2199 | 10.3 |
 <!-- /AUTO:recompile -->
 
 - Every compiled path pays roughly 0.2-0.5 s per new shape, then reuses the program. Strict eager
@@ -110,6 +210,16 @@ B=8, S=512, d=1024, 8 heads, FFN 4096, bf16, fwd + bwd + SGD. `attention`: `sdpa
 masked softmax.
 
 <!-- AUTO:block -->
+| framework | attention | first_ms | step_ms | step_ms_pipe | modules_per_step | device_ms | step_span_ms | busy_pct | gaps_in_step_ms | gap_between_ms |
+|---|---|---|---|---|---|---|---|---|---|---|
+| JAX jit | jax | 2912.0 | 2.432 | 2.069 | 1.0 | 2.039 | 2.039 | 100.0 | 0.0 | 0.464 |
+| torch strict | sdpa | 804.0 | 6.309 | 5.83 | 65.0 | 5.427 | 7.794 | 69.6 | 2.367 | 0.467 |
+| torch strict | manual | 1160.0 | 7.058 | 6.47 | 73.0 | 6.286 | 6.901 | 91.1 | 0.614 | 0.475 |
+| torch fuse | sdpa | 3619.0 | 5.901 | 3.497 | 24.0 | 3.264 | 3.665 | 89.1 | 0.401 | 3.409 |
+| torch fuse | manual | 3864.0 | 6.444 | 3.867 | 29.0 | 3.609 | 3.732 | 96.7 | 0.123 | 3.756 |
+| torch.compile | sdpa | 4965.0 | 3.827 | 3.205 | 4.0 | 3.108 | 3.129 | 99.3 | 0.02 | 1.014 |
+| torch.compile | manual | 5513.0 | 3.326 | 2.708 | 4.0 | 2.636 | 2.655 | 99.3 | 0.019 | 0.754 |
+| torch fuse, repeated-op heuristic off | sdpa | 3408.0 | 6.1 | 4.494 | 24.0 | 3.264 | 3.556 | 91.8 | 0.292 | 3.336 |
 <!-- /AUTO:block -->
 
 - **Programs per step:** JAX 1, torch.compile 4, DeferAndFuse 24, strict eager 65 (73 with
@@ -128,6 +238,13 @@ masked softmax.
 10 calls of the large tensor chain, without and with a `.item()` / `float()` after each.
 
 <!-- AUTO:sync -->
+| framework | 10_steps_no_read_ms | 10_steps_read_each_ms |
+|---|---|---|
+| JAX jit | 3.899 | 7.952 |
+| torch strict | 135.005 | 139.926 |
+| torch fuse | 101.511 | 106.661 |
+| torch.compile | 7.532 | 12.989 |
+| torch fuse, repeated-op heuristic off | 71.455 | 36.008 |
 <!-- /AUTO:sync -->
 
 - A host read every step adds about 0.4 ms per step to JAX jit and 0.5 ms to torch.compile (a
@@ -140,6 +257,40 @@ masked softmax.
 compiled programs per call and their order.
 
 <!-- AUTO:fuse_probe -->
+| case | repeated_op_heuristic | modules_per_call | ms | module_sequence |
+|---|---|---|---|---|
+| a_nograd | 0 | 1 | 0.808 | mean |
+| b_grad_fwd_only | 0 | 1 | 0.985 | mean |
+| c_nograd_keep_intermediates | 0 | 1 | 0.967 | mean |
+| d_fwd_bwd | 0 | 7 | 2.167 | mm | gelu | to_copy_copy_ | mean | to_copy_copy_ | mm | mm |
+| e_saved_hooks | 0 | 1 | 0.979 | mean |
+| h_manual_grad_main_thread | 0 | 7 | 2.011 | mm | gelu | mm | mean | to_copy_copy_ | mm | mm |
+| k_fanout_elementwise | 0 | 3 | 0.735 | mm | sum | sum |
+| l_fanout_matmul | 0 | 3 | 1.157 | mm | sum | sum |
+| m_two_outputs_no_fanout | 0 | 1 | 0.858 | sum |
+| n_input_used_twice | 0 | 1 | 0.808 | sum |
+| o_matmul_out_reused | 0 | 3 | 0.979 | mm | sum | sum |
+| a_nograd | default | 1 | 0.802 | mean |
+| b_grad_fwd_only | default | 1 | 0.986 | mean |
+| c_nograd_keep_intermediates | default | 1 | 1.015 | mean |
+| d_fwd_bwd | default | 7 | 2.132 | mm | gelu | to_copy_copy_ | mean | to_copy_copy_ | mm | mm |
+| e_saved_hooks | default | 1 | 0.992 | mean |
+| h_manual_grad_main_thread | default | 7 | 2.01 | mm | gelu | mm | mean | to_copy_copy_ | mm | mm |
+| k_fanout_elementwise | default | 3 | 0.706 | mm | sum | sum |
+| l_fanout_matmul | default | 3 | 1.143 | mm | sum | sum |
+| m_two_outputs_no_fanout | default | 1 | 0.719 | sum |
+| n_input_used_twice | default | 1 | 0.796 | sum |
+| o_matmul_out_reused | default | 3 | 1.034 | mm | sum | sum |
+| block_sdpa_fwd | 0 | 1 | 1.763 | add |
+| block_sdpa_step | 0 | 24 | 5.703 | to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_ |
+| block_manual_fwd | 0 | 1 | 2.002 | add |
+| block_manual_step | 0 | 29 | 6.759 | to_copy_copy_ | mul | linear | copy__as_strided | copy__as_strided | mul | bitwise_not | softmax | copy__as_strided | copy__as_strided | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_ |
+| block_sdpa_step_deferall | 0 | 24 | 5.863 | to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_ |
+| block_sdpa_fwd | default | 1 | 1.811 | add |
+| block_sdpa_step | default | 24 | 6.275 | to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_ |
+| block_manual_fwd | default | 1 | 2.177 | add |
+| block_manual_step | default | 29 | 7.242 | to_copy_copy_ | mul | linear | copy__as_strided | copy__as_strided | mul | bitwise_not | softmax | copy__as_strided | copy__as_strided | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_ |
+| block_sdpa_step_deferall | default | 24 | 6.305 | to_copy_copy_ | mul | linear | scaled_dot_product_cudnn_attention | scaled_dot_product_cudnn_attention_as_strided_inverse | add | to_copy_copy_ | rsqrt | to_copy_copy_ | mul | linear | gelu | to_copy_copy_ | mean | to_copy_copy_ | linear_backward | linear_backward | mul | mul | sum | linear_backward | linear_backward | sum | foreach_add_ |
 <!-- /AUTO:fuse_probe -->
 
 **Why DeferAndFuse splits a train step.** Forward passes fuse into one program, with or without
@@ -168,6 +319,38 @@ traffic HBM model, so it is an upper bound on efficiency). `peak_mib`: peak devi
 ### Train step
 
 <!-- AUTO:mlp_train -->
+| framework | tokens | ms | ms_pipe | host_ms | tflops | pct_of_roofline | modules_per_step | device_ms | busy_pct | peak_mib |
+|---|---|---|---|---|---|---|---|---|---|---|
+| JAX jit | 256 | 0.377 | 0.117 | 0.067 | 34.2 | 18.0 |  |  |  |  |
+| torch trainer | 256 | 0.648 | 0.208 | 0.234 | 19.9 | 10.5 |  |  |  |  |
+| torch.compile | 256 | 1.116 | 0.919 | 0.869 | 11.5 | 6.1 |  |  |  |  |
+| torch fuse | 256 | 1.803 | 1.214 | 0.733 | 7.1 | 3.8 |  |  |  |  |
+| torch strict | 256 | 1.86 | 2.315 | 1.1 | 6.9 | 3.6 |  |  |  |  |
+| JAX eager | 256 | 15.65 | 15.335 | 15.579 | 0.8 | 0.4 |  |  |  |  |
+| JAX jit | 1024 | 0.577 | 0.331 | 0.058 | 89.3 | 45.3 | 1.0 | 0.316 | 100.0 |  |
+| torch trainer | 1024 | 0.815 | 0.365 | 0.229 | 63.3 | 32.1 | 1.0 | 0.337 | 100.0 |  |
+| torch.compile | 1024 | 1.112 | 0.809 | 0.828 | 46.4 | 23.5 | 5.0 | 0.523 | 78.5 |  |
+| torch fuse | 1024 | 1.955 | 1.158 | 0.758 | 26.4 | 13.4 | 12.0 | 0.539 | 61.5 |  |
+| torch strict | 1024 | 2.197 | 2.017 | 1.223 | 23.5 | 11.9 | 29.0 | 0.7 | 24.9 |  |
+| JAX eager | 1024 | 13.798 | 13.734 | 13.683 | 3.7 | 1.9 | 59.0 | 1.422 | 7.1 |  |
+| JAX jit | 4096 | 1.485 | 1.162 | 0.079 | 138.8 | 70.5 |  |  |  |  |
+| torch trainer | 4096 | 1.842 | 1.329 | 0.234 | 111.9 | 56.8 |  |  |  |  |
+| torch.compile | 4096 | 2.332 | 1.77 | 0.917 | 88.4 | 44.9 |  |  |  |  |
+| torch fuse | 4096 | 2.85 | 1.853 | 0.731 | 72.3 | 36.7 |  |  |  |  |
+| torch strict | 4096 | 3.083 | 2.564 | 1.18 | 66.9 | 33.9 |  |  |  |  |
+| JAX eager | 4096 | 14.957 | 15.131 | 14.885 | 13.8 | 7.0 |  |  |  |  |
+| JAX jit | 16384 | 4.815 | 4.527 | 0.071 | 171.3 | 86.9 | 1.0 | 4.502 | 100.0 | 64 |
+| torch trainer | 16384 | 5.565 | 4.943 | 0.281 | 148.2 | 75.2 | 1.0 | 4.894 | 100.0 | 197 |
+| torch.compile | 16384 | 6.959 | 6.272 | 0.974 | 118.5 | 60.2 | 5.0 | 6.203 | 99.8 | 742 |
+| torch fuse | 16384 | 7.269 | 6.091 | 0.843 | 113.4 | 57.6 | 12.0 | 5.927 | 99.0 | 633 |
+| torch strict | 16384 | 9.935 | 9.559 | 1.408 | 83.0 | 42.1 | 29.0 | 9.467 | 99.4 | 1186 |
+| JAX eager | 16384 | 19.637 | 18.4 | 14.175 | 42.0 | 21.3 | 59.0 | 18.201 | 69.4 |  |
+| JAX jit | 65536 | 18.53 | 18.018 | 0.092 | 178.0 | 90.4 |  |  |  | 256 |
+| torch trainer | 65536 | 20.304 | 19.641 | 0.291 | 162.5 | 82.5 |  |  |  | 805 |
+| torch.compile | 65536 | 26.243 | 25.468 | 1.12 | 125.7 | 63.8 |  |  |  | 2886 |
+| torch fuse | 65536 | 24.687 | 23.269 | 0.978 | 133.6 | 67.8 |  |  |  | 2360 |
+| torch strict | 65536 | 38.022 | 37.556 | 0.97 | 86.8 | 44.0 |  |  |  | 5412 |
+| JAX eager | 65536 | 72.108 | 71.518 | 37.36 | 45.7 | 23.2 |  |  |  |  |
 <!-- /AUTO:mlp_train -->
 
 - **The ranking holds at every size**: JAX jit, then SingleTraceTrainer (one program each), then
@@ -189,6 +372,33 @@ traffic HBM model, so it is an upper bound on efficiency). `peak_mib`: peak devi
 ### Forward
 
 <!-- AUTO:mlp_fwd -->
+| framework | tokens | ms | ms_pipe | host_ms | tflops | pct_of_roofline | modules_per_step | device_ms | busy_pct | peak_mib | fwd_rel_err |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| JAX jit | 256 | 0.206 | 0.081 | 0.074 | 20.8 | 10.6 |  |  |  |  |  |
+| torch.compile | 256 | 0.329 | 0.092 | 0.115 | 13.0 | 6.6 |  |  |  |  |  |
+| torch fuse | 256 | 0.499 | 0.279 | 0.177 | 8.6 | 4.4 |  |  |  |  |  |
+| torch strict | 256 | 0.728 | 0.557 | 0.276 | 5.9 | 3.0 |  |  |  |  |  |
+| JAX eager | 256 | 1.371 | 1.509 | 1.317 | 3.1 | 1.6 |  |  |  |  |  |
+| JAX jit | 1024 | 0.339 | 0.117 | 0.103 | 50.7 | 25.7 | 1.0 | 0.107 | 100.0 |  | 3.22e-03 |
+| torch.compile | 1024 | 0.446 | 0.157 | 0.116 | 38.5 | 19.6 | 1.0 | 0.142 | 100.0 |  | 4.01e-03 |
+| torch fuse | 1024 | 0.594 | 0.202 | 0.155 | 28.9 | 14.7 | 1.0 | 0.116 | 100.0 |  | 4.01e-03 |
+| torch strict | 1024 | 0.864 | 0.7 | 0.29 | 19.9 | 10.1 | 12.0 | 0.215 | 26.1 |  | 4.01e-03 |
+| JAX eager | 1024 | 1.435 | 1.37 | 1.322 | 12.0 | 6.1 | 19.0 | 0.431 | 23.6 |  | 4.27e-03 |
+| JAX jit | 4096 | 0.619 | 0.405 | 0.076 | 111.1 | 56.4 |  |  |  |  |  |
+| torch.compile | 4096 | 0.794 | 0.483 | 0.122 | 86.6 | 43.9 |  |  |  |  |  |
+| torch fuse | 4096 | 1.018 | 0.572 | 0.183 | 67.5 | 34.3 |  |  |  |  |  |
+| torch strict | 4096 | 1.272 | 0.851 | 0.198 | 54.0 | 27.4 |  |  |  |  |  |
+| JAX eager | 4096 | 2.346 | 2.103 | 1.849 | 29.3 | 14.9 |  |  |  |  |  |
+| JAX jit | 16384 | 1.756 | 1.544 | 0.077 | 156.6 | 79.5 | 1.0 | 1.532 | 100.0 | 114 |  |
+| torch.compile | 16384 | 2.008 | 1.699 | 0.116 | 136.9 | 69.5 | 1.0 | 1.676 | 100.0 | 210 |  |
+| torch fuse | 16384 | 2.41 | 1.974 | 0.208 | 114.0 | 57.9 | 1.0 | 1.906 | 100.0 | 211 |  |
+| torch strict | 16384 | 3.444 | 3.165 | 0.211 | 79.8 | 40.5 | 12.0 | 3.125 | 99.3 | 625 |  |
+| JAX eager | 16384 | 6.618 | 6.372 | 1.684 | 41.5 | 21.1 | 19.0 | 6.319 | 99.4 |  |  |
+| JAX jit | 65536 | 6.366 | 6.13 | 0.088 | 172.7 | 87.7 |  |  |  | 402 |  |
+| torch.compile | 65536 | 7.099 | 6.718 | 0.149 | 154.9 | 78.6 |  |  |  | 786 |  |
+| torch fuse | 65536 | 7.907 | 7.972 | 0.196 | 139.1 | 70.6 |  |  |  | 787 |  |
+| torch strict | 65536 | 12.791 | 12.464 | 0.273 | 86.0 | 43.6 |  |  |  | 2450 |  |
+| JAX eager | 65536 | 25.374 | 25.091 | 1.483 | 43.3 | 22.0 |  |  |  |  |  |
 <!-- /AUTO:mlp_fwd -->
 
 - Forward error against float64: JAX jit 3.2e-3, every TorchTPU mode 4.0e-3, JAX eager 4.3e-3.
@@ -204,6 +414,26 @@ unless `dtype` says fp32. A host read every 50 steps on both sides. `first_step_
 tracing and compilation (for trainer, `make_compiled_train_step` too).
 
 <!-- AUTO:train -->
+| framework | dtype | data_seed | variant | step_ms | first_step_s | host_ms_per_step | tflops | mfu_pct | val_loss | loss_last100 | loss_step0 | modules_per_step | device_ms | busy_pct |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| JAX jit | bf16 | 1 | - | 12.69 | 6.0 | 8.62 | 91.8 | 46.6 | 1.6795 | 1.5036 | 4.9055 | 2.0 | 12.656 | 98.2 |
+| JAX jit | bf16 | 11 | - | 12.69 | 5.6 | 8.62 | 91.8 | 46.6 | 1.6309 | 1.4495 | 4.9037 | 2.0 | 12.654 | 97.4 |
+| JAX jit | bf16 | 12 | - | 12.69 | 5.8 | 8.62 | 91.8 | 46.6 | 1.582 | 1.3525 | 4.9018 | 2.0 | 12.653 | 97.0 |
+| torch fuse | bf16 | 1 | - | 32.78 | 6.2 | 17.31 | 35.5 | 18.0 | 1.603 | 1.405 | 4.9055 | 154.0 | 26.289 | 83.3 |
+| torch strict | bf16 | 1 | - | 43.51 | 1.2 | 23.46 | 26.8 | 13.6 | 1.6509 | 1.4693 | 4.9055 | 438.0 | 40.665 | 95.7 |
+| torch trainer | bf16 | 1 | - | 11.24 | 3.6 | 1.85 | 103.6 | 52.6 | 1.662 | 1.4931 | 4.9055 | 1.0 | 11.027 | 100.0 |
+| torch trainer | bf16 | 11 | - | 11.22 | 3.6 | 1.91 | 103.8 | 52.7 | 1.7223 | 1.5582 | 4.9037 | 1.0 | 11.027 | 100.0 |
+| torch trainer | bf16 | 12 | - | 11.22 | 3.6 | 1.67 | 103.8 | 52.7 | 1.6142 | 1.3928 | 4.9019 | 1.0 | 11.027 | 100.0 |
+| torch.compile | bf16 | 1 | - | 42.31 | 11.0 | 17.14 | 27.5 | 14.0 | 1.6803 | 1.4905 | 4.9055 | 5.0 | 41.391 | 99.9 |
+| torch strict | bf16 | 1 | O2 | 38.07 | 3.2 | 22.38 | 30.6 | 15.5 | 1.5878 | 1.3657 | 4.9055 | 438.0 | 33.624 | 83.0 |
+| JAX jit | bf16 | 1 | devbatch | 12.8 | 6.1 | 9.99 | 91.0 | 46.2 | 1.6795 | 1.5036 | 4.9055 | 3.0 | 12.756 | 96.2 |
+| torch trainer | bf16 | 1 | devbatch | 22.67 | 3.9 | 7.95 | 51.4 | 26.1 | 1.662 | 1.4931 | 4.9055 | 2.0 | 11.065 | 90.8 |
+| JAX jit | bf16 | 1 | excess0 | 13.37 | 7.0 | 9.08 | 87.1 | 44.2 | 1.6342 | 1.4411 | 4.9054 | 2.0 | 13.333 | 98.3 |
+| torch trainer | bf16 | 1 | excess1 | 11.23 | 3.7 | 1.79 | 103.7 | 52.6 | 1.662 | 1.4931 | 4.9055 | 1.0 | 11.027 | 100.0 |
+| torch.compile | bf16 | 1 | excess1 | 42.27 | 10.5 | 17.06 | 27.5 | 14.0 | 1.5966 | 1.3909 | 4.9055 | 5.0 | 41.274 | 99.9 |
+| torch.compile | bf16 | 1 | manualattn | 21.42 | 12.4 | 8.1 | 54.4 | 27.6 | 1.6325 | 1.434 | 4.9055 | 5.0 | 19.784 | 99.8 |
+| JAX jit | fp32 | 1 | fp32 | 17.45 | 5.5 | 11.86 | 66.7 | 33.9 | 1.6555 | 1.4782 | 4.9056 | 2.0 | 17.415 | 98.4 |
+| torch trainer | fp32 | 1 | fp32 | 18.63 | 3.7 | 1.82 | 62.5 | 31.7 | 1.6144 | 1.4028 | 4.9056 | 1.0 | 18.448 | 100.0 |
 <!-- /AUTO:train -->
 
 - **bf16:** SingleTraceTrainer 11.2 ms/step (52.6% MFU) and JAX jit 12.7 ms (46.6%), both one
@@ -227,6 +457,12 @@ mode against JAX, and parameters after 3 AdamW steps on fixed gradients (`torch.
 `torch.tpu.optimizers.AdamW` against `optax.adamw`).
 
 <!-- AUTO:parity -->
+| framework_vs_jax | loss_abs_diff | grad_rel_max | grad_rel_median | worst_grad_param | torch_adamw_rel_max | tpu_adamw_rel_max |
+|---|---|---|---|---|---|---|
+| torch.compile | 0.00e+00 | 7.74e-06 | 4.23e-06 | l2_g1 | 5.63e-07 |  |
+| torch fuse | 0.00e+00 | 6.03e-06 | 3.64e-06 | l2_g1 | 5.63e-07 |  |
+| torch strict | 0.00e+00 | 6.03e-06 | 3.64e-06 | l2_g1 | 5.63e-07 |  |
+| torch trainer | 0.00e+00 | 6.44e-06 | 3.82e-06 | l2_wo | 5.63e-07 | 3.57e-07 |
 <!-- /AUTO:parity -->
 
 - In fp32 with "highest" precision, the step-0 loss of every TorchTPU mode equals JAX's exactly.
@@ -242,6 +478,16 @@ XLA may keep intermediates of a fusion in higher precision than their bf16 type
 environment variable"). Each side was rerun with the setting flipped (`scripts/run_excess.sh`).
 
 <!-- AUTO:excess -->
+| framework | allow_excess_precision | chain_tensor_large_ms_pipe | chain_device_ms | mlp_fwd_ms_pipe | mlp_fwd_device_ms | block_step_ms_pipe | block_device_ms |
+|---|---|---|---|---|---|---|---|
+| JAX jit | default | 0.376 | 0.364 | 0.209 | 0.202 | 2.069 | 2.039 |
+| JAX jit | excess off | 0.723 | 0.711 | 0.234 | 0.224 | 2.131 | 2.105 |
+| torch strict | default | 13.454 | 13.183 | 0.544 | 0.465 | 5.83 | 5.427 |
+| torch strict | excess on | 13.446 | 13.181 | 0.562 | 0.464 | 5.606 | 5.421 |
+| torch fuse | default | 10.084 | 10.032 | 0.347 | 0.306 | 3.497 | 3.264 |
+| torch fuse | excess on | 10.131 | 9.99 | 0.342 | 0.305 | 3.514 | 3.262 |
+| torch.compile | default | 0.729 | 0.71 | 0.3 | 0.282 | 3.205 | 3.108 |
+| torch.compile | excess on | 0.73 | 0.71 | 0.3 | 0.282 | 3.183 | 3.102 |
 <!-- /AUTO:excess -->
 
 - **Turning it off in JAX reproduces TorchTPU's chain exactly:** 0.364 -> 0.711 ms on the device,

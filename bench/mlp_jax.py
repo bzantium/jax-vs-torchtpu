@@ -62,7 +62,7 @@ def main():
                 sync = lambda: jax.block_until_ready(state)   # loss and (for train) the updated params
                 import time
                 t = time.perf_counter(); run(); sync(); first = (time.perf_counter() - t) * 1e3
-                r = time_calls(run, sync, iters=20 if mode == "jit" else 5, before_pipe=peak_mem)
+                r = time_calls(run, sync, iters=20 if mode == "jit" else 5, before_pipe=peak_mem, keep=lambda: state[1])
                 r["first_ms"] = first
                 derive(r, n, wl)
                 if mode == "jit":
@@ -70,6 +70,12 @@ def main():
                         ca = (fwd_jit if wl == "fwd" else jax.jit(train_step)).lower(state[0], x).compile().cost_analysis()
                         ca = ca[0] if isinstance(ca, (list, tuple)) else ca
                         r["xla_flops"], r["xla_bytes"] = ca.get("flops"), ca.get("bytes accessed")
+                        # XLA's own memory plan: peak_bytes_in_use leaves out the executable's temporaries
+                        ma = (fwd_jit if wl == "fwd" else jax.jit(train_step)).lower(state[0], x).compile().memory_analysis()
+                        if ma is not None:
+                            r["xla_mem"] = {k: getattr(ma, k) for k in ("argument_size_in_bytes", "output_size_in_bytes",
+                                            "temp_size_in_bytes", "alias_size_in_bytes", "generated_code_size_in_bytes")
+                                            if hasattr(ma, k)}
                     except Exception as e:
                         r["xla_cost_error"] = repr(e)[:200]
                 if n in PROFILE_TOKENS:

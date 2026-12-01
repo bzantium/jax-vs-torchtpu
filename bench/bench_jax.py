@@ -74,9 +74,9 @@ def exp_chain():
                 out[0] = jitted(x, *args)
             r = {"jit_first_ms": first_call(run_jit, sync_on(out)),
                  "jit_ms": timeit(run_jit, sync_on(out)),
-                 "jit_ms_pipe": timeit_pipelined(run_jit, sync_on(out)),
+                 "jit_ms_pipe": timeit_pipelined(run_jit, sync_on(out), keep=lambda: out[0]),
                  "eager_ms": timeit(eager, sync_on(out), warmup=2, iters=10),
-                 "eager_ms_pipe": timeit_pipelined(eager, sync_on(out), k=5, reps=3)}
+                 "eager_ms_pipe": timeit_pipelined(eager, sync_on(out), k=5, reps=3, keep=lambda: out[0])}
             if name == "large":
                 r["trace_jit"] = profile(run_jit, sync_on(out), os.path.join(OUT, f"trace_jax_jit_chain_{variant}"), 3)
                 r["trace_eager"] = profile(eager, sync_on(out), os.path.join(OUT, f"trace_jax_eager_chain_{variant}"), 3)
@@ -95,7 +95,7 @@ def exp_matmul():
         def run():
             out[0] = f(a, b)
         ms = timeit(run, sync_on(out), iters=30)
-        mp = timeit_pipelined(run, sync_on(out))
+        mp = timeit_pipelined(run, sync_on(out), keep=lambda: out[0])
         res[n] = {"ms": ms, "ms_pipe": mp, "tflops": 2 * n**3 / (ms * 1e-3) / 1e12,
                   "tflops_pipe": 2 * n**3 / (mp * 1e-3) / 1e12}
     save("jax_matmul", res)
@@ -117,7 +117,7 @@ def exp_precision():
             out[0] = f(a, b)
         ms = timeit(run, sync_on(out))
         err = float(np.abs(np.asarray(out[0], np.float64) - ref).max() / np.abs(ref).max())
-        res[prec] = {"ms": ms, "ms_pipe": timeit_pipelined(run, sync_on(out)), "rel_max_err": err}
+        res[prec] = {"ms": ms, "ms_pipe": timeit_pipelined(run, sync_on(out), keep=lambda: out[0]), "rel_max_err": err}
     save("jax_precision", res)
 
 
@@ -162,9 +162,9 @@ def exp_fusion():
             out[0] = mlp_block(params, x)
     res["jit_first_ms"] = first
     res["jit_ms"] = timeit(run_jit, sync_on(out))
-    res["jit_ms_pipe"] = timeit_pipelined(run_jit, sync_on(out))
+    res["jit_ms_pipe"] = timeit_pipelined(run_jit, sync_on(out), keep=lambda: out[0])
     res["eager_ms"] = timeit(run_eager, sync_on(out), warmup=2, iters=10)
-    res["eager_ms_pipe"] = timeit_pipelined(run_eager, sync_on(out), k=5, reps=3)
+    res["eager_ms_pipe"] = timeit_pipelined(run_eager, sync_on(out), k=5, reps=3, keep=lambda: out[0])
     res["trace_jit"] = profile(run_jit, sync_on(out), os.path.join(OUT, "trace_jax_jit_fusion"))
     res["trace_eager"] = profile(run_eager, sync_on(out), os.path.join(OUT, "trace_jax_eager_fusion"))
     save("jax_fusion", res, {"eager_style": EAGER_STYLE})
@@ -226,7 +226,7 @@ def exp_block():
     sync = lambda: jax.block_until_ready(state)
     first = first_call(run, sync)
     ms = timeit(run, sync, iters=20)
-    mp = timeit_pipelined(run, sync)
+    mp = timeit_pipelined(run, sync, keep=lambda: state[1])
     st = profile(run, sync, os.path.join(OUT, "trace_jax_block"))
     save("jax_block", {"first_ms": first, "step_ms": ms, "step_ms_pipe": mp, "trace": st})
 
