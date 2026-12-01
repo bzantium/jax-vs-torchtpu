@@ -1,0 +1,43 @@
+{
+ "first_ms": 5512.564294000185,
+ "step_ms": 3.3257045001846564,
+ "step_ms_pipe": 2.7083513499746914,
+ "attn": "manual",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 4.0,
+  "unique_modules": 3,
+  "device_ms_per_step": 2.6357326171874997,
+  "step_span_ms": 2.6548927734375,
+  "busy_pct": 99.27830771767132,
+  "gaps_in_step_ms": 0.019160156249999998,
+  "gap_between_ms": 0.753930419921875,
+  "top_modules": [
+   [
+    "tt_jit_export_L589C0_fx_to_mlir_traverse_and_compile_compile_mlir_as_strided",
+    2.0,
+    2.4482
+   ],
+   [
+    "tt_jit_sgd_L473C0__multi_tensor_sgd_foreach_add",
+    1.0,
+    0.1098
+   ],
+   [
+    "tt_jit_ones_like",
+    1.0,
+    0.0777
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:47:37",
+  "env": {
+   "ATTN": "manual",
+   "MODE": "compile"
+  }
+ }
+}

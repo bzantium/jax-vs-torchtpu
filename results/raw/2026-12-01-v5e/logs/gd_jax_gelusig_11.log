@@ -1,0 +1,75 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+step 50 loss 3.2736
+step 100 loss 2.8565
+step 150 loss 2.6197
+step 200 loss 2.5122
+step 250 loss 2.5126
+step 300 loss 2.4519
+step 350 loss 2.4278
+step 400 loss 2.3609
+step 450 loss 2.3066
+step 500 loss 2.2250
+step 550 loss nan
+step 600 loss nan
+step 650 loss nan
+step 700 loss nan
+step 750 loss nan
+step 800 loss nan
+step 850 loss nan
+step 900 loss nan
+step 950 loss nan
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_jax_seed11_bf16attn_gelusig.json {
+ "_meta": {
+  "git_sha": "b818194",
+  "python": "3.13.18",
+  "time": "2026-12-01T14:17:06",
+  "env": {
+   "ATTN": "bf16",
+   "DATA_SEED": "11",
+   "ACT": "gelu_sigmoid",
+   "RUN_TAG": "_seed11_bf16attn_gelusig",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "device_batches": false
+ },
+ "val_loss": NaN,
+ "first_step_ms": 7459.057944999586,
+ "step_ms": 11.639641326979898,
+ "dispatch_ms_per_step": 7.911183184546302,
+ "tokens_per_s": 1407603.5111170479,
+ "tflops": 100.04371916760275,
+ "mfu": 0.507836137906613,
+ "attn": "bf16",
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_jax_seed11_bf16attn_gelusig",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 11.6014006096,
+  "step_span_ms": 11.9839904376,
+  "busy_pct": 96.80749221228001,
+  "gaps_in_step_ms": 0.3825898279999994,
+  "gap_between_ms": 0.8313866015000012,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    11.6005
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ },
+ "loss@0,100,500,last": [
+  4.903743267059326,
+  2.8564703464508057,
+  2.2249937057495117,
+  NaN
+ ]
+}

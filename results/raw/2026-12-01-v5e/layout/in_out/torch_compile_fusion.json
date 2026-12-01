@@ -1,0 +1,33 @@
+{
+ "first_ms": 2705.9155580009246,
+ "ms": 0.5593494997810922,
+ "ms_pipe": 0.2532899499783525,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.23510136718750002,
+  "step_span_ms": 0.23510136718750002,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.437968994140625,
+  "top_modules": [
+   [
+    "tt_jit_bench_torch_L180C0_forward_add",
+    1.0,
+    0.2351
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "6a8850c",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:44:29",
+  "env": {
+   "MODE": "compile",
+   "WEIGHT_LAYOUT": "in_out",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_dpa58u9e"
+  }
+ }
+}

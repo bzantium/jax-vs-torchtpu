@@ -1,0 +1,64 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126148.420086   95075 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796126149.348733   95075 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126149.351777   95075 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode compile
+I0000 00:00:1796126149.472576   95075 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126150.325052   95075 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+compile fwd 256 {'ms': 0.329, 'p10': 0.287, 'p90': 0.384, 'host_ms': 0.115, 'ms_pipe': 0.092, 'first_ms': 347.841, 'tflops_pipe': 46.929, 'tflops': 13.044, 'pct_peak_flops': 6.621, 'min_gbps': 54.138, 'pct_peak_bw': 6.61, 'intensity': 240.941, 'ridge': 240.537, 'roofline_ms': 0.022, 'pct_of_roofline': 6.621}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_compile_fwd_256.json
+I0000 00:00:1796126150.692417   95075 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126150.692441   95075 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=0
+num_cache_hits=0 {NA}
+num_compilations=0
+peak_compilation_memory_bytes=unknown
+
+https://symbolize.stripped_domain/r/?trace=798ad7f57ac4,798b43c3632f,798ad7f579dc,798acb719500,798acc75bfc8,798acc748770,798adb55f044,798acc73700d,798acc7400ee,798acc74039d,798acc798495,798ae68213af,798ae40cae4a,798ae40caedd,798add72d12e,798add72d1a6,798abe27ae99,798abe27af42,798abe239fed,798abe239f2b,56eaee,5cc501,56ab95,5cc951,56aa6e,56ab95,5f0933,44c434,68ac13,471ef5,6813a2,63c6bc,798b43c1b1c9&map= 
+*** SIGSEGV (@0x88), si_code=1, see go/stacktraces#s15 received by PID 95075 (TID 95075) on cpu 15; stack trace: ***
+PC: @     0x798ad7f57ac4  (unknown)  tpu::ProgramHandle::~ProgramHandle()
+    @     0x798adb500137       1888  FailureSignalHandler()
+    @     0x798b43c36330  1486342992  (unknown)
+    @     0x798ad7f579dd         32  tsl::AsyncValue::MakeTypeInfo<>()::{lambda()#1}::__invoke()
+    @     0x798acb719501         32  tsl::AsyncValue::Destroy()
+    @     0x798acc75bfc9         48  xla::TpuExecutableLoadState::LoadedProgramState::~LoadedProgramState()
+    @     0x798acc748771         32  absl::container_internal::raw_hash_set<>::destroy_slot_fn_impl()
+    @     0x798adb55f045        112  absl::container_internal::Clear<>()
+    @     0x798acc73700e         64  xla::TpuExecutableLoadState::Delete()
+    @     0x798acc7400ef         48  xla::CommonPjRtLoadedExecutable::~CommonPjRtLoadedExecutable()
+    @     0x798acc74039e         32  xla::TpuLoadedExecutable::~TpuLoadedExecutable()
+    @     0x798acc798496         32  pjrt::PJRT_LoadedExecutable_Destroy()
+    @     0x798ae68213b0         48  std::_Function_handler<>::_M_invoke()
+    @     0x798ae40cae4b         48  xla::PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable()
+    @     0x798ae40caede         32  xla::PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable()
+    @     0x798add72d12f         32  torch_tpu::LoadedExecutableWithMetadata::~LoadedExecutableWithMetadata()
+    @     0x798add72d1a7         32  std::_Sp_counted_ptr<>::_M_dispose()
+    @     0x798abe27ae9a         48  torch_tpu::CompiledExecutableRunner::~CompiledExecutableRunner()
+    @     0x798abe27af43         32  pybind11::cpp_function::initialize<>()::{lambda()#2}::__invoke()
+    @     0x798abe239fee         64  pybind11::cpp_function::destruct()
+    @     0x798abe239f2c         32  pybind11::detail::function_record_PyTypeObject_methods::tp_dealloc_impl()
+    @           0x56eaef         64  (unknown)
+    @           0x5cc502        128  (unknown)
+    @           0x56ab96         96  (unknown)
+    @           0x5cc952        128  (unknown)
+    @           0x56aa6f         96  (unknown)
+    @           0x56ab96         96  (unknown)
+    @           0x5f0934         48  (unknown)
+    @           0x44c435        352  (unknown)
+    @           0x68ac14         48  PyGC_Collect
+    @           0x471ef6        144  (unknown)
+    @           0x6813a3        288  Py_RunMain
+    @           0x63c6bd         48  Py_BytesMain
+    @     0x798b43c1b1ca        160  (unknown)
+    @     0x798b43c1b28b         96  __libc_start_main
+    @           0x63bb55  (unknown)  _start
+https://symbolize.stripped_domain/r/?trace=798ad7f57ac4,798adb500136,798b43c3632f,798ad7f579dc,798acb719500,798acc75bfc8,798acc748770,798adb55f044,798acc73700d,798acc7400ee,798acc74039d,798acc798495,798ae68213af,798ae40cae4a,798ae40caedd,798add72d12e,798add72d1a6,798abe27ae99,798abe27af42,798abe239fed,798abe239f2b,56eaee,5cc501,56ab95,5cc951,56aa6e,56ab95,5f0933,44c434,68ac13,471ef5,6813a2,63c6bc,798b43c1b1c9,798b43c1b28a,63bb54&map= 
+E1201 11:55:51.581918   95075 coredump_hook.cc:309] RAW: Remote crash data gathering hook invoked.
+E1201 11:55:51.581933   95075 client.cc:261] RAW: Coroner client retries enabled, will retry for up to 30 sec.
+E1201 11:55:51.581935   95075 coredump_hook.cc:404] RAW: Sending fingerprint to remote end.
+E1201 11:55:51.581959   95075 coredump_hook.cc:414] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory
+E1201 11:55:51.581961   95075 coredump_hook.cc:466] RAW: Dumping core locally.
+E1201 11:55:52.162180   95075 process_state.cc:794] RAW: Raising signal 11 with default behavior

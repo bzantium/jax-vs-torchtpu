@@ -1,0 +1,90 @@
+{
+ "jit/fwd/1024": {
+  "ms": 0.32102449995363713,
+  "p10": 0.29944109974167077,
+  "p90": 0.35866300049747224,
+  "host_ms": 0.07799550030540559,
+  "ms_pipe": 0.1373914999931003,
+  "peak_mem_bytes": 27493888,
+  "first_ms": 1644.5571549993474,
+  "tflops_pipe": 125.04317359416528,
+  "tflops": 53.515757166450356,
+  "pct_peak_flops": 27.165358967741298,
+  "min_gbps": 65.3268520098271,
+  "pct_peak_bw": 7.976416606816496,
+  "intensity": 819.2,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.08720745778680203,
+  "pct_of_roofline": 27.165358967741298,
+  "xla_flops": 17286823936.0,
+  "xla_bytes": 106981888.0,
+  "trace": "/content/jvt/results/raw/2026-12-01-v5e/excess/mlp_jax_off/trace_jax_jit_fwd_1024",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.12856056239999997,
+   "step_span_ms": 0.12856056239999997,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.22926152350000006,
+   "top_modules": [
+    [
+     "jit_mlp",
+     1.0,
+     0.1286
+    ]
+   ]
+  },
+  "rel_err_vs_f64": 0.004265317497710279
+ },
+ "jit/train/1024": {
+  "ms": 0.6000949997542193,
+  "p10": 0.5892600003789994,
+  "p90": 0.6182339997394593,
+  "host_ms": 0.05534999991141376,
+  "ms_pipe": 0.364560949992665,
+  "peak_mem_bytes": 50232320,
+  "first_ms": 1975.8362309994482,
+  "tflops_pipe": 141.37446030090985,
+  "tflops": 85.8857473785135,
+  "pct_peak_flops": 43.59682608046371,
+  "min_gbps": 118.81980024696692,
+  "pct_peak_bw": 14.507912118066779,
+  "intensity": 722.8235294117648,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.2616223733604061,
+  "pct_of_roofline": 43.59682608046371,
+  "xla_flops": 52021960704.0,
+  "xla_bytes": 199287808.0,
+  "trace": "/content/jvt/results/raw/2026-12-01-v5e/excess/mlp_jax_off/trace_jax_jit_train_1024",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.3502622968,
+   "step_span_ms": 0.3502622968,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.4248852930000003,
+   "top_modules": [
+    [
+     "jit_train_step",
+     1.0,
+     0.3503
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:18:12",
+  "env": {
+   "XLA_FLAGS": "--xla_allow_excess_precision=false",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  }
+ }
+}

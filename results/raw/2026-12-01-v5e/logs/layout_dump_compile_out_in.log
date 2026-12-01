@@ -1,0 +1,69 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796133135.140096  214509 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796133136.031007  214509 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796133136.033933  214509 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796133136.041217  214509 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796133136.864050  214509 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu torch_tpu ? mode compile allow_excess_precision False
+== fusion
+I0000 00:00:1796133136.965854  214703 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796133136.965897  214703 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796133136.965907  214703 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+USDT:2026-12-01 13:52:21 214509:214509 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796133141.969371  214509 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796133141.969381  214509 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796133141.978771  214509 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796133141.982913  214509 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796133142.012357  214509 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796133142.012375  214509 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796133142.012808  214509 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_13_52_22/c632dda23c9a.xplane.pb
+I0000 00:00:1796133142.012818  214509 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 13:52:22 214509:214509 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 13:52:22.005322268 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved ../results/raw/2026-12-01-v5e/layout/dump_out_in/torch_compile_fusion.json
+{
+ "first_ms": 4964.55024900024,
+ "ms": 0.6071500001780805,
+ "ms_pipe": 0.30015550000825897,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.2819734375,
+  "step_span_ms": 0.2819734375,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.391775634765625,
+  "top_modules": [
+   [
+    "tt_jit_bench_torch_L181C0_forward_add",
+    1.0,
+    0.282
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "6a8850c",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:52:22",
+  "env": {
+   "MODE": "compile",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=../results/raw/2026-12-01-v5e/dumps_layout/torch_compile_out_in",
+   "WEIGHT_LAYOUT": "out_in",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_z42etuyv"
+  }
+ }
+}
+I0000 00:00:1796133143.026248  214509 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796133143.026312  214509 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+peak_compilation_memory_bytes=unknown
+

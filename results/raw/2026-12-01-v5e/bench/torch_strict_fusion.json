@@ -1,0 +1,57 @@
+{
+ "first_ms": 355.30697499962116,
+ "ms": 1.1400700004742248,
+ "ms_pipe": 0.6218685000021651,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 12.0,
+  "unique_modules": 8,
+  "device_ms_per_step": 0.4646419921875,
+  "step_span_ms": 0.8831773437500001,
+  "busy_pct": 52.610270799589905,
+  "gaps_in_step_ms": 0.4185353515625,
+  "gap_between_ms": 0.367525634765625,
+  "top_modules": [
+   [
+    "tt_jit_linear",
+    2.0,
+    0.2709
+   ],
+   [
+    "tt_jit_gelu",
+    1.0,
+    0.0511
+   ],
+   [
+    "tt_jit_mul",
+    2.0,
+    0.0389
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    2.0,
+    0.0389
+   ],
+   [
+    "tt_jit_pow",
+    1.0,
+    0.0301
+   ],
+   [
+    "tt_jit_add",
+    2.0,
+    0.0213
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:38:05",
+  "env": {
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_el7c9xrr"
+  }
+ }
+}

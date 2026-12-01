@@ -1,0 +1,118 @@
+{
+ "trainer/train/256": {
+  "ms": 0.5796499999632942,
+  "p10": 0.5645000001550216,
+  "p90": 0.6238470000880625,
+  "host_ms": 0.24262500005534093,
+  "first_ms": 1586.3446480002494,
+  "tflops": 22.228761992264165,
+  "pct_peak_flops": 11.283635529068103,
+  "min_gbps": 95.8760079418946,
+  "pct_peak_bw": 11.706472276177605,
+  "intensity": 231.8490566037736,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.06785656654456655,
+  "pct_of_roofline": 11.706472276177609,
+  "peak_mem_bytes": 36257792
+ },
+ "trainer/train/1024": {
+  "ms": 0.8529555000222899,
+  "p10": 0.8322809998844605,
+  "p90": 0.9129890000167507,
+  "host_ms": 0.2418249998754618,
+  "first_ms": 206.80509900012112,
+  "tflops": 60.42473206474797,
+  "pct_peak_flops": 30.67245282474516,
+  "min_gbps": 83.59541382655561,
+  "pct_peak_bw": 10.207010235232676,
+  "intensity": 722.8235294117648,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.2616223733604061,
+  "pct_of_roofline": 30.672452824745164,
+  "peak_mem_bytes": 41315328,
+  "trace": "results_mlp/trace_torch_trainer_train_1024",
+  "trace_stats": {
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.3366529296875,
+   "span_ms_per_step": 0.858503125,
+   "busy_pct": 39.2139434189596,
+   "gaps_per_step": 0.8,
+   "gap_ms_per_step": 0.5218501953125,
+   "host_ops_per_step": 394.4,
+   "top_modules": [
+    [
+     "tt_jit_proxy_tensor_L51C0_forward_add",
+     1,
+     0.337
+    ]
+   ]
+  }
+ },
+ "trainer/train/4096": {
+  "ms": 1.8263399999796093,
+  "p10": 1.8002959999648738,
+  "p90": 1.854230000071766,
+  "host_ms": 0.2561300000252231,
+  "first_ms": 3692.753713000002,
+  "tflops": 112.88064117869712,
+  "pct_peak_flops": 57.29981785720667,
+  "min_gbps": 73.49000076738095,
+  "pct_peak_bw": 8.973138066835281,
+  "intensity": 1536.0,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 1.0464894934416245,
+  "pct_of_roofline": 57.29981785720667,
+  "peak_mem_bytes": 53816320
+ },
+ "trainer/train/16384": {
+  "ms": 5.581719500014515,
+  "p10": 5.5451461000302515,
+  "p90": 5.645294999931139,
+  "host_ms": 0.3028354999514704,
+  "first_ms": 3155.135247999624,
+  "tflops": 147.73829477275876,
+  "pct_peak_flops": 74.99405826028364,
+  "min_gbps": 69.13209594265648,
+  "pct_peak_bw": 8.441037355635713,
+  "intensity": 2137.0434782608695,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 4.185957973766498,
+  "pct_of_roofline": 74.99405826028364,
+  "peak_mem_bytes": 218193920,
+  "trace": "results_mlp/trace_torch_trainer_train_16384",
+  "trace_stats": {
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 4.893714453125,
+   "span_ms_per_step": 5.5102523437499995,
+   "busy_pct": 88.81107702219286,
+   "gaps_per_step": 0.8,
+   "gap_ms_per_step": 0.616537890625,
+   "host_ops_per_step": 394.4,
+   "top_modules": [
+    [
+     "tt_jit_proxy_tensor_L51C0_forward_add",
+     1,
+     4.894
+    ]
+   ]
+  }
+ },
+ "trainer/train/65536": {
+  "ms": 20.5409929999405,
+  "p10": 20.35336700027983,
+  "p90": 20.672212999897965,
+  "host_ms": 0.35463000017443846,
+  "first_ms": 2280.8276969999497,
+  "tflops": 160.583029424992,
+  "pct_peak_flops": 81.5142281345137,
+  "min_gbps": 67.79170452003142,
+  "pct_peak_bw": 8.277375399271236,
+  "intensity": 2368.7710843373493,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 16.74383189506599,
+  "pct_of_roofline": 81.51422813451371,
+  "peak_mem_bytes": 860179968
+ }
+}

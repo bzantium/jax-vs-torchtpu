@@ -1,0 +1,83 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796121708.538999   22248 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 10:41:49.438148259 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796121709.449536   22248 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796121709.452386   22248 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796121709.459539   22248 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796121710.230275   22248 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796121710.244606   22426 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796121710.244623   22426 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796121710.244626   22426 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+/content/bench/bench_torch.py:103: UserWarning: <TorchTpu/Performance/> TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:70.)
+  out[0] = a @ b
+torch 2.14.1+cpu torch_tpu ? mode fuse
+== matmul
+saved results_followup/rep2/torch_fuse_matmul.json
+{
+ "1024": {
+  "ms": 0.1868249999006366,
+  "tflops": 11.49462678518477
+ },
+ "2048": {
+  "ms": 0.34810500005733047,
+  "tflops": 49.35254932037918
+ },
+ "4096": {
+  "ms": 0.9888700001283723,
+  "tflops": 138.9858661443446
+ },
+ "8192": {
+  "ms": 6.267499500040685,
+  "tflops": 175.43066860537644
+ },
+ "1000": {
+  "ms": 0.33292499995241087,
+  "tflops": 6.007359015651828
+ },
+ "2000": {
+  "ms": 0.32914550001805765,
+  "tflops": 48.61072078798649
+ },
+ "4000": {
+  "ms": 0.9932449999041637,
+  "tflops": 128.8705203775005
+ },
+ "4100": {
+  "ms": 1.1245350001445331,
+  "tflops": 122.57688731989985
+ },
+ "8000": {
+  "ms": 5.945819499970639,
+  "tflops": 172.22184427311603
+ },
+ "8200": {
+  "ms": 6.4894895000406905,
+  "tflops": 169.92646339794302
+ }
+}
+== precision
+saved results_followup/rep2/torch_fuse_precision.json
+{
+ "medium": {
+  "ms": 1.0299150000037116,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.4870700000292345,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.797629999984565,
+  "rel_max_err": 5.67564902888794e-07
+ }
+}
+I0000 00:00:1796121742.807760   22248 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796121742.807827   22248 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=424
+num_cache_hits=396 {93.3%}
+num_compilations=28
+peak_compilation_memory_bytes=unknown
+

@@ -1,0 +1,27 @@
+{
+ "medium": {
+  "ms": 1.0127049990842352,
+  "ms_pipe": 0.4914574499707669,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.5593999998818617,
+  "ms_pipe": 1.223442399987107,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.855113999838068,
+  "ms_pipe": 2.363087350022397,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:42:21",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_7shk37ir"
+  }
+ }
+}

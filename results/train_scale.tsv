@@ -1,0 +1,8 @@
+framework	dtype	data_seed	variant	step_ms	first_step_s	host_ms_per_step	tflops	mfu_pct	val_loss	loss_last100	loss_step0	modules_per_step	device_ms	busy_pct
+JAX jit	bf16	1	s1024	81.54	5.9	55.2	62.7	31.8	2.5032	2.5051	4.9391	2.0	81.5	99.5
+torch trainer	bf16	1	s1024	62.11	13.4	1.72	82.3	41.8	2.5031	2.5024	4.9391	1.0	61.933	100.0
+JAX jit	bf16	1	s1024_bf16attn	65.45	5.4	44.3	78.1	39.6	2.5071	2.5075	4.9391	2.0	65.409	99.4
+JAX jit	bf16	1	s1024_bf16attn_relu	65.5	5.6	44.34	78.0	39.6	2.5	2.5027	4.9714	2.0	65.467	99.7
+torch trainer	bf16	1	s1024_manualattn	78.64	14.5	1.72	65.0	33.0	2.5095	2.505	4.9391	1.0	78.445	100.0
+torch trainer	bf16	1	s1024_relu	60.45	13.1	1.63	84.6	42.9	2.5045	2.4945	4.9715	1.0	60.272	100.0
+JAX jit	bf16	1	s1024_splash	46.73	5.9	31.63	109.4	55.5	2.507	2.5034	4.9391	2.0	46.688	99.6

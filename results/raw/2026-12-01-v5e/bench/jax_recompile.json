@@ -1,0 +1,14 @@
+{
+ "shapes": 24,
+ "first_pass_ms": 11438.736170000084,
+ "second_pass_ms": 5.4820990008010995,
+ "cache_size": 25,
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:44:15",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  }
+ }
+}

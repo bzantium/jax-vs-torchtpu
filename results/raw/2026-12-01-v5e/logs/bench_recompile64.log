@@ -1,0 +1,37 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796125722.710870   85213 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796125723.608467   85213 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796125723.611337   85213 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796125723.618673   85213 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796125724.362655   85213 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+torch 2.14.1+cpu torch_tpu ? mode compile
+== recompile
+I0000 00:00:1796125724.466312   85407 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796125724.466345   85407 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796125724.466348   85407 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/recompile64/torch_compile_recompile.json
+{
+ "shapes": 24,
+ "first_pass_ms": 11390.617641999597,
+ "second_pass_ms": 9.984629999962635,
+ "recompile_limit": 64,
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:48:56",
+  "env": {
+   "MODE": "compile",
+   "RECOMPILE_LIMIT": "64"
+  }
+ }
+}
+I0000 00:00:1796125737.235579   85213 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796125737.235687   85213 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=41
+num_cache_hits=0 {0.0%}
+num_compilations=41
+peak_compilation_memory_bytes=unknown
+

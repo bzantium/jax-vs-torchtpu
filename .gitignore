@@ -1,0 +1,10 @@
+__pycache__/
+bench/data/
+# profiler traces and XLA/HLO dumps: large; regenerate with scripts/run_all.sh
+**/trace_*/
+**/dumps*/
+*.xplane.pb
+*.pt.trace.json
+*.trace.json.gz
+*.npz
+.venv/

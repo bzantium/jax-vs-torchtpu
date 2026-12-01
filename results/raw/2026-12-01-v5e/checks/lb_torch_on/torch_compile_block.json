@@ -1,0 +1,44 @@
+{
+ "first_ms": 5450.174494000748,
+ "step_ms": 3.9062600008037407,
+ "step_ms_pipe": 3.188770749966352,
+ "attn": "sdpa",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 4.0,
+  "unique_modules": 3,
+  "device_ms_per_step": 3.1072037109375,
+  "step_span_ms": 3.1275662109374998,
+  "busy_pct": 99.34893464672979,
+  "gaps_in_step_ms": 0.0203625,
+  "gap_between_ms": 0.882400634765625,
+  "top_modules": [
+   [
+    "tt_jit_export_L589C0_fx_to_mlir_traverse_and_compile_compile_mlir_as_strided",
+    2.0,
+    2.4522
+   ],
+   [
+    "tt_jit_ones_like",
+    1.0,
+    0.5453
+   ],
+   [
+    "tt_jit_sgd_L473C0__multi_tensor_sgd_foreach_add",
+    1.0,
+    0.1097
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "6a8850c",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:47:09",
+  "env": {
+   "MODE": "compile",
+   "LIBTPU_INIT_ARGS": "--xla_tpu_use_enhanced_launch_barrier=true",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_avkdw3gt"
+  }
+ }
+}

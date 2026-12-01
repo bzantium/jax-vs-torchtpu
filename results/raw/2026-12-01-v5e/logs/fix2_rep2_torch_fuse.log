@@ -1,0 +1,128 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796128892.456901  157884 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1201 12:41:33.376812989 env_vars.h:405] Warning: <TorchTpu/ApiStage/ExperimentalApi/> the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796128893.388310  157884 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796128893.391374  157884 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796128893.398920  157884 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796128894.251392  157884 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu torch_tpu ? mode fuse allow_excess_precision False
+== matmul
+I0000 00:00:1796128894.265636  158067 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796128894.265662  158067 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796128894.265666  158067 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep2/torch_fuse_matmul.json
+{
+ "1024": {
+  "ms": 0.2402300005996949,
+  "ms_pipe": 0.06812949995946838,
+  "tflops": 8.939281699367932,
+  "tflops_pipe": 31.520613673630095
+ },
+ "2048": {
+  "ms": 0.40382500083069317,
+  "ms_pipe": 0.08347949997187243,
+  "tflops": 42.5428568034667,
+  "tflops_pipe": 205.79746152993948
+ },
+ "4096": {
+  "ms": 1.0230299994873349,
+  "ms_pipe": 0.440257450009085,
+  "tflops": 134.34498845671584,
+  "tflops_pipe": 312.1785979298337
+ },
+ "8192": {
+  "ms": 6.301315000200702,
+  "ms_pipe": 3.1897157500679896,
+  "tflops": 174.4892340314648,
+  "tflops_pipe": 344.70520696164346
+ },
+ "1000": {
+  "ms": 0.3315249996376224,
+  "ms_pipe": 0.07888700001785764,
+  "tflops": 6.0327275535363105,
+  "tflops_pipe": 25.352719707268122
+ },
+ "2000": {
+  "ms": 0.3802399996857275,
+  "ms_pipe": 0.07863644996177754,
+  "tflops": 42.07868717973957,
+  "tflops_pipe": 203.46798472943584
+ },
+ "4000": {
+  "ms": 1.0018000002673944,
+  "ms_pipe": 0.4271089999747346,
+  "tflops": 127.77001394074169,
+  "tflops_pipe": 299.6893064945289
+ },
+ "4100": {
+  "ms": 1.0826049992829212,
+  "ms_pipe": 0.46747344995310414,
+  "tflops": 127.324370468732,
+  "tflops_pipe": 294.8659437532292
+ },
+ "8000": {
+  "ms": 5.932013999881747,
+  "ms_pipe": 2.99358125002982,
+  "tflops": 172.62265396211356,
+  "tflops_pipe": 342.0652103529175
+ },
+ "8200": {
+  "ms": 6.530424499942455,
+  "ms_pipe": 3.2849238000380865,
+  "tflops": 168.8613045001465,
+  "tflops_pipe": 335.6960669794576
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:42:01",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_7shk37ir"
+  }
+ }
+}
+== precision
+/content/jvt/bench/bench_torch.py:147: UserWarning: <TorchTpu/Performance/> TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:70.)
+  f = maybe_compile(lambda a, b: a @ b)
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep2/torch_fuse_precision.json
+{
+ "medium": {
+  "ms": 1.0127049990842352,
+  "ms_pipe": 0.4914574499707669,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.5593999998818617,
+  "ms_pipe": 1.223442399987107,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.855113999838068,
+  "ms_pipe": 2.363087350022397,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:42:21",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_7shk37ir"
+  }
+ }
+}
+I0000 00:00:1796128942.333529  157884 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796128942.333595  157884 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=1061
+num_cache_hits=1007 {94.9%}
+num_compilations=54
+peak_compilation_memory_bytes=unknown
+

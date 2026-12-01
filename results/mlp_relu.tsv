@@ -1,0 +1,5 @@
+framework	workload	tokens	ms	p10	p90	ms_pipe	host_ms	first_ms	tflops	tflops_pipe	pct_of_roofline	intensity_upper	peak_mib	xla_plan_mib	modules_per_step	device_ms	busy_pct	fwd_rel_err
+JAX jit	train	16384	4.879	4.826	4.916	4.517	0.084	2080.0	169.0	182.6	85.8	2137.0			1.0	4.488	100.0	
+torch trainer	train	16384	5.159	5.112	5.343	4.561	0.267	2291.0	159.8	180.8	81.1	2137.0			1.0	4.516	100.0	
+JAX jit	train	65536	18.25	18.182	18.434	17.809	0.09	1416.0	180.7	185.2	91.7	2369.0						
+torch trainer	train	65536	18.539	18.492	18.615	17.866	0.287	2053.0	177.9	184.6	90.3	2369.0						

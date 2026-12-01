@@ -1,0 +1,26 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796127892.392126  147353 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796127893.272263  147353 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796127893.275137  147353 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796127893.283204  147353 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796127894.142097  147353 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:65: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision False
+torch 2.14.1+cpu mode compile
+W1201 12:24:55.563000 147353 torch/_logging/_internal.py:1394] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+I0000 00:00:1796127895.928438  147353 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796127895.928469  147353 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796127895.928473  147353 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+compile train 65536 {'ms': 26.26, 'p10': 26.15, 'p90': 26.428, 'host_ms': 1.157, 'ms_pipe': 25.477, 'first_ms': 3804.327, 'tflops_pipe': 129.471, 'tflops': 125.61, 'pct_peak_flops': 63.761, 'min_gbps': 53.027, 'pct_peak_bw': 6.475, 'intensity': 2368.771, 'ridge': 240.537, 'roofline_ms': 16.744, 'pct_of_roofline': 63.761}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp_mem/mlp_torch_compile_train_65536.json
+I0000 00:00:1796127902.268128  147353 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796127902.268228  147353 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=86
+num_cache_hits=83 {96.5%}
+num_compilations=3
+peak_compilation_memory_bytes=unknown
+

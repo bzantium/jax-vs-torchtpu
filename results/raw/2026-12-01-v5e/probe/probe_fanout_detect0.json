@@ -1,0 +1,141 @@
+{
+ "a_nograd": {
+  "ms": 0.807620000159659,
+  "modules": 1,
+  "device_ms": 0.4369,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "b_grad_fwd_only": {
+  "ms": 0.9845699996731128,
+  "modules": 1,
+  "device_ms": 0.4231,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "c_nograd_keep_intermediates": {
+  "ms": 0.9673800004748045,
+  "modules": 1,
+  "device_ms": 0.4169,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "d_fwd_bwd": {
+  "ms": 2.16656900011003,
+  "modules": 7,
+  "device_ms": 1.3347,
+  "sequence": [
+   "mm",
+   "gelu",
+   "to_copy_copy_",
+   "mean",
+   "to_copy_copy_",
+   "mm",
+   "mm"
+  ]
+ },
+ "e_saved_hooks": {
+  "ms": 0.9785499996723956,
+  "modules": 1,
+  "device_ms": 0.4233,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "h_manual_grad_main_thread": {
+  "ms": 2.0111800004087854,
+  "modules": 7,
+  "device_ms": 1.3012,
+  "sequence": [
+   "mm",
+   "gelu",
+   "mm",
+   "mean",
+   "to_copy_copy_",
+   "mm",
+   "mm"
+  ]
+ },
+ "k_fanout_elementwise": {
+  "ms": 0.7353399996645749,
+  "modules": 3,
+  "device_ms": 0.3748,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "l_fanout_matmul": {
+  "ms": 1.157200000307057,
+  "modules": 3,
+  "device_ms": 0.7215,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "m_two_outputs_no_fanout": {
+  "ms": 0.858190000144532,
+  "modules": 1,
+  "device_ms": 0.2513,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "n_input_used_twice": {
+  "ms": 0.8075489995462704,
+  "modules": 1,
+  "device_ms": 0.1835,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "o_matmul_out_reused": {
+  "ms": 0.978640000539599,
+  "modules": 3,
+  "device_ms": 0.608,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "_backward_threads": {
+  "ops_by_thread": {
+   "main": 7,
+   "other": 15
+  },
+  "ops_on_other_thread": [
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "t",
+   "mm",
+   "t",
+   "mm",
+   "detach",
+   "gelu_backward",
+   "t",
+   "mm",
+   "detach"
+  ]
+ },
+ "_meta": {
+  "git_sha": "11f880d",
+  "python": "3.13.18",
+  "time": "2026-12-01T11:54:39",
+  "env": {
+   "TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS": "0",
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1"
+  }
+ }
+}
