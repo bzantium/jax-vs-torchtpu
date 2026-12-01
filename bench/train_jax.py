@@ -58,9 +58,16 @@ def main():
     s = opt.init(p)
     losses = []
 
+    # DEVICE_BATCHES=1: put every batch on the device up front, so the loop has no host->device copy.
+    if os.environ.get("DEVICE_BATCHES") == "1":
+        dev_b = jax.device_put(tb)
+        get = lambda i: dev_b[i]
+    else:
+        get = lambda i: jnp.asarray(tb[i])
+
     def step(i):
         nonlocal p, s
-        p, s, loss = train_step(p, s, jnp.asarray(tb[i]))
+        p, s, loss = train_step(p, s, get(i))
         losses.append(loss)
         return loss
 
@@ -78,18 +85,21 @@ def main():
         host += time.perf_counter() - t
         if i % CFG["log_every"] == 0:
             print(f"step {i} loss {float(loss):.4f}", flush=True)
-    jax.block_until_ready(loss)
+    jax.block_until_ready((p, s, loss))
     step_ms = (time.perf_counter() - t0) * 1e3 / (N - 3)
     losses = [float(x) for x in jax.device_get(losses)]
 
     trace_dir = os.path.join(OUT, "trace_train_jax" + TAG)
     with jax.profiler.trace(trace_dir):
         for i in range(5):
-            p, s, loss = train_step(p, s, jnp.asarray(tb[i]))
-            jax.block_until_ready(loss)
+            with jax.profiler.StepTraceAnnotation("step", step_num=i):
+                p, s, loss = train_step(p, s, get(i))
+                jax.block_until_ready((p, s, loss))
 
     val_loss = np.mean([float(eval_loss(p, jnp.asarray(b))) for b in vb])
-    report("jax", losses, val_loss, first_ms, step_ms, host * 1e3 / (N - 3), {"trace": trace_dir})
+    import trace_stats
+    report("jax", losses, val_loss, first_ms, step_ms, host * 1e3 / (N - 3),
+           {"trace": trace_dir, "trace_stats": trace_stats.stats(trace_stats.find_trace(trace_dir), 5)})
 
 
 if __name__ == "__main__":

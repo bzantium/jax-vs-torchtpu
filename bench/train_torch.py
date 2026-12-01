@@ -124,8 +124,15 @@ def main():
             with torch.tpu.compiler.custom_compiler_options({"xla_optimization_level": opt_level}):
                 return _inner(b)
 
+    # DEVICE_BATCHES=1: put every batch on the device up front, so the loop has no host->device copy.
+    if os.environ.get("DEVICE_BATCHES") == "1":
+        dev_b = torch.from_numpy(tb).to(DEV)
+        get = lambda i: dev_b[i]
+    else:
+        get = lambda i: torch.from_numpy(tb[i]).to(DEV)
+
     def step(i):
-        loss = train_step(torch.from_numpy(tb[i]).to(DEV))
+        loss = train_step(get(i))
         losses.append(loss)
         return loss
 
@@ -150,13 +157,20 @@ def main():
     losses = torch.stack(losses).cpu().tolist()
 
     trace_dir = os.path.join(OUT, f"trace_train_torch_{MODE}{TAG}")
-    extra["trace_ok"] = profile(lambda i: train_step(torch.from_numpy(tb[i]).to(DEV)), trace_dir)
+    extra["trace_ok"] = profile(lambda i: train_step(get(i)), trace_dir)
+    import trace_stats
+    tf = trace_stats.find_trace(trace_dir)
+    extra["trace_stats"] = trace_stats.stats(tf, 5) if tf else {"error": "no trace"}
     extra["trace"] = trace_dir
 
     with torch.no_grad():
         P = params_now()
         vl = [torch.func.functional_call(model, P, (torch.from_numpy(b).to(DEV),)).item() for b in vb]
-    report(f"torch_{MODE}", losses, np.mean(vl), first_ms, step_ms, host * 1e3 / (N - 3), extra)
+    # trainer: tracing (make_compiled_train_step) happens before the first call; count it, as JAX's
+    # first call includes its trace.
+    first_total = first_ms + extra.get("trace_ms", 0.0)
+    extra["first_call_ms"] = first_ms
+    report(f"torch_{MODE}", losses, np.mean(vl), first_total, step_ms, host * 1e3 / (N - 3), extra)
 
 
 if __name__ == "__main__":
