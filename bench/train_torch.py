@@ -129,6 +129,9 @@ def main():
             loss.backward()
             opt.step()
             return loss.detach()
+        if MODE == "compile" and os.environ.get("COMPILED_AUTOGRAD") == "1":
+            # PyTorch's compiled autograd: trace loss.backward() into the compiled graph too
+            torch._dynamo.config.compiled_autograd = True
         train_step = torch.compile(eager_step, backend="tpu") if MODE == "compile" else eager_step
         params_now = lambda: dict(model.named_parameters())
 
