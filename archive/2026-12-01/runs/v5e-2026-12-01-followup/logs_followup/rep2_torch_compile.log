@@ -1,0 +1,87 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796121745.778901   22782 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796121746.663251   22782 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796121746.666450   22782 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796121746.673760   22782 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796121747.384896   22782 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796121747.403230   22956 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796121747.403250   22956 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796121747.403253   22956 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+W1201 10:42:32.174000 22782 torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1201 10:42:32.174000 22782 torch/_dynamo/convert_frame.py:2008] [0/8]    function: '<lambda>' (/content/bench/bench_torch.py:78)
+W1201 10:42:32.174000 22782 torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: tensor 'a' size mismatch at index 0. expected 4100, actual 8000
+W1201 10:42:32.174000 22782 torch/_dynamo/convert_frame.py:2008] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1201 10:42:32.174000 22782 torch/_dynamo/convert_frame.py:2008] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+/content/bench/bench_torch.py:103: UserWarning: <TorchTpu/Performance/> TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:70.)
+  out[0] = a @ b
+torch 2.14.1+cpu torch_tpu ? mode compile
+== matmul
+saved results_followup/rep2/torch_compile_matmul.json
+{
+ "1024": {
+  "ms": 0.2662249999048072,
+  "tflops": 8.066423697127863
+ },
+ "2048": {
+  "ms": 0.3684450000491779,
+  "tflops": 46.62804267043094
+ },
+ "4096": {
+  "ms": 1.0522449999825767,
+  "tflops": 130.6149741498185
+ },
+ "8192": {
+  "ms": 6.279374500081758,
+  "tflops": 175.09890957478078
+ },
+ "1000": {
+  "ms": 0.34120899999834364,
+  "tflops": 5.861510100875735
+ },
+ "2000": {
+  "ms": 0.41815500003394845,
+  "tflops": 38.26332340567737
+ },
+ "4000": {
+  "ms": 1.028059999953257,
+  "tflops": 124.50635177501296
+ },
+ "4100": {
+  "ms": 1.1226744999248695,
+  "tflops": 122.78002217848942
+ },
+ "8000": {
+  "ms": 6.907434500021736,
+  "tflops": 148.2460673346635
+ },
+ "8200": {
+  "ms": 7.589069499999823,
+  "tflops": 145.3058243833484
+ }
+}
+== precision
+saved results_followup/rep2/torch_compile_precision.json
+{
+ "medium": {
+  "ms": 1.9180599999799597,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.6894650000031106,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.9781495000615905,
+  "rel_max_err": 6.528471159789146e-07
+ }
+}
+I0000 00:00:1796121757.045781   22782 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796121757.045825   22782 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=175
+num_cache_hits=150 {85.7%}
+num_compilations=25
+peak_compilation_memory_bytes=unknown
+

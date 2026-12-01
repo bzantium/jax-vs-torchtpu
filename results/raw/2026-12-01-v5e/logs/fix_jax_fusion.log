@@ -1,0 +1,85 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] eager plain
+== fusion
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/jax_fusion.json
+{
+ "jaxpr_primitives": 26,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "jit_first_ms": 1555.757891000212,
+ "jit_ms": 0.41041550002773874,
+ "jit_ms_pipe": 0.2094020000185992,
+ "eager_ms": 1.696405000075174,
+ "eager_ms_pipe": 1.5661538000131259,
+ "trace_jit": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.20191103119999987,
+  "step_span_ms": 0.20191103119999987,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.23522121100000004,
+  "top_modules": [
+   [
+    "jit_mlp_block",
+    1.0,
+    0.2019
+   ]
+  ]
+ },
+ "trace_eager": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 21.0,
+  "unique_modules": 8,
+  "device_ms_per_step": 0.8983387192000011,
+  "step_span_ms": 1.9343307655999997,
+  "busy_pct": 46.441835862614234,
+  "gaps_in_step_ms": 1.0359920463999983,
+  "gap_between_ms": 0.2487265430000007,
+  "top_modules": [
+   [
+    "jit_multiply",
+    7.0,
+    0.3079
+   ],
+   [
+    "jit_matmul",
+    2.0,
+    0.2238
+   ],
+   [
+    "jit_add",
+    6.0,
+    0.2121
+   ],
+   [
+    "jit_tanh",
+    1.0,
+    0.0517
+   ],
+   [
+    "jit_integer_pow",
+    1.0,
+    0.0512
+   ],
+   [
+    "jit_convert_element_type",
+    2.0,
+    0.0389
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:21:20",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "eager_style": "plain"
+ }
+}

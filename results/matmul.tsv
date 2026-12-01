@@ -1,0 +1,41 @@
+n	framework	tflops_median	tflops_min	tflops_max	tflops_pipe	runs
+1024	JAX jit	13.8	12.6	14.0	45.3	3
+2048	JAX jit	62.6	59.5	67.5	171.5	3
+4096	JAX jit	148.4	146.3	149.2	187.9	3
+8192	JAX jit	178.6	177.7	178.7	186.3	3
+1000	JAX jit	14.4	13.3	15.2	44.2	3
+2000	JAX jit	63.0	51.6	64.8	162.6	3
+4000	JAX jit	140.5	139.1	140.5	180.4	3
+4100	JAX jit	136.4	136.2	138.9	174.2	3
+8000	JAX jit	177.2	177.2	177.3	185.5	3
+8200	JAX jit	173.6	172.7	173.8	180.7	3
+1024	torch strict	11.3	9.9	12.9	40.8	3
+2048	torch strict	48.3	46.4	55.0	132.4	3
+4096	torch strict	124.0	120.3	125.8	161.6	3
+8192	torch strict	157.0	155.9	157.7	165.5	3
+1000	torch strict	9.0	7.5	9.7	36.3	3
+2000	torch strict	43.7	42.0	44.7	125.4	3
+4000	torch strict	115.4	112.8	118.3	153.6	3
+4100	torch strict	112.1	107.7	114.1	142.8	3
+8000	torch strict	148.6	148.5	149.4	156.5	3
+8200	torch strict	146.5	146.3	147.2	153.8	3
+1024	torch fuse	8.9	8.4	10.0		3
+2048	torch fuse	43.4	42.5	51.7		3
+4096	torch fuse	134.3	129.3	137.5		3
+8192	torch fuse	175.2	174.5	175.3		3
+1000	torch fuse	6.0	5.8	9.7		3
+2000	torch fuse	42.1	41.2	52.9		3
+4000	torch fuse	127.8	126.7	129.5		3
+4100	torch fuse	127.3	124.6	131.8		3
+8000	torch fuse	173.4	172.6	175.5		3
+8200	torch fuse	170.3	168.9	170.5		3
+1024	torch.compile	6.9	6.5	7.6	24.0	3
+2048	torch.compile	45.5	44.1	51.4	159.5	3
+4096	torch.compile	132.1	131.0	133.9	186.2	3
+8192	torch.compile	175.2	175.1	175.3	185.9	3
+1000	torch.compile	8.3	7.7	9.6	26.7	3
+2000	torch.compile	46.4	42.9	48.1	156.7	3
+4000	torch.compile	126.3	124.6	128.0	178.7	3
+4100	torch.compile	125.5	123.9	127.9	173.2	3
+8000	torch.compile	174.2	173.1	174.7	185.2	3
+8200	torch.compile	170.2	169.6	170.5	180.3	3

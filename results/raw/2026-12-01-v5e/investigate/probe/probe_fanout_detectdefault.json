@@ -1,0 +1,165 @@
+{
+ "p_diamond_one_output": {
+  "ms": 0.6156690014904598,
+  "modules": 1,
+  "device_ms": 0.2495,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "r_kept_and_consumed": {
+  "ms": 0.7689400008530356,
+  "modules": 1,
+  "device_ms": 0.2203,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "t_two_branches_summed": {
+  "ms": 0.6858489996375283,
+  "modules": 1,
+  "device_ms": 0.2504,
+  "sequence": [
+   "add"
+  ]
+ },
+ "a_nograd": {
+  "ms": 0.8027000003494322,
+  "modules": 1,
+  "device_ms": 0.4369,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "b_grad_fwd_only": {
+  "ms": 1.0493199988559354,
+  "modules": 1,
+  "device_ms": 0.4233,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "c_nograd_keep_intermediates": {
+  "ms": 0.9729199991852511,
+  "modules": 1,
+  "device_ms": 0.4168,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "d_fwd_bwd": {
+  "ms": 2.1216500008449657,
+  "modules": 7,
+  "device_ms": 1.3344,
+  "sequence": [
+   "mm",
+   "gelu",
+   "to_copy_copy_",
+   "mean",
+   "to_copy_copy_",
+   "mm",
+   "mm"
+  ]
+ },
+ "e_saved_hooks": {
+  "ms": 1.054919999660342,
+  "modules": 1,
+  "device_ms": 0.4231,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "h_manual_grad_main_thread": {
+  "ms": 2.03689000045415,
+  "modules": 7,
+  "device_ms": 1.3014999999999999,
+  "sequence": [
+   "mm",
+   "gelu",
+   "mm",
+   "mean",
+   "to_copy_copy_",
+   "mm",
+   "mm"
+  ]
+ },
+ "k_fanout_elementwise": {
+  "ms": 0.7119800011423649,
+  "modules": 3,
+  "device_ms": 0.3745,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "l_fanout_matmul": {
+  "ms": 1.083420000213664,
+  "modules": 3,
+  "device_ms": 0.7212,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "m_two_outputs_no_fanout": {
+  "ms": 0.825760000225273,
+  "modules": 1,
+  "device_ms": 0.2513,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "n_input_used_twice": {
+  "ms": 0.7252800005517201,
+  "modules": 1,
+  "device_ms": 0.1836,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "o_matmul_out_reused": {
+  "ms": 1.0413700001663528,
+  "modules": 3,
+  "device_ms": 0.608,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "_backward_threads": {
+  "ops_by_thread": {
+   "main": 7,
+   "other": 15
+  },
+  "ops_on_other_thread": [
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "t",
+   "mm",
+   "t",
+   "mm",
+   "detach",
+   "gelu_backward",
+   "t",
+   "mm",
+   "detach"
+  ]
+ },
+ "_meta": {
+  "git_sha": "a1488b0",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:55:41",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/torchinductor_root"
+  }
+ }
+}

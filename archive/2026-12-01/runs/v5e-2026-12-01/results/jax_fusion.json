@@ -1,0 +1,8 @@
+{
+ "jaxpr_primitives": 26,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "executables": 1,
+ "jit_ms": 0.40124999998170097,
+ "eager_ms": 3.9681299999756448
+}

@@ -1,0 +1,32 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+Traceback (most recent call last):
+  File "/content/jvt/bench/train_jax.py", line 111, in <module>
+    main()
+    ~~~~^^
+  File "/content/jvt/bench/train_jax.py", line 83, in main
+    jax.block_until_ready(step(i))
+                          ~~~~^^^
+  File "/content/jvt/bench/train_jax.py", line 75, in step
+    p, s, loss = train_step(p, s, get(i))
+                 ~~~~~~~~~~^^^^^^^^^^^^^^
+jax.errors.UnexpectedTracerError: Encountered an unexpected tracer. A function transformed by JAX had a side effect, allowing for a reference to an intermediate value with type int8[1,1,1] wrapped in a DynamicJaxprTracer to escape the scope of the transformation.
+JAX transformations require that functions explicitly return their outputs, and disallow saving intermediate values to global state.
+The function being traced when the value leaked was train_step at /content/jvt/bench/train_jax.py:46 traced for jit.
+------------------------------
+The leaked intermediate value was created on line /usr/local/lib/python3.13/dist-packages/jax/experimental/pallas/ops/tpu/splash_attention/splash_attention_kernel.py:2589:18 (_make_splash_attention). 
+------------------------------
+When the value was created, the final 5 stack frames (most recent last) excluding JAX-internal frames were:
+------------------------------
+/content/jvt/bench/train_jax.py:39:13 (loss_fn)
+/content/jvt/bench/train_jax.py:30:16 (forward)
+/content/jvt/bench/splash_jax.py:23:19 (splash_attention)
+/content/jvt/bench/splash_jax.py:17:11 (_kernel)
+/usr/local/lib/python3.13/dist-packages/jax/experimental/pallas/ops/tpu/splash_attention/splash_attention_kernel.py:2589:18 (_make_splash_attention)
+------------------------------
+
+To catch the leak earlier, try setting the environment variable JAX_CHECK_TRACER_LEAKS or using the `jax.checking_leaks` context manager.
+See https://docs.jax.dev/en/latest/errors.html#jax.errors.UnexpectedTracerError
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.

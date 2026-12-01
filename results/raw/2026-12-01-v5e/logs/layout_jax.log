@@ -1,0 +1,86 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] eager plain
+== fusion
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/layout_out_in/jax_fusion.json
+{
+ "jaxpr_primitives": 28,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "jit_first_ms": 2407.323580000593,
+ "jit_ms": 0.4310949998398428,
+ "jit_ms_pipe": 0.21986499996273778,
+ "eager_ms": 1.9247899999754736,
+ "eager_ms_pipe": 1.8495939999411348,
+ "trace_jit": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.21227046879999997,
+  "step_span_ms": 0.21227046879999997,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.24375,
+  "top_modules": [
+   [
+    "jit_mlp_block",
+    1.0,
+    0.2123
+   ]
+  ]
+ },
+ "trace_eager": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 23.0,
+  "unique_modules": 9,
+  "device_ms_per_step": 0.951581562799999,
+  "step_span_ms": 2.4937356563999993,
+  "busy_pct": 38.158878642883856,
+  "gaps_in_step_ms": 1.5421540936000004,
+  "gap_between_ms": 0.2356375780000003,
+  "top_modules": [
+   [
+    "jit_multiply",
+    7.0,
+    0.308
+   ],
+   [
+    "jit_matmul",
+    2.0,
+    0.2238
+   ],
+   [
+    "jit_add",
+    6.0,
+    0.2136
+   ],
+   [
+    "jit_tanh",
+    1.0,
+    0.0517
+   ],
+   [
+    "jit_transpose",
+    2.0,
+    0.0515
+   ],
+   [
+    "jit_integer_pow",
+    1.0,
+    0.0512
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "layout-test",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:05:41",
+  "env": {
+   "WEIGHT_LAYOUT": "out_in",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "eager_style": "plain"
+ }
+}

@@ -1,0 +1,311 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796128664.901235  151620 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796128665.786572  151620 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796128665.789732  151620 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796128665.797228  151620 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796128666.631465  151620 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu torch_tpu ? mode strict allow_excess_precision False
+== chain
+I0000 00:00:1796128666.644987  151798 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796128666.645006  151798 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796128666.645009  151798 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+USDT:2026-12-01 12:37:49 151620:151620 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796128669.819191  151620 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796128669.819202  151620 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796128669.827544  151620 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796128669.871907  151620 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796128669.928067  151620 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796128669.928089  151620 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796128669.929833  151620 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_37_49/c632dda23c9a.xplane.pb
+I0000 00:00:1796128669.929841  151620 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:37:49 151620:151620 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 12:37:49.932828596 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+USDT:2026-12-01 12:37:53 151620:151620 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796128673.040911  151620 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796128673.040921  151620 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796128673.046367  151620 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796128673.089833  151620 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796128673.147037  151620 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796128673.147055  151620 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796128673.149450  151620 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_37_53/c632dda23c9a.xplane.pb
+I0000 00:00:1796128673.149460  151620 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:37:53 151620:151620 SyncActivityProfilerHandler.cpp:46] profiler_stop
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_chain.json
+{
+ "tensor/small": {
+  "first_ms": 326.01551699917763,
+  "ms": 6.945418999748654,
+  "ms_pipe": 8.87737040002321
+ },
+ "tensor/large": {
+  "first_ms": 68.29877499876602,
+  "ms": 13.697788999706972,
+  "ms_pipe": 13.457218050007214,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.183209309895835,
+   "step_span_ms": 13.395278971354166,
+   "busy_pct": 98.41683281168056,
+   "gaps_in_step_ms": 0.2120696614583333,
+   "gap_between_ms": 0.40654248046875,
+   "top_modules": [
+    [
+     "tt_jit_add",
+     64.0,
+     6.5917
+    ],
+    [
+     "tt_jit_mul",
+     64.0,
+     6.5915
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "first_ms": 33.96330699979444,
+  "ms": 9.235984000042663,
+  "ms_pipe": 9.876156300015282
+ },
+ "const/large": {
+  "first_ms": 69.8293850000482,
+  "ms": 13.798469000903424,
+  "ms_pipe": 13.520589000017935,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.253872395833334,
+   "step_span_ms": 13.470978190104168,
+   "busy_pct": 98.38834425231035,
+   "gaps_in_step_ms": 0.21710579427083332,
+   "gap_between_ms": 0.3529248046875,
+   "top_modules": [
+    [
+     "tt_jit_add",
+     64.0,
+     6.629
+    ],
+    [
+     "tt_jit_mul",
+     64.0,
+     6.6249
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:37:53",
+  "env": {
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_el7c9xrr"
+  }
+ }
+}
+== matmul
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_matmul.json
+{
+ "1024": {
+  "ms": 0.18939500023407163,
+  "ms_pipe": 0.04941199995300849,
+  "tflops": 11.338650150985737,
+  "tflops_pipe": 43.460771675752596
+ },
+ "2048": {
+  "ms": 0.3703700003825361,
+  "ms_pipe": 0.13075449996904354,
+  "tflops": 46.38569313458379,
+  "tflops_pipe": 131.3902709892767
+ },
+ "4096": {
+  "ms": 1.1088099990956835,
+  "ms_pipe": 0.8505379500093113,
+  "tflops": 123.95176232545849,
+  "tflops_pipe": 161.59061858497367
+ },
+ "8192": {
+  "ms": 7.001215000855154,
+  "ms_pipe": 6.642980549986532,
+  "tflops": 157.04583099386343,
+  "tflops_pipe": 165.5148046125514
+ },
+ "1000": {
+  "ms": 0.2675949990589288,
+  "ms_pipe": 0.07691549999435665,
+  "tflops": 7.473981229221579,
+  "tflops_pipe": 26.002561254191175
+ },
+ "2000": {
+  "ms": 0.38079000023572007,
+  "ms_pipe": 0.12834099998144666,
+  "tflops": 42.01791010818439,
+  "tflops_pipe": 124.66787700199473
+ },
+ "4000": {
+  "ms": 1.1091354990639957,
+  "ms_pipe": 0.834648450017994,
+  "tflops": 115.40519630651058,
+  "tflops_pipe": 153.35797963470785
+ },
+ "4100": {
+  "ms": 1.2077749997843057,
+  "ms_pipe": 0.965412949972233,
+  "tflops": 114.12887336185709,
+  "tflops_pipe": 142.78035114814293
+ },
+ "8000": {
+  "ms": 6.854634500086831,
+  "ms_pipe": 6.544538050002302,
+  "tflops": 149.38797976566488,
+  "tflops_pipe": 156.46635288485177
+ },
+ "8200": {
+  "ms": 7.539838999946369,
+  "ms_pipe": 7.171409950024099,
+  "tflops": 146.25458182964434,
+  "tflops_pipe": 153.76836740399904
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:38:01",
+  "env": {
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_el7c9xrr"
+  }
+ }
+}
+== precision
+/content/jvt/bench/bench_torch.py:147: UserWarning: <TorchTpu/Performance/> TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:70.)
+  f = maybe_compile(lambda a, b: a @ b)
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_precision.json
+{
+ "medium": {
+  "ms": 1.956955000423477,
+  "ms_pipe": 1.660955399984232,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.6966400000674184,
+  "ms_pipe": 2.390388349977002,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.948399499880907,
+  "ms_pipe": 4.638451200025884,
+  "rel_max_err": 6.528471159789146e-07
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:38:05",
+  "env": {
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_el7c9xrr"
+  }
+ }
+}
+== fusion
+USDT:2026-12-01 12:38:05 151620:151620 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796128685.554522  151620 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796128685.554532  151620 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796128685.562453  151620 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796128685.569393  151620 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796128685.601536  151620 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796128685.601553  151620 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796128685.602072  151620 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_38_05/c632dda23c9a.xplane.pb
+I0000 00:00:1796128685.602080  151620 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:38:05 151620:151620 SyncActivityProfilerHandler.cpp:46] profiler_stop
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_fusion.json
+{
+ "first_ms": 355.30697499962116,
+ "ms": 1.1400700004742248,
+ "ms_pipe": 0.6218685000021651,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 12.0,
+  "unique_modules": 8,
+  "device_ms_per_step": 0.4646419921875,
+  "step_span_ms": 0.8831773437500001,
+  "busy_pct": 52.610270799589905,
+  "gaps_in_step_ms": 0.4185353515625,
+  "gap_between_ms": 0.367525634765625,
+  "top_modules": [
+   [
+    "tt_jit_linear",
+    2.0,
+    0.2709
+   ],
+   [
+    "tt_jit_gelu",
+    1.0,
+    0.0511
+   ],
+   [
+    "tt_jit_mul",
+    2.0,
+    0.0389
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    2.0,
+    0.0389
+   ],
+   [
+    "tt_jit_pow",
+    1.0,
+    0.0301
+   ],
+   [
+    "tt_jit_add",
+    2.0,
+    0.0213
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:38:05",
+  "env": {
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_el7c9xrr"
+  }
+ }
+}
+== recompile
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_recompile.json
+{
+ "shapes": 24,
+ "first_pass_ms": 5828.7338569989515,
+ "second_pass_ms": 25.162558000374702,
+ "recompile_limit": 8,
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:38:11",
+  "env": {
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_el7c9xrr"
+  }
+ }
+}
+I0000 00:00:1796128692.709458  151620 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796128692.709575  151620 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=69759
+num_cache_hits=69391 {99.4%}
+num_compilations=368
+peak_compilation_memory_bytes=unknown
+

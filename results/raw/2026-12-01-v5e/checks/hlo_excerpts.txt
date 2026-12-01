@@ -1,0 +1,72 @@
+# Excerpts from the optimized HLO dumps (dumps are not committed). Produced on the runtime from
+# dumps_checks/gpt_compile_{sdpa,manual} and dumps_layout/*; see docs/results.md.
+
+## torch.compile GPT step: copy / as_strided instructions in the entry computation, by source op_name
+
+### sdpa module_0003.tt_jit_export_L589C0_fx_to_m
+  copy: 123  (no op_name) x98, scaled_dot_product_cudnn_attention/as_strided_inverse x12, mm/as_strided x12, add/add x1
+  as_strided: 1  embedding/as_strided x1
+### sdpa module_0094.tt_jit_export_L589C0_fx_to_m
+  copy: 111  (no op_name) x45, scaled_dot_product_cudnn_attention_backward/as_strided_inverse x36, cat/cat x18, scaled_dot_product_cudnn_attention_backward/scaled_dot_product_cudnn_a x12
+  as_strided: 32  copy_/as_strided x32
+### manual module_0003.tt_jit_export_L589C0_fx_to_m
+  copy: 90  (no op_name) x64, mm/as_strided x12, mul/mul x6, copy_/as_strided x6, tril/tril x1, add/add x1
+  as_strided: 1  embedding/as_strided x1
+### manual module_0097.tt_jit_export_L589C0_fx_to_m
+  copy: 58  cat/cat x18, (no op_name) x16, copy_/as_strided x12, softmax_backward_data/softmax_backward_data x6, cat/as_strided x6
+  as_strided: 2  copy_/as_strided x2
+
+## MLP forward, second matmul: the GELU computation fused into its operand
+
+### jax (jax.nn.gelu approximate=True), out_in
+%fused_computation.7.clone.clone.clone.clone.clone (param_0.62: bf16[2048,4096]) -> bf16[2048,4096] {
+%param_0.62 = bf16[2048,4096]{1,0:T(8,128)(2,1)S(1)} parameter(0)
+%convert.10 = f32[2048,4096]{1,0:T(8,128)} convert(%param_0.62)
+%integer_pow.41 = f32[2048,4096]{1,0:T(8,128)} multiply(%convert.10, %convert.10)
+%integer_pow.40 = f32[2048,4096]{1,0:T(8,128)} multiply(%integer_pow.41, %convert.10)
+%constant.33 = bf16[]{:T(256)} constant(0.04468)
+%mul.98 = bf16[2048,4096]{1,0:T(8,128)(2,1)} broadcast(%constant.33), dimensions={}
+%convert.11 = f32[2048,4096]{1,0:T(8,128)} convert(%mul.98)
+%mul.97 = f32[2048,4096]{1,0:T(8,128)} multiply(%integer_pow.40, %convert.11)
+%add.53 = f32[2048,4096]{1,0:T(8,128)} add(%convert.10, %mul.97)
+%constant.38 = bf16[]{:T(256)} constant(0.7969)
+%mul.99 = bf16[2048,4096]{1,0:T(8,128)(2,1)} broadcast(%constant.38), dimensions={}
+%convert.12 = f32[2048,4096]{1,0:T(8,128)} convert(%mul.99)
+%mul.96 = f32[2048,4096]{1,0:T(8,128)} multiply(%add.53, %convert.12)
+%tanh.12 = f32[2048,4096]{1,0:T(8,128)} tanh(%mul.96)
+%constant.43 = bf16[]{:T(256)} constant(1)
+%add.54 = bf16[2048,4096]{1,0:T(8,128)(2,1)} broadcast(%constant.43), dimensions={}
+%convert.13 = f32[2048,4096]{1,0:T(8,128)} convert(%add.54)
+%add.52 = f32[2048,4096]{1,0:T(8,128)} add(%tanh.12, %convert.13)
+%constant.48 = bf16[]{:T(256)} constant(0.5)
+%mul.100 = bf16[2048,4096]{1,0:T(8,128)(2,1)} broadcast(%constant.48), dimensions={}
+%convert.14 = f32[2048,4096]{1,0:T(8,128)} convert(%mul.100)
+%mul.95 = f32[2048,4096]{1,0:T(8,128)} multiply(%add.52, %convert.14)
+%mul.94 = f32[2048,4096]{1,0:T(8,128)} multiply(%convert.10, %mul.95)
+ROOT %convert.15 = bf16[2048,4096]{1,0:T(8,128)(2,1)} convert(%mul.94)
+### torch.compile (F.gelu approximate='tanh'), out_in: fused_computation.8.clone.clone.clone
+%fused_computation.8.clone.clone.clone (param_0.64: bf16[2048,4096]) -> bf16[2048,4096] {
+%param_0.64 = bf16[2048,4096]{1,0:T(8,128)(2,1)S(1)} parameter(0)
+%gelu.155 = f32[2048,4096]{1,0:T(8,128)} convert(%param_0.64)
+%gelu.154 = f32[2048,4096]{1,0:T(8,128)} multiply(%gelu.155, %gelu.155)
+%gelu.153 = f32[2048,4096]{1,0:T(8,128)} multiply(%gelu.154, %gelu.155)
+%constant.43 = f32[]{:T(128)} constant(0.044715)
+%gelu.157 = f32[2048,4096]{1,0:T(8,128)} broadcast(%constant.43), dimensions={}
+%gelu.152 = f32[2048,4096]{1,0:T(8,128)} multiply(%gelu.153, %gelu.157)
+%gelu.151 = f32[2048,4096]{1,0:T(8,128)} add(%gelu.155, %gelu.152)
+%constant.31 = f32[]{:T(128)} constant(-1.59576917)
+%broadcast.10 = f32[2048,4096]{1,0:T(8,128)} broadcast(%constant.31), dimensions={}
+%gelu.150 = f32[2048,4096]{1,0:T(8,128)} multiply(%gelu.151, %broadcast.10)
+%gelu.149 = f32[2048,4096]{1,0:T(8,128)} exponential(%gelu.150)
+%constant.38 = f32[]{:T(128)} constant(1)
+%gelu.156 = f32[2048,4096]{1,0:T(8,128)} broadcast(%constant.38), dimensions={}
+%gelu.148 = f32[2048,4096]{1,0:T(8,128)} add(%gelu.149, %gelu.156)
+%gelu.147 = f32[2048,4096]{1,0:T(8,128)} divide(%gelu.155, %gelu.148)
+ROOT %gelu.146 = bf16[2048,4096]{1,0:T(8,128)(2,1)} convert(%gelu.147)
+
+## dim_labels of the two convolutions (matmuls)
+
+jax_out_in: dim_labels=bf_oi->bf dim_labels=bf_oi->bf
+jax_in_out: dim_labels=bf_io->bf dim_labels=bf_io->bf
+torch_compile_out_in: dim_labels=bf_oi->bf dim_labels=bf_oi->bf
+torch_compile_in_out: dim_labels=bf_io->bf dim_labels=bf_io->bf

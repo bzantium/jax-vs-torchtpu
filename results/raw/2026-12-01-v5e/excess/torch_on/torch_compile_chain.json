@@ -1,0 +1,68 @@
+{
+ "tensor/small": {
+  "first_ms": 483.8139849998697,
+  "ms": 0.24540999947930686,
+  "ms_pipe": 0.08831349996398785
+ },
+ "tensor/large": {
+  "first_ms": 665.5669720003061,
+  "ms": 0.6562449998455122,
+  "ms_pipe": 0.38375995000023977,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.3636930338541667,
+   "step_span_ms": 0.3636930338541667,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.42067138671875,
+   "top_modules": [
+    [
+     "tt_jit_bench_torch_L91C0_chain_tensor_add",
+     1.0,
+     0.3637
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "first_ms": 371.09014299858245,
+  "ms": 0.3195750005033915,
+  "ms_pipe": 0.10763799991764245
+ },
+ "const/large": {
+  "first_ms": 469.1226260001713,
+  "ms": 0.4036644986626925,
+  "ms_pipe": 0.11765500003093621,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.10216145833333333,
+   "step_span_ms": 0.10216145833333333,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.3705361328125,
+   "top_modules": [
+    [
+     "tt_jit_bench_torch_L85C0_chain_const_add",
+     1.0,
+     0.1022
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:46:12",
+  "env": {
+   "MODE": "compile",
+   "ALLOW_EXCESS_PRECISION": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_6x0ge9dc"
+  }
+ }
+}

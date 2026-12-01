@@ -1,0 +1,38 @@
+{
+ "jit/train/1024": {
+  "ms": 0.588380000408506,
+  "p10": 0.579650999588921,
+  "p90": 0.6559669997841411,
+  "host_ms": 0.05553500022870139,
+  "first_ms": 1179.8515009995754,
+  "tflops": 87.5957842146514,
+  "pct_peak_flops": 44.4648650835794,
+  "min_gbps": 121.18557386467073,
+  "pct_peak_bw": 14.796773365649662,
+  "intensity": 722.8235294117648,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.2616223733604061,
+  "pct_of_roofline": 44.4648650835794,
+  "peak_mem_bytes": 27493888,
+  "xla_flops": 51864674304.0,
+  "xla_bytes": 199287808.0,
+  "trace": "results_rem/mem/trace_jax_jit_train_1024",
+  "trace_stats": {
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.3158472188,
+   "span_ms_per_step": 0.6753332344000003,
+   "busy_pct": 46.76909157012159,
+   "gaps_per_step": 0.8,
+   "gap_ms_per_step": 0.35948601560000026,
+   "host_ops_per_step": null,
+   "top_modules": [
+    [
+     "jit_train_step",
+     1,
+     0.316
+    ]
+   ]
+  }
+ }
+}

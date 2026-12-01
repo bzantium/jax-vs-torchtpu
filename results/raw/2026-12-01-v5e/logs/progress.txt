@@ -1,0 +1,27 @@
+[11:43:27] bench
+[11:52:50] probe
+[11:55:22] mlp
+[12:03:36] train
+[12:13:31] parity
+[12:14:44] ALL_DONE
+[12:16:24] excess
+[12:25:11] EXCESS_DONE
+[12:37:04] fixes
+[12:51:07] FIXES_DONE
+[12:53:26] investigate
+[12:58:44] INVESTIGATE_DONE
+[12:59:48] splash
+[13:03:11] SPLASH_DONE
+SPLASH2_DONE
+[13:12:21] attn_precision
+[13:15:05] ATTN_PRECISION_DONE
+[13:44:02] layout
+[13:45:28] LAYOUT_DONE
+[13:45:28] checks
+[13:50:14] CHECKS_DONE
+[14:15:21] gpt_defaults
+[14:20:54] GPT_DEFAULTS_DONE
+[14:31:01] scale
+[14:35:35] SCALE_DONE
+[14:44:07] compiled_autograd
+[14:46:11] COMPILED_AUTOGRAD_DONE

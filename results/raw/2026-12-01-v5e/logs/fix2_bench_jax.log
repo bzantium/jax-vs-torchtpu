@@ -1,0 +1,307 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.11.2 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] eager plain
+== chain
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/jax_chain.json
+{
+ "tensor/small": {
+  "jit_first_ms": 52.17141599860042,
+  "jit_ms": 0.14179500067257322,
+  "jit_ms_pipe": 0.06792200001655146,
+  "eager_ms": 7.994614499693853,
+  "eager_ms_pipe": 6.58008760001394
+ },
+ "tensor/large": {
+  "jit_first_ms": 283.6023699983343,
+  "jit_ms": 0.5613350003841333,
+  "jit_ms_pipe": 0.37539294999078265,
+  "eager_ms": 13.531344499824627,
+  "eager_ms_pipe": 13.406263200158719,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.3637058333333334,
+   "step_span_ms": 0.3637058333333334,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.25560003899999995,
+   "top_modules": [
+    [
+     "jit_chain_tensor",
+     1.0,
+     0.3637
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.149162604666664,
+   "step_span_ms": 13.371166275999999,
+   "busy_pct": 98.3396835642392,
+   "gaps_in_step_ms": 0.22200367133333657,
+   "gap_between_ms": 0.2015012110000025,
+   "top_modules": [
+    [
+     "jit_add",
+     64.0,
+     6.5748
+    ],
+    [
+     "jit_multiply",
+     64.0,
+     6.5744
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "jit_first_ms": 45.070947000567685,
+  "jit_ms": 0.11618549979175441,
+  "jit_ms_pipe": 0.045100500028638635,
+  "eager_ms": 8.278029499706463,
+  "eager_ms_pipe": 10.205457200208912
+ },
+ "const/large": {
+  "jit_first_ms": 127.05221099895425,
+  "jit_ms": 0.3261299998484901,
+  "jit_ms_pipe": 0.1121140000577725,
+  "eager_ms": 15.599913998812553,
+  "eager_ms_pipe": 16.48202879987366,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.10227250000000004,
+   "step_span_ms": 0.10227250000000004,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.2876244139999999,
+   "top_modules": [
+    [
+     "jit_chain_const",
+     1.0,
+     0.1023
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.14617979133333,
+   "step_span_ms": 17.016713698,
+   "busy_pct": 77.25451591089775,
+   "gaps_in_step_ms": 3.8705339066666724,
+   "gap_between_ms": 0.29096820300000037,
+   "top_modules": [
+    [
+     "jit_multiply",
+     64.0,
+     6.574
+    ],
+    [
+     "jit_add",
+     64.0,
+     6.5722
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:37:10",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "eager_style": "plain"
+ }
+}
+== matmul
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/jax_matmul.json
+{
+ "1024": {
+  "ms": 0.1530700001239893,
+  "ms_pipe": 0.04626700001608697,
+  "tflops": 14.029422135366184,
+  "tflops_pipe": 46.41501820419139
+ },
+ "2048": {
+  "ms": 0.28871000085928245,
+  "ms_pipe": 0.10081299997182214,
+  "tflops": 59.505625481860214,
+  "tflops_pipe": 170.41323230934384
+ },
+ "4096": {
+  "ms": 0.9394745002282434,
+  "ms_pipe": 0.7335314000556536,
+  "tflops": 146.2934368507176,
+  "tflops_pipe": 187.36614882685646
+ },
+ "8192": {
+  "ms": 6.188385000314156,
+  "ms_pipe": 5.90152009999656,
+  "tflops": 177.67343623904827,
+  "tflops_pipe": 186.3099013721297
+ },
+ "1000": {
+  "ms": 0.1508450004621409,
+  "ms_pipe": 0.05387344999689958,
+  "tflops": 13.258642937270967,
+  "tflops_pipe": 37.12403790949159
+ },
+ "2000": {
+  "ms": 0.25399550031579565,
+  "ms_pipe": 0.09841695000432082,
+  "tflops": 62.99324192793576,
+  "tflops_pipe": 162.57362171147903
+ },
+ "4000": {
+  "ms": 0.9109900001931237,
+  "ms_pipe": 0.7097739499840827,
+  "tflops": 140.50648192940085,
+  "tflops_pipe": 180.3391065604345
+ },
+ "4100": {
+  "ms": 1.012300000184041,
+  "ms_pipe": 0.7914444499874662,
+  "tflops": 136.16714410247917,
+  "tflops_pipe": 174.1650977553547
+ },
+ "8000": {
+  "ms": 5.779994500699104,
+  "ms_pipe": 5.519493100018735,
+  "tflops": 177.16279831687464,
+  "tflops_pipe": 185.5242830173162
+ },
+ "8200": {
+  "ms": 6.3862144997983705,
+  "ms_pipe": 6.103939050080953,
+  "tflops": 172.6744380469551,
+  "tflops_pipe": 180.65973315794741
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:37:25",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  }
+ }
+}
+== precision
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/jax_precision.json
+{
+ "default": {
+  "ms": 0.9286394997616298,
+  "ms_pipe": 0.7320209499994235,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.4035800006458885,
+  "ms_pipe": 2.1864983499654045,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.720879000160494,
+  "ms_pipe": 4.458824649918824,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:37:36",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  }
+ }
+}
+== fusion
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/jax_fusion.json
+{
+ "jaxpr_primitives": 26,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "jit_first_ms": 1474.807435000912,
+ "jit_ms": 0.3881800003000535,
+ "jit_ms_pipe": 0.2089324500047951,
+ "eager_ms": 1.7282705002799048,
+ "eager_ms_pipe": 1.5665757997339824,
+ "trace_jit": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.20188803119999993,
+  "step_span_ms": 0.20188803119999993,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.22943841800000017,
+  "top_modules": [
+   [
+    "jit_mlp_block",
+    1.0,
+    0.2019
+   ]
+  ]
+ },
+ "trace_eager": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 21.0,
+  "unique_modules": 8,
+  "device_ms_per_step": 0.8990775939999993,
+  "step_span_ms": 1.9684257967999996,
+  "busy_pct": 45.67495485283713,
+  "gaps_in_step_ms": 1.0693482028000003,
+  "gap_between_ms": 0.24692621099999998,
+  "top_modules": [
+   [
+    "jit_multiply",
+    7.0,
+    0.3081
+   ],
+   [
+    "jit_matmul",
+    2.0,
+    0.2238
+   ],
+   [
+    "jit_add",
+    6.0,
+    0.2126
+   ],
+   [
+    "jit_tanh",
+    1.0,
+    0.0517
+   ],
+   [
+    "jit_integer_pow",
+    1.0,
+    0.0512
+   ],
+   [
+    "jit_convert_element_type",
+    2.0,
+    0.0391
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:37:41",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "eager_style": "plain"
+ }
+}

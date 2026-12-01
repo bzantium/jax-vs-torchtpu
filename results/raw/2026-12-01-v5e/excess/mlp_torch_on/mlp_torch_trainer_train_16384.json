@@ -1,0 +1,48 @@
+{
+ "trainer/train/16384": {
+  "ms": 5.572719500378298,
+  "p10": 5.551647900665557,
+  "p90": 5.652506000569701,
+  "host_ms": 0.2947400002994982,
+  "ms_pipe": 4.9378986499959865,
+  "peak_mem_bytes": 206799360,
+  "first_ms": 469.2566670000815,
+  "tflops_pipe": 167.00094094330393,
+  "tflops": 147.9768936469924,
+  "pct_peak_flops": 75.11517444009766,
+  "min_gbps": 69.24374499269257,
+  "pct_peak_bw": 8.454669718277481,
+  "intensity": 2137.0434782608695,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 4.185957973766498,
+  "pct_of_roofline": 75.11517444009766,
+  "trace": "/content/jvt/results/raw/2026-12-01-v5e/excess/mlp_torch_on/trace_torch_trainer_train_16384",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 4.8938376953125005,
+   "step_span_ms": 4.8938376953125005,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.7090546875,
+   "top_modules": [
+    [
+     "tt_jit_proxy_tensor_L51C0_forward_add",
+     1.0,
+     4.8938
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:18:19",
+  "env": {
+   "MODE": "trainer",
+   "ALLOW_EXCESS_PRECISION": "1"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "fuse/fwd/4096": {
+  "ms": 1.0078595005325042,
+  "p10": 0.9840969998549554,
+  "p90": 1.159215000916447,
+  "host_ms": 0.18717500006459886,
+  "ms_pipe": 0.5666200000632671,
+  "peak_mem_bytes": 37050880,
+  "first_ms": 2791.1207670003932,
+  "tflops_pipe": 121.2796525507871,
+  "tflops": 68.18358779144509,
+  "pct_peak_flops": 34.61095826976908,
+  "min_gbps": 33.29276747629155,
+  "pct_peak_bw": 4.065050973906172,
+  "intensity": 2048.0,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.3488298311472081,
+  "pct_of_roofline": 34.61095826976908
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:48:12",
+  "env": {
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_5uomih_u"
+  }
+ }
+}

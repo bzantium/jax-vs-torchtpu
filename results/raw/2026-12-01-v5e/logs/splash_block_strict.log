@@ -1,0 +1,107 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796130157.751806  186998 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796130158.640398  186998 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796130158.643274  186998 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796130158.650593  186998 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796130159.511664  186998 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu torch_tpu ? mode strict allow_excess_precision False
+== block
+I0000 00:00:1796130159.664121  187192 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796130159.664143  187192 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796130159.664146  187192 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+/content/jvt/bench/bench_torch.py:224: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> splash_sdpa is experimental and subject to change: splash_sdpa is experimental and subject to change.
+  a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
+/content/jvt/bench/bench_torch.py:228: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  x = x + self.wo(a.transpose(1, 2).reshape(B, S, D))
+/content/jvt/bench/bench_torch.py:77: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  xf = x.float()
+/content/jvt/bench/bench_torch.py:78: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  return (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + eps)).to(x.dtype) * g
+/content/jvt/bench/bench_torch.py:239: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at external/rules_python++pip+torch_tpu_pypi_2_14_0_314_torch/site-packages/torch/include/ATen/core/TensorBody.h:494.)
+  loss = m(x).float().pow(2).mean()
+USDT:2026-12-01 13:02:41 186998:186998 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796130161.518947  186998 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796130161.518961  186998 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796130161.528908  186998 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796130161.566298  186998 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796130161.633780  186998 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796130161.633808  186998 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796130161.635516  186998 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_13_02_41/c632dda23c9a.xplane.pb
+I0000 00:00:1796130161.635524  186998 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 13:02:41 186998:186998 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 13:02:41.638684056 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_block_splashattn.json
+{
+ "first_ms": 1141.250590000709,
+ "step_ms": 6.2707950000913115,
+ "step_ms_pipe": 5.5901616000483045,
+ "attn": "splash",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 60.0,
+  "unique_modules": 16,
+  "device_ms_per_step": 5.438620898437501,
+  "step_span_ms": 6.5064861328125,
+  "busy_pct": 83.58768139088612,
+  "gaps_in_step_ms": 1.0678652343750001,
+  "gap_between_ms": 0.4173544921875,
+  "top_modules": [
+   [
+    "tt_jit_linear_backward",
+    4.0,
+    1.5343
+   ],
+   [
+    "tt_jit_call_custom_kernel_custom_kernel",
+    2.0,
+    0.8548
+   ],
+   [
+    "tt_jit_linear",
+    4.0,
+    0.8462
+   ],
+   [
+    "tt_jit_mul",
+    15.0,
+    0.6394
+   ],
+   [
+    "tt_jit_to_copy_copy_",
+    8.0,
+    0.3125
+   ],
+   [
+    "tt_jit_pow",
+    6.0,
+    0.2615
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "27b4f1d",
+  "python": "3.13.18",
+  "time": "2026-12-01T13:02:41",
+  "env": {
+   "ATTN": "splash",
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_lciin24b",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  }
+ }
+}
+I0000 00:00:1796130162.729914  186998 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796130162.730131  186998 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=7922
+num_cache_hits=7883 {99.5%}
+num_compilations=39
+peak_compilation_memory_bytes=unknown
+

@@ -1,0 +1,73 @@
+{
+ "cfg": {
+  "vocab": 128,
+  "seq": 256,
+  "batch": 64,
+  "d": 384,
+  "layers": 6,
+  "heads": 6,
+  "steps": 8,
+  "log_every": 50,
+  "dtype": "bf16",
+  "lr": 0.001,
+  "wd": 0.1,
+  "b1": 0.9,
+  "b2": 0.95,
+  "eps": 1e-08,
+  "eval_batches": 20,
+  "seed": 0,
+  "data_seed": 1
+ },
+ "_meta": {
+  "git_sha": "a1488b0",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:53:37",
+  "env": {
+   "XLA_FLAGS": "--xla_dump_to=/content/jvt/results/raw/2026-12-01-v5e/dumps_investigate/gpt_jax --xla_dump_hlo_as_text",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "device_batches": false
+ },
+ "losses": [
+  4.905501365661621,
+  3.9597666263580322,
+  4.279362678527832,
+  3.694715976715088,
+  3.494710683822632,
+  3.4177892208099365,
+  3.3794116973876953,
+  3.450406551361084
+ ],
+ "val_loss": 3.3649410963058473,
+ "first_step_ms": 5940.940188000241,
+ "step_ms": 12.827643000127864,
+ "dispatch_ms_per_step": 0.6065498000680236,
+ "tokens_per_s": 1277241.6569307928,
+ "tflops": 90.77840785843453,
+ "mfu": 0.46080410080423617,
+ "attn": "xla",
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/investigate/gpt_dump/trace_train_jax",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 12.6551232032,
+  "step_span_ms": 12.9008072032,
+  "busy_pct": 98.0955920344344,
+  "gaps_in_step_ms": 0.24568399999999818,
+  "gap_between_ms": 0.6629200389999996,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    12.6542
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796127526.229190  130904 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796127527.116809  130904 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796127527.119697  130904 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796127527.129035  130904 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796127527.936235  130904 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:63: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  torch.tpu.allow_excess_precision = v == "1"
+/content/jvt/bench/bench_torch.py:65: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.14.1+cpu mode trainer attn sdpa
+/content/jvt/bench/train_torch.py:91: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> AdamW is experimental and subject to change: AdamW is experimental and may change or be removed without notice.
+  topt = torch.tpu.optimizers.AdamW(lr=CFG["lr"], weight_decay=CFG["wd"], beta1=CFG["b1"],
+/content/jvt/bench/train_torch.py:94: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> SingleTraceTrainer is experimental and subject to change: SingleTraceTrainer is experimental and may change or be removed without notice.
+  trainer = torch.tpu.optimizers.SingleTraceTrainer(
+I0000 00:00:1796127528.263341  131099 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796127528.263362  131099 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796127528.263365  131099 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+/content/jvt/bench/train_torch.py:98: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> make_compiled_train_step is experimental and subject to change: make_compiled_train_step() is experimental and may change or be removed without notice.
+  train_step = trainer.make_compiled_train_step(example_inputs=example)
+step 50 loss 3.2980
+step 100 loss 2.8353
+step 150 loss 2.6343
+step 200 loss 2.5384
+step 250 loss 2.4942
+step 300 loss 2.4367
+step 350 loss 2.3919
+step 400 loss 2.3201
+step 450 loss 2.2015
+step 500 loss 2.1781
+step 550 loss 2.0361
+step 600 loss 1.9213
+step 650 loss 1.8338
+step 700 loss 1.7308
+step 750 loss 1.6749
+step 800 loss 1.6170
+step 850 loss 1.5873
+step 900 loss 1.5510
+step 950 loss 1.5222
+USDT:2026-12-01 12:19:03 130904:130904 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796127543.957187  130904 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796127543.957199  130904 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796127543.965575  130904 tpu_profiler_plugin.cc:448] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796127544.037241  130904 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796127544.282441  130904 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796127544.282477  130904 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796127544.286821  130904 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_19_04/c632dda23c9a.xplane.pb
+I0000 00:00:1796127544.286832  130904 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-01 12:19:04 130904:130904 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1201 12:19:04.332722203 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+/content/jvt/bench/train_torch.py:100: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> params is experimental and subject to change: params is experimental and may change or be removed without notice.
+  params_now = lambda: trainer.params
+saved /content/jvt/results/raw/2026-12-01-v5e/train/train_torch_trainer_seed1_excess1.json {
+ "_meta": {
+  "git_sha": "b1adf60",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:19:05",
+  "env": {
+   "MODE": "trainer",
+   "RUN_TAG": "_seed1_excess1",
+   "ALLOW_EXCESS_PRECISION": "1"
+  },
+  "device_batches": false
+ },
+ "val_loss": 1.6619681000709534,
+ "first_step_ms": 3671.6644120006094,
+ "step_ms": 11.229989682046511,
+ "dispatch_ms_per_step": 1.7875415245937527,
+ "tokens_per_s": 1458950.5835604863,
+ "tflops": 103.69315031425663,
+ "mfu": 0.5263611691079016,
+ "attn": "sdpa",
+ "allow_excess_precision": true,
+ "trace_ms": 954.1398430001209,
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 11.027001171875,
+  "step_span_ms": 11.027001171875,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 2.77282470703125,
+  "top_modules": [
+   [
+    "tt_jit_proxy_tensor_L1558C0_forward_addcdiv",
+    1.0,
+    11.027
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/2026-12-01-v5e/train/trace_train_torch_trainer_seed1_excess1",
+ "first_call_ms": 2717.5245690004886,
+ "loss@0,100,500,last": [
+  4.9054646492004395,
+  2.835273504257202,
+  2.1781389713287354,
+  1.4569941759109497
+ ]
+}
+I0000 00:00:1796127546.343368  130904 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796127546.343603  130904 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=3321
+num_cache_hits=3289 {99.0%}
+num_compilations=32
+peak_compilation_memory_bytes=unknown
+

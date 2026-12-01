@@ -1,0 +1,22 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796126203.636820   97579 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796126204.535505   97579 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796126204.538393   97579 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+torch 2.14.1+cpu mode strict
+I0000 00:00:1796126204.713469   97579 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796126205.570678   97579 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+I0000 00:00:1796126205.649025   97777 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796126205.649057   97777 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796126205.649060   97777 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+strict fwd 4096 {'ms': 1.272, 'p10': 1.187, 'p90': 1.427, 'host_ms': 0.198, 'ms_pipe': 0.851, 'first_ms': 685.139, 'tflops_pipe': 80.768, 'tflops': 54.008, 'pct_peak_flops': 27.415, 'min_gbps': 26.371, 'pct_peak_bw': 3.22, 'intensity': 2048.0, 'ridge': 240.537, 'roofline_ms': 0.349, 'pct_of_roofline': 27.415}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_strict_fwd_4096.json
+I0000 00:00:1796126207.368186   97579 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796126207.368254   97579 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=1008
+num_cache_hits=996 {98.8%}
+num_compilations=12
+peak_compilation_memory_bytes=unknown
+

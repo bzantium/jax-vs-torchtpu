@@ -1,0 +1,25 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796129363.342567  171057 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796129364.232652  171057 device_rt.cc:166] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796129364.235542  171057 libtpu_version.cc:63] Setting libtpu version to: 0.0.50
+I0000 00:00:1796129364.243672  171057 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.116. The framework PJRT API version is 0.116.
+I0000 00:00:1796129365.005556  171057 pjrt_c_api_client.cc:187] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: <TorchTpu/ApiStage/ExperimentalApi/> allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision False
+torch 2.14.1+cpu mode strict
+I0000 00:00:1796129366.284477  171271 compilation_cache_utils.cc:218] Tier-3 compilation cache root directory: 
+I0000 00:00:1796129366.284507  171271 tier2_compilation_cache.cc:80] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1796129366.284510  171271 tier3_compilation_cache.cc:50] Backup compilation for tier-3 cache read is disabled as tier-3 cache is disabled.
+strict fwd 65536 {'ms': 12.855, 'p10': 12.818, 'p90': 12.878, 'host_ms': 0.322, 'ms_pipe': 12.518, 'first_ms': 723.074, 'tflops_pipe': 87.834, 'tflops': 85.531, 'pct_peak_flops': 43.417, 'min_gbps': 22.187, 'pct_peak_bw': 2.709, 'intensity': 3855.059, 'ridge': 240.537, 'roofline_ms': 5.581, 'pct_of_roofline': 43.417}
+saved /content/jvt/results/raw/2026-12-01-v5e/mlp/mlp_torch_strict_fwd_65536.json
+I0000 00:00:1796129369.000475  171057 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796129369.000515  171057 compilation_cache.cc:203] CompilationCache final stats: num_cache_reqs=1008
+num_cache_hits=996 {98.8%}
+num_compilations=12
+peak_compilation_memory_bytes=unknown
+

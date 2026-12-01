@@ -1,0 +1,32 @@
+{
+ "first_ms": 4681.342948000747,
+ "ms": 0.6160799994177069,
+ "ms_pipe": 0.2994125000441272,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.2819671875,
+  "step_span_ms": 0.2819671875,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.3986787109375,
+  "top_modules": [
+   [
+    "tt_jit_bench_torch_L170C0_forward_add",
+    1.0,
+    0.282
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "47e9c05",
+  "python": "3.13.18",
+  "time": "2026-12-01T12:40:12",
+  "env": {
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_2simi3ev"
+  }
+ }
+}
