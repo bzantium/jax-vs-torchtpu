@@ -6,7 +6,7 @@ step (the same math) becomes 1 XLA program in jax.jit and 438 in TorchTPU's stri
 
   isometric    mint          four stacks of the same height (same math), cut into 1, 5, 154, 438
                              (above 40 programs one slab per 4, so the slabs stay visible)
-                             (chosen: the post's cover-programs.png)
+                             (chosen: also written to cover.png, the post's cover-programs.png)
   split        indigo | ink  one block against 438 tiles, one per program
   hero_number  paper         438 with a small drawing: one block, then the same block in slivers
 
@@ -99,23 +99,25 @@ def hero_number():
     x0, w, hb = 120, 30, 9
     ax.add_patch(FancyBboxPatch((x0, 58), w, hb, boxstyle="round,pad=0,rounding_size=1",
                                 facecolor=s.accent2, lw=0, zorder=2))  # fmt: skip
-    step = w / n
+    per_row = 30  # 438 in rows of 30 (15 rows): each sliver is a few pixels, not a sub-pixel moire
+    step, rh = w / per_row, hb / 15
     for k in range(n):
-        ax.add_patch(Rectangle((x0 + k * step, 34), step * 0.55, hb, color=s.accent, lw=0, zorder=2))
+        r, c = divmod(k, per_row)
+        ax.add_patch(Rectangle((x0 + c * step, 34 + hb - (r + 1) * rh), step * 0.6, rh * 0.7,
+                               color=s.accent, lw=0, zorder=2))  # fmt: skip
     pk.cover_label(ax, s, x0, 72, "jax.jit", size=11, color=s.ink)
     pk.cover_label(ax, s, x0, 48, "strict eager", size=11, color=s.ink)
     return fig
 
 
 CANDIDATES = {"isometric": isometric, "split": split, "hero_number": hero_number}
+CHOSEN = "isometric"  # the post's cover, also written to cover.png
 
 if __name__ == "__main__":
     paths = []
     for name, fn in CANDIDATES.items():
         paths.append(pk.save_cover(fn(), os.path.join(OUT, f"cover_{name}.png")))
         print("wrote", paths[-1])
-    try:
-        sheet = pk.contact_sheet(paths, os.path.join(OUT, "cover_sheet.png"), title=TITLE)
-    except TypeError:  # plotkit before v0.4.0 has no title=
-        sheet = pk.contact_sheet(paths, os.path.join(OUT, "cover_sheet.png"))
+    print("wrote", pk.save_cover(CANDIDATES[CHOSEN](), os.path.join(OUT, "cover.png")))
+    sheet = pk.contact_sheet(paths, os.path.join(OUT, "cover_sheet.png"), title=TITLE)
     print("wrote", sheet)
