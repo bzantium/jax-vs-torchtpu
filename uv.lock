@@ -270,7 +270,7 @@ dependencies = [
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.9" },
     { name = "numpy", specifier = ">=2.0" },
-    { name = "plotkit", git = "https://github.com/bzantium/plotkit?rev=v0.3.0" },
+    { name = "plotkit", git = "https://github.com/bzantium/plotkit?rev=v0.4.0" },
 ]
 
 [[package]]
@@ -735,8 +735,8 @@ wheels = [
 
 [[package]]
 name = "plotkit"
-version = "0.3.0"
-source = { git = "https://github.com/bzantium/plotkit?rev=v0.3.0#2e05b048f5a59743a6e61b8a3430eb3bd641db7b" }
+version = "0.4.0"
+source = { git = "https://github.com/bzantium/plotkit?rev=v0.4.0#0c0c8fab482ab6e977602f05f189bb5de9ed9a58" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
