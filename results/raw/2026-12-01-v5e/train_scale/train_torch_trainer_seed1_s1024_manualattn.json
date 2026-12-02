@@ -31,7 +31,7 @@
    "GPT_SEQ": "1024",
    "GPT_BATCH": "16",
    "GPT_LAYERS": "6",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_ynpb0zzw"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

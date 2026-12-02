@@ -1,0 +1,128 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796209233.007400  171989 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796209233.979727  171989 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796209233.981138  171989 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796209233.989712  171989 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796209234.811019  171989 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu mode trainer attn splash
+I0000 00:00:1796209235.025768  172173 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796209235.025792  172173 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+/content/jvt/bench/train_torch.py:106: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// AdamW is experimental and subject to change: AdamW is experimental and may change or be removed without notice.
+  topt = torch.tpu.optimizers.AdamW(lr=CFG["lr"], weight_decay=CFG["wd"], beta1=CFG["b1"],
+/content/jvt/bench/train_torch.py:109: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// SingleTraceTrainer is experimental and subject to change: SingleTraceTrainer is experimental and may change or be removed without notice.
+  trainer = torch.tpu.optimizers.SingleTraceTrainer(
+/content/jvt/bench/train_torch.py:113: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// make_compiled_train_step is experimental and subject to change: make_compiled_train_step() is experimental and may change or be removed without notice.
+  train_step = trainer.make_compiled_train_step(example_inputs=example)
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+/content/jvt/bench/train_torch.py:65: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// splash_sdpa is experimental and subject to change: splash_sdpa is experimental and subject to change.
+  a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
+Traceback (most recent call last):
+  File "/content/jvt/bench/train_torch.py", line 206, in <module>
+    main()
+    ~~~~^^
+  File "/content/jvt/bench/train_torch.py", line 113, in main
+    train_step = trainer.make_compiled_train_step(example_inputs=example)
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/utils/annotations.py", line 282, in wrapper
+    return fn_to_wrap(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/optimizers/single_trace_trainer.py", line 669, in make_compiled_train_step
+    unified_graph = make_fx(
+    ...<2 lines>...
+        tracing_mode="fake",
+    )(*flat_inputs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/experimental/proxy_tensor.py", line 3551, in wrapped
+    return make_fx_tracer.trace(f, *args)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/experimental/proxy_tensor.py", line 3427, in trace
+    return self._trace_inner(f, *args)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/experimental/proxy_tensor.py", line 3377, in _trace_inner
+    t = dispatch_trace(
+        wrap_key(func, args, self.fx_tracer, self.pre_dispatch),
+        tracer=self.fx_tracer,
+        concrete_args=tuple(phs),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1552, in _fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/experimental/proxy_tensor.py", line 1921, in dispatch_trace
+    graph = tracer.trace(root, concrete_args)  # type: ignore[arg-type]
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/_symbolic_trace.py", line 943, in trace
+    (self.create_arg(fn(*args)),),
+                     ~~^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/experimental/proxy_tensor.py", line 2010, in wrapped
+    out = f(*tensors)  # type:ignore[call-arg]
+  File "<string>", line 1, in <lambda>
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/optimizers/single_trace_trainer.py", line 631, in flattened_stateless_train_step
+    grads, (loss, updated_bufs) = func.grad_and_value(
+                                  ~~~~~~~~~~~~~~~~~~~~
+        bound_loss, has_aux=True, argnums=0
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    )(diff_target, bufs)
+    ~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/apis.py", line 503, in wrapper
+    return eager_transforms.grad_and_value_impl(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        func, argnums, has_aux, args, kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/vmap.py", line 56, in fn
+    return f(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/eager_transforms.py", line 1492, in grad_and_value_impl
+    output = func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/optimizers/single_trace_trainer.py", line 616, in bound_loss
+    return _compute_loss(
+        self._model,
+    ...<5 lines>...
+        compute_loss_fn=self._compute_loss_fn,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/optimizers/single_trace_trainer.py", line 115, in _compute_loss
+    out = func.functional_call(model, (p_orig, b_orig), args, kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_functorch/functional_call.py", line 154, in functional_call
+    return nn.utils.stateless._functional_call(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        module,
+        ^^^^^^^
+    ...<4 lines>...
+        strict=strict,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/utils/stateless.py", line 279, in _functional_call
+    return module(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/_symbolic_trace.py", line 917, in module_call_wrapper
+    return self.call_module(mod, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/experimental/proxy_tensor.py", line 1674, in call_module
+    return forward(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/fx/_symbolic_trace.py", line 910, in forward
+    return _orig_module_call(mod, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/jvt/bench/train_torch.py", line 65, in forward
+    a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/utils/annotations.py", line 282, in wrapper
+    return fn_to_wrap(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch_tpu/_internal/ops/splash_attention.py", line 734, in splash_sdpa
+    result = _SplashAttentionFn.apply(
+        q, k, v, segment_ids, torch_fwd_fn, torch_bwd_fn
+    )
+RuntimeError: In order to use an autograd.Function with functorch transforms (vmap, grad, jvp, jacrev, ...), it must override the setup_context staticmethod. For more details, please see https://pytorch.org/docs/main/notes/extending.func.html
+I0000 00:00:1796209237.292351  171989 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796209237.292386  171989 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=120
+num_cache_hits=104 {86.6%}
+num_compilations=16
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

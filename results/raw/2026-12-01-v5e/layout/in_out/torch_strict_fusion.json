@@ -52,7 +52,7 @@
   "env": {
    "MODE": "strict",
    "WEIGHT_LAYOUT": "in_out",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_ktb0ho4q"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

@@ -37,7 +37,7 @@
   "time": "2026-12-01T13:06:54",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_ki_od3x9"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

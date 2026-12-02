@@ -24,7 +24,7 @@
   "time": "2026-12-01T12:55:13",
   "env": {
    "MODE": "trainer",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_23sh0htq"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": true
  },

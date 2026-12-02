@@ -1,0 +1,96 @@
+{
+ "jaxpr_primitives": 31,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "jit_first_ms": 2151.325803999498,
+ "jit_ms": 0.4812400002265349,
+ "jit_ms_pipe": 0.2519704999940586,
+ "eager_ms": 2.9828300002918695,
+ "eager_ms_pipe": 2.601987799971539,
+ "trace_jit": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.24148036520000024,
+  "step_span_ms": 0.24148036520000024,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.2807344949999997,
+  "top_modules": [
+   [
+    "jit_mlp_block",
+    1.0,
+    0.2415
+   ]
+  ]
+ },
+ "trace_eager": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 26.0,
+  "unique_modules": 9,
+  "device_ms_per_step": 1.7585108371999993,
+  "step_span_ms": 3.1728570837999985,
+  "busy_pct": 55.42357536929789,
+  "gaps_in_step_ms": 1.414346246599999,
+  "gap_between_ms": 0.30845802225000124,
+  "top_modules": [
+   [
+    "jit_multiply",
+    8.0,
+    0.6833
+   ],
+   [
+    "jit_add",
+    6.0,
+    0.3379
+   ],
+   [
+    "jit_matmul",
+    2.0,
+    0.2238
+   ],
+   [
+    "jit_convert_element_type",
+    4.0,
+    0.196
+   ],
+   [
+    "jit_true_divide",
+    1.0,
+    0.1503
+   ],
+   [
+    "jit_exp",
+    1.0,
+    0.1029
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:42:58",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "ACT": "gelu_sigmoid",
+   "WEIGHT_LAYOUT": "out_in",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "eager_style": "plain"
+ }
+}

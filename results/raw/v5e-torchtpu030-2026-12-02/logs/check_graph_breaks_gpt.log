@@ -1,0 +1,234 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796208203.886540  151424 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796208204.903592  151424 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796208204.905083  151424 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796208204.914190  151424 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796208205.657339  151424 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu mode compile attn sdpa
+I0000 00:00:1796208205.877479  151604 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796208205.877504  151604 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] Graph break in user code at /content/jvt/bench/train_torch.py:127
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] Graph Break Reason: Encountered graph break when attempting to trace CALL_KW: a function call with keyword arguments, e.g. f(x=True):
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] 
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] Attempted to inline function marked as skipped
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   Explanation: Dynamo developers have intentionally marked that the function `Optimizer.zero_grad` should not be traced.
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   Hint: Avoid calling the function `Optimizer.zero_grad`.
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   Hint: Apply `@torch._dynamo.dont_skip_tracing` to the function `Optimizer.zero_grad` to force tracing into the function. More graph breaks may occur as a result of attempting to trace into the function.
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   Hint: Please file an issue to PyTorch.
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] 
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   Developer debug context: qualname: Optimizer.zero_grad, name: inner, filename: `/usr/local/lib/python3.13/dist-packages/torch/_compile.py`, skip reason: file matches MOD_SKIPLIST (/usr/local/lib/python3.13/dist-packages/torch/_compile)
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] 
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]  For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0008.html
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] 
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] User code traceback:
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 206, in <module>
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]     main()
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]     ~~~~^^
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 167, in main
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]     step(0)
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]     ~~~~^^^
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 162, in step
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]     loss = train_step(get(i))
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]            ~~~~~~~~~~^^^^^^^^
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 127, in eager_step
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]     opt.zero_grad(set_to_none=True)
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks]     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+V1202 10:43:26.382000 151424 torch/_dynamo/symbolic_convert.py:5577] [0/0] [__graph_breaks] 
+W1202 10:43:27.056000 151424 torch/_logging/_internal.py:1407] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] Graph break in user code at /usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py:78
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] Graph Break Reason: Encountered graph break when attempting to trace CALL: a function call, e.g. f(x, y):
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] 
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] Call to `torch._dynamo.graph_break()`
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   Explanation: User-inserted graph break. Message: None
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   Hint: Remove the `torch._dynamo.graph_break()` call.
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] 
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   Developer debug context: Called `torch._dynamo.graph_break()` with args `[]`, kwargs `{}`
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] 
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]  For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0025.html
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] 
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] User code traceback:
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 206, in <module>
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     main()
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     ~~~~^^
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 167, in main
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     step(0)
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     ~~~~^^^
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 162, in step
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     loss = train_step(get(i))
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]            ~~~~~~~~~~^^^^^^^^
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 130, in eager_step
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     opt.step()
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     ~~~~~~~~^^
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   File "/usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py", line 567, in wrapper
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     out = func(*args, **kwargs)
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]           ~~~~^^^^^^^^^^^^^^^^^
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]   File "/usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py", line 78, in _use_grad
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     torch._dynamo.graph_break()
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks]     ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+V1202 10:43:27.065000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0] [__graph_breaks] 
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] Graph break in user code at /content/jvt/bench/train_torch.py:129
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] Graph Break Reason: Encountered graph break when attempting to trace CALL: a function call, e.g. f(x, y):
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] 
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] autograd.grad consumed returned tensor's grad_fn
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   Explanation: torch.autograd.grad() consumes grad_fns that are needed by tensors returned from this compiled function. This would cause 'backward through graph a second time' errors.
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]       The following returned tensors have consumed grad_fns: loss
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   Hint: Detach the problematic tensor(s) before returning: e.g. `loss.detach()`
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   Hint: If you need to backward through the returned tensor, use retain_graph=True in autograd.grad().
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] 
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   Developer debug context: Leaked output tensors: loss
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] 
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]  For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb4927.html
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] 
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] User code traceback:
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 206, in <module>
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]     main()
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]     ~~~~^^
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 167, in main
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]     step(0)
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]     ~~~~^^^
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 162, in step
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]     loss = train_step(get(i))
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]            ~~~~~~~~~~^^^^^^^^
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]   File "/content/jvt/bench/train_torch.py", line 129, in eager_step
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]     loss.backward()
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks]     ~~~~~~~~~~~~~^^
+V1202 10:43:27.928000 151424 torch/_dynamo/symbolic_convert.py:5577] [1/0_2] [__graph_breaks] 
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks] Graph break (user stack suppressed due to duplicate graph break) in user code at /usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py:78
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks] Graph Break Reason: Encountered graph break when attempting to trace CALL: a function call, e.g. f(x, y):
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks] 
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks] Call to `torch._dynamo.graph_break()`
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks]   Explanation: User-inserted graph break. Message: None
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks]   Hint: Remove the `torch._dynamo.graph_break()` call.
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks] 
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks]   Developer debug context: Called `torch._dynamo.graph_break()` with args `[]`, kwargs `{}`
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks] 
+V1202 10:43:35.928000 151424 torch/_dynamo/symbolic_convert.py:5584] [2/0] [__graph_breaks]  For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0025.html
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks] Graph break (user stack suppressed due to duplicate graph break) in user code at /usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py:78
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks] Graph Break Reason: Encountered graph break when attempting to trace CALL_FUNCTION_EX: a variadic function call, e.g. f(*args):
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks] 
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks] Call to `torch._dynamo.graph_break()`
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks]   Explanation: User-inserted graph break. Message: None
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks]   Hint: Remove the `torch._dynamo.graph_break()` call.
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks] 
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks]   Developer debug context: Called `torch._dynamo.graph_break()` with args `[]`, kwargs `{}`
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks] 
+V1202 10:43:35.960000 151424 torch/_dynamo/symbolic_convert.py:5584] [3/0] [__graph_breaks]  For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb0025.html
+USDT:2026-12-02 10:43:40 151424:151424 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796208220.187696  151424 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796208220.187774  151424 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796208220.195788  151424 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796208220.440513  151424 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796208220.711976  151424 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796208220.712009  151424 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796208220.721691  151424 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_10_43_40/<host>.xplane.pb
+I0000 00:00:1796208220.721709  151424 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 10:43:40 151424:151424 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 10:43:40.626175523 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/checks/graph_breaks/train_torch_compile.json {
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:43:41",
+  "env": {
+   "STEPS": "8",
+   "TORCH_LOGS": "graph_breaks",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "151424"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "val_loss": 3.3651013493537905,
+ "first_step_ms": 13481.759862000217,
+ "step_ms": 47.66679180011124,
+ "dispatch_ms_per_step": 38.98315860005823,
+ "tokens_per_s": 343719.3773960211,
+ "tflops": 24.429439535414303,
+ "mfu": 0.12400730728636702,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "True",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 6.0,
+  "unique_modules": 6,
+  "device_ms_per_step": 45.9792720703125,
+  "step_span_ms": 46.0379142578125,
+  "busy_pct": 99.87262197159583,
+  "gaps_in_step_ms": 0.0586421875,
+  "gap_between_ms": 2.242026611328125,
+  "top_modules": [
+   [
+    "train_torch_L49_split1_bwd",
+    1.0,
+    17.9085
+   ],
+   [
+    "tt_jit_ones_like",
+    1.0,
+    16.5066
+   ],
+   [
+    "train_torch_L49_split0_fwd",
+    1.0,
+    7.2803
+   ],
+   [
+    "tt_jit_execute_as_strided",
+    1.0,
+    4.0113
+   ],
+   [
+    "adam_L648_split2_fwd",
+    1.0,
+    0.272
+   ],
+   [
+    "train_torch_L131_split3_fwd",
+    1.0,
+    0.0006
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/checks/graph_breaks/trace_train_torch_compile",
+ "first_call_ms": 13481.759862000217,
+ "loss@0,100,500,last": [
+  4.905496597290039,
+  3.4609415531158447
+ ]
+}
+I0000 00:00:1796208222.962992  151424 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796208222.963029  151424 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=3431
+num_cache_hits=3384 {98.6%}
+num_compilations=47
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

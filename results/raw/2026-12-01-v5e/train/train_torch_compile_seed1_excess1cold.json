@@ -26,7 +26,7 @@
    "MODE": "compile",
    "RUN_TAG": "_seed1_excess1cold",
    "ALLOW_EXCESS_PRECISION": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_zj41jc10"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

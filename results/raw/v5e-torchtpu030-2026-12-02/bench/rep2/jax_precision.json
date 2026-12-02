@@ -1,0 +1,39 @@
+{
+ "default": {
+  "ms": 0.9469304998219741,
+  "ms_pipe": 0.7370779499979108,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.4624250002034387,
+  "ms_pipe": 2.1873373500056914,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.708934999825942,
+  "ms_pipe": 4.4592627499923765,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:58:23",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

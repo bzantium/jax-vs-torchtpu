@@ -27,7 +27,7 @@
    "DATA_SEED": "11",
    "MODE": "trainer",
    "RUN_TAG": "_seed11_manualattn",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_iviqov7j"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

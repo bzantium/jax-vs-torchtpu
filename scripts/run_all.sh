@@ -6,6 +6,7 @@
 # Profiler traces and XLA dumps land next to them and are git-ignored (large).
 set -u
 cd "$(dirname "$0")/.."
+source scripts/env_tpu.sh
 RUN=${1:-$(date +%Y-%m-%d)-v5e}
 RAW=$PWD/results/raw/$RUN
 L=$RAW/logs
@@ -76,6 +77,7 @@ for m in compile fuse strict; do
   BENCH_OUT=$T RUN_TAG=_seed1 MODE=$m python train_torch.py > $L/train_${m}.log 2>&1
 done
 BENCH_OUT=$T RUN_TAG=_seed1_manualattn MODE=compile ATTN=manual python train_torch.py > $L/train_compile_manualattn.log 2>&1
+BENCH_OUT=$T RUN_TAG=_seed1_manualattn MODE=trainer ATTN=manual python train_torch.py > $L/train_trainer_manualattn.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_O2 MODE=strict EAGER_OPT_LEVEL=O2 python train_torch.py > $L/train_strict_O2.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_devbatch DEVICE_BATCHES=1 python train_jax.py > $L/train_jax_devbatch.log 2>&1
 BENCH_OUT=$T RUN_TAG=_seed1_devbatch DEVICE_BATCHES=1 MODE=trainer python train_torch.py > $L/train_trainer_devbatch.log 2>&1

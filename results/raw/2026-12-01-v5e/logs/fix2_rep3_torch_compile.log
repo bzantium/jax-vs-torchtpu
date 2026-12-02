@@ -83,7 +83,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep3/torch_compile_matmul.js
   "time": "2026-12-01T12:44:46",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_wvxdy5kr"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
@@ -112,7 +112,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep3/torch_compile_precision
   "time": "2026-12-01T12:44:58",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_wvxdy5kr"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

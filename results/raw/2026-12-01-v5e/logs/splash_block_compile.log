@@ -180,7 +180,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_block.json
   "env": {
    "ATTN": "splash",
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_6xkibued",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
    "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
   }
  }

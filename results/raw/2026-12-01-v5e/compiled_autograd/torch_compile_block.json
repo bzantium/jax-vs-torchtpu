@@ -38,7 +38,7 @@
   "env": {
    "COMPILED_AUTOGRAD": "1",
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_yv_xp1u_"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

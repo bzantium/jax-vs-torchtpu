@@ -53,7 +53,7 @@
   "env": {
    "MODE": "strict",
    "LIBTPU_INIT_ARGS": "--xla_tpu_use_enhanced_launch_barrier=true",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_fj9qj2et"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

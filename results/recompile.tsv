@@ -1,6 +1,6 @@
 framework	shapes	first_pass_ms	second_pass_ms
-JAX jit	24	11439	5.48
-torch strict	24	5829	25.16
-torch fuse	24	10916	13.1
-torch.compile	24	7904	17.12
-torch.compile, recompile_limit 64	24	13938	10.97
+JAX jit	24	11544	4.92
+torch strict	24	4995	29.0
+torch fuse	24	11002	14.03
+torch.compile	24	7349	20.13
+torch.compile, recompile_limit 64	24	14358	10.46

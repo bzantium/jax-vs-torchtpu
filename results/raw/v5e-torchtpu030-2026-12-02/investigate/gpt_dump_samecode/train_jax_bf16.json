@@ -1,0 +1,90 @@
+{
+ "cfg": {
+  "vocab": 128,
+  "seq": 256,
+  "batch": 64,
+  "d": 384,
+  "layers": 6,
+  "heads": 6,
+  "steps": 8,
+  "log_every": 50,
+  "dtype": "bf16",
+  "lr": 0.001,
+  "wd": 0.1,
+  "b1": 0.9,
+  "b2": 0.95,
+  "eps": 1e-08,
+  "eval_batches": 20,
+  "seed": 0,
+  "data_seed": 1
+ },
+ "_meta": {
+  "git_sha": "093f91b",
+  "python": "3.13.18",
+  "time": "2026-12-02T14:26:54",
+  "env": {
+   "ATTN": "bf16",
+   "STEPS": "8",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "RUN_TAG": "_bf16",
+   "XLA_FLAGS": "--xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_samecode/gpt_jax_bf16 --xla_dump_hlo_as_text",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "losses": [
+  4.905507564544678,
+  3.959540367126465,
+  4.281431198120117,
+  3.6952900886535645,
+  3.495159149169922,
+  3.4179434776306152,
+  3.3793210983276367,
+  3.4494452476501465
+ ],
+ "val_loss": 3.3652368903160097,
+ "first_step_ms": 6616.310221999811,
+ "step_ms": 10.358963199996651,
+ "dispatch_ms_per_step": 0.4612779998751648,
+ "tokens_per_s": 1581625.466147548,
+ "tflops": 112.41211940287387,
+ "mfu": 0.5706198954460603,
+ "attn": "bf16",
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/investigate/gpt_dump_samecode/trace_train_jax_bf16",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 10.159744632400002,
+  "step_span_ms": 10.4245769712,
+  "busy_pct": 97.45953874644842,
+  "gaps_in_step_ms": 0.2648323387999986,
+  "gap_between_ms": 0.5951280642499996,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    10.1588
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ }
+}

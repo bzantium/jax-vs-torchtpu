@@ -29,7 +29,7 @@
    "MODE": "fuse",
    "WEIGHT_LAYOUT": "out_in",
    "TORCH_TPU_DEFER_AND_FUSE": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_rb2en5uu"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

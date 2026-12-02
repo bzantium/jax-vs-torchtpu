@@ -22,7 +22,7 @@ I0000 00:00:1796128785.955588  154518 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796128785.959772  154518 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796128785.989462  154518 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796128785.989478  154518 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796128785.989817  154518 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_39_45/c632dda23c9a.xplane.pb
+I0000 00:00:1796128785.989817  154518 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_39_45/<host>.xplane.pb
 I0000 00:00:1796128785.989825  154518 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 12:39:45 154518:154518 SyncActivityProfilerHandler.cpp:46] profiler_stop
 [W1201 12:39:45.981133486 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
@@ -33,7 +33,7 @@ I0000 00:00:1796128786.894538  154518 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796128786.896523  154518 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796128786.924847  154518 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796128786.924864  154518 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796128786.925148  154518 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_39_46/c632dda23c9a.xplane.pb
+I0000 00:00:1796128786.925148  154518 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_39_46/<host>.xplane.pb
 I0000 00:00:1796128786.925155  154518 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 12:39:46 154518:154518 SyncActivityProfilerHandler.cpp:46] profiler_stop
 saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_chain.json
@@ -100,7 +100,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_chain.json
   "time": "2026-12-01T12:39:46",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_2simi3ev"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
@@ -173,7 +173,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_matmul.json
   "time": "2026-12-01T12:39:56",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_2simi3ev"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
@@ -202,7 +202,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_precision.json
   "time": "2026-12-01T12:40:07",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_2simi3ev"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
@@ -214,7 +214,7 @@ I0000 00:00:1796128812.262409  154518 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796128812.266181  154518 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796128812.292722  154518 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796128812.292737  154518 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796128812.293092  154518 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_40_12/c632dda23c9a.xplane.pb
+I0000 00:00:1796128812.293092  154518 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_40_12/<host>.xplane.pb
 I0000 00:00:1796128812.293098  154518 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 12:40:12 154518:154518 SyncActivityProfilerHandler.cpp:46] profiler_stop
 saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_fusion.json
@@ -246,7 +246,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_fusion.json
   "time": "2026-12-01T12:40:12",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_2simi3ev"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
@@ -268,7 +268,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_compile_recompile.json
   "time": "2026-12-01T12:40:20",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_2simi3ev"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

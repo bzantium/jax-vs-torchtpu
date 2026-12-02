@@ -40,7 +40,7 @@ I0000 00:00:1796126926.283778  118082 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796126926.520257  118082 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796126926.795932  118082 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796126926.795979  118082 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796126926.813895  118082 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_08_46/c632dda23c9a.xplane.pb
+I0000 00:00:1796126926.813895  118082 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_12_08_46/<host>.xplane.pb
 I0000 00:00:1796126926.813915  118082 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 12:08:46 118082:118082 SyncActivityProfilerHandler.cpp:46] profiler_stop
 [W1201 12:08:46.910667047 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: Wait for donation holds This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())

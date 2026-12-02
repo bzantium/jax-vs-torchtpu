@@ -1,9 +1,9 @@
 framework	allow_excess_precision	chain_tensor_large_ms_pipe	chain_device_ms	mlp_fwd_ms_pipe	mlp_fwd_device_ms	block_step_ms_pipe	block_device_ms
-JAX jit	default	0.375	0.364	0.209	0.202	2.069	2.039
-JAX jit	excess off	0.724	0.711	0.233	0.224	2.131	2.105
-torch strict	default	13.457	13.183	0.622	0.465	5.83	5.427
-torch strict	excess on	13.456	13.181	0.734	0.464	5.606	5.421
-torch fuse	default	10.136	10.033	0.345	0.306	3.497	3.264
-torch fuse	excess on	10.118	9.99	0.342	0.305	3.514	3.262
-torch.compile	default	0.732	0.71	0.299	0.282	3.19	3.108
-torch.compile	excess on	0.384	0.364	0.3	0.281	3.183	3.102
+JAX jit	default	0.375	0.363	0.209	0.201	2.076	2.049
+JAX jit	excess off	0.722	0.71	0.234	0.224	2.151	2.113
+torch strict	default	13.493	13.226	0.715	0.471	5.61	5.444
+torch strict	excess on	13.501	13.225	0.877	0.472	5.619	5.447
+torch fuse	default	10.038	9.936	0.276	0.242	3.094	3.147
+torch fuse	excess on	10.15	10.037	0.275	0.241	3.067	3.145
+torch.compile	default	0.733	0.71	0.209	0.192	3.315	3.228
+torch.compile	excess on	0.381	0.363	0.209	0.191	3.314	3.23

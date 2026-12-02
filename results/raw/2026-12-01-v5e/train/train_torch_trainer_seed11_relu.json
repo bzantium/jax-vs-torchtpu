@@ -27,7 +27,7 @@
    "ACT": "relu",
    "MODE": "trainer",
    "RUN_TAG": "_seed11_relu",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_xgnex5_b"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

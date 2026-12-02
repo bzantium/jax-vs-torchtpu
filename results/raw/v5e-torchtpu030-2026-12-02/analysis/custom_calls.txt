@@ -1,0 +1,14 @@
+## gpt_trainer module_0048.proxy_tensor_L5_split0_fwd.cl_1030535615.after_optimizations.txt
+      1 custom_call_target="AssumeGatherIndicesInBound"
+     71 custom_call_target="ConcatBitcast"
+      1 custom_call_target="GatherScatterIndicesBitpacked"
+      6 custom_call_target="tpu_custom_call"
+## gpt_trainer_s1024 module_0048.proxy_tensor_L5_split0_fwd.cl_1030535615.after_optimizations.txt
+      1 custom_call_target="AssumeGatherIndicesInBound"
+    146 custom_call_target="ConcatBitcast"
+      1 custom_call_target="GatherScatterIndicesBitpacked"
+      6 custom_call_target="tpu_custom_call"
+## gpt_compile_sdpa module_0107.train_torch_L49_split1_bwd.cl_1030535615.after_optimizations.txt
+     71 custom_call_target="ConcatBitcast"
+      1 custom_call_target="X64SplitHigh"
+      1 custom_call_target="X64SplitLow"

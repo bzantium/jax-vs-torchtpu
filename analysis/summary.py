@@ -33,9 +33,19 @@ def tr(t, key, nd=3):
     return round(v, nd) if isinstance(v, (int, float)) else ""
 
 
+WROTE = []
+
+
 def write(name, header, rows):
+    """Write results/<name>; an empty table never replaces a non-empty one (a run without that
+    stage leaves the committed TSV alone)."""
     os.makedirs(RES, exist_ok=True)
-    with open(os.path.join(RES, name), "w", newline="") as f:
+    path = os.path.join(RES, name)
+    if not rows and os.path.exists(path) and sum(1 for _ in open(path)) > 1:
+        print(f"kept {name}: no rows in this run")
+        return rows
+    WROTE.append(f"{name} ({len(rows)} rows)")
+    with open(path, "w", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(header)
         w.writerows(rows)
@@ -256,7 +266,8 @@ def losses(raw):
         d = load(f)
         if d and "losses" in d:
             out[os.path.basename(f)[len("train_"):-5]] = [round(x, 4) for x in d["losses"]]
-    json.dump(out, open(os.path.join(RES, "train_losses.json"), "w"))
+    if out:
+        json.dump(out, open(os.path.join(RES, "train_losses.json"), "w"))
 
 
 # ------------------------------------------------------------------------ allow_excess_precision
@@ -288,7 +299,7 @@ def parity(raw):
     d = load(os.path.join(raw, "parity", "parity_summary.json")) or {}
     rows = []
     for m, r in d.items():
-        if not isinstance(r, dict):
+        if not isinstance(r, dict) or m.startswith("_"):
             continue
         g, a, ta = r.get("grad") or {}, r.get("adamw") or {}, r.get("tpu_adamw") or {}
         rows.append([label("torch", m), f"{r['loss_abs_diff']:.2e}", f"{g.get('rel_max', float('nan')):.2e}",
@@ -334,9 +345,20 @@ def env(raw):
             continue
         e = m.get("env", {})
         keep = {k: v for k, v in e.items() if k not in ("RUN_TAG", "TORCHINDUCTOR_CACHE_DIR")}
+        v = m.get("versions") or {}
+        h = m.get("host") or {}
         rows.append([os.path.relpath(f, raw), m.get("git_sha", ""), m.get("time", ""), m.get("python", ""),
+                     " ".join(f"{k}={x}" for k, x in v.items() if x),
+                     f"{h.get('cpu', '')} x{h.get('cores', '')}" if h else "",
                      " ".join(f"{k}={v}" for k, v in sorted(keep.items()))])
-    return write("env.tsv", ["file", "git_sha", "time", "python", "env"], rows)
+    # a partial run keeps the rows of the stages it didn't run (their tables were kept too)
+    path = os.path.join(RES, "env.tsv")
+    if os.path.exists(path):
+        mine = {r[0].split("/", 1)[0] for r in rows}
+        old = list(csv.reader(open(path), delimiter="\t"))[1:]
+        rows += [r for r in old if r and r[0].split("/", 1)[0] not in mine]
+        rows.sort(key=lambda r: r[0])
+    return write("env.tsv", ["file", "git_sha", "time", "python", "versions", "host", "env"], rows)
 
 
 # ------------------------------------------------------------------------ docs/results.md
@@ -392,7 +414,10 @@ def refresh_docs():
 
 
 if __name__ == "__main__":
-    raw = sys.argv[1]
+    raw = sys.argv[1] if len(sys.argv) > 1 else ""
+    if not any(os.path.isdir(os.path.join(raw, d)) for d in ("bench", "train", "mlp")):
+        sys.exit(f"{raw!r} is not a run directory (no bench/, train/ or mlp/ in it): "
+                 "pass results/raw/<run>")
     micro(raw); mlp(raw); train(raw); train(raw, "train_scale", "train_scale.tsv"); mlp(raw, "mlp_relu", "mlp_relu.tsv"); losses(raw); parity(raw); probes(raw); excess(raw); env(raw)
     refresh_docs()
-    print("wrote", sorted(os.listdir(RES)))
+    print("wrote", ", ".join(WROTE))

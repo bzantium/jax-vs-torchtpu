@@ -1,0 +1,100 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] eager plain
+== fusion
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/investigate/dump_jax/jax_fusion.json
+{
+ "jaxpr_primitives": 26,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "jit_first_ms": 1360.780942999554,
+ "jit_ms": 0.3841150000880589,
+ "jit_ms_pipe": 0.2086689999941882,
+ "eager_ms": 1.8917649999821151,
+ "eager_ms_pipe": 1.8182077999881585,
+ "trace_jit": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.201352809,
+  "step_span_ms": 0.201352809,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.29287751274999985,
+  "top_modules": [
+   [
+    "jit_mlp_block",
+    1.0,
+    0.2014
+   ]
+  ]
+ },
+ "trace_eager": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 21.0,
+  "unique_modules": 8,
+  "device_ms_per_step": 0.8997309089999993,
+  "step_span_ms": 2.344305441999999,
+  "busy_pct": 38.37942329871534,
+  "gaps_in_step_ms": 1.4445745330000002,
+  "gap_between_ms": 0.2636314965000001,
+  "top_modules": [
+   [
+    "jit_multiply",
+    7.0,
+    0.3085
+   ],
+   [
+    "jit_matmul",
+    2.0,
+    0.2236
+   ],
+   [
+    "jit_add",
+    6.0,
+    0.2128
+   ],
+   [
+    "jit_tanh",
+    1.0,
+    0.0518
+   ],
+   [
+    "jit_integer_pow",
+    1.0,
+    0.0513
+   ],
+   [
+    "jit_convert_element_type",
+    2.0,
+    0.0389
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:36:52",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "XLA_FLAGS": "--xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_investigate/mlp_jax --xla_dump_hlo_as_text",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "eager_style": "plain"
+ }
+}

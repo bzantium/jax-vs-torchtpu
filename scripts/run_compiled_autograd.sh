@@ -4,6 +4,7 @@
 #   GIT_SHA=... bash scripts/run_compiled_autograd.sh RUN_NAME
 set -u
 cd "$(dirname "$0")/.."
+source scripts/env_tpu.sh
 RAW=$PWD/results/raw/${1:?run name}; L=$RAW/logs; T=$RAW/train
 mkdir -p $L $T
 export GIT_SHA=${GIT_SHA:-unknown}

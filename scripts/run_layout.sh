@@ -7,6 +7,7 @@
 #   GIT_SHA=... bash scripts/run_layout.sh RUN_NAME
 set -u
 cd "$(dirname "$0")/.."
+source scripts/env_tpu.sh
 RAW=$PWD/results/raw/${1:?run name}; L=$RAW/logs; O=$RAW/layout; D=$RAW/dumps_layout
 mkdir -p $L $O $D
 export GIT_SHA=${GIT_SHA:-unknown}

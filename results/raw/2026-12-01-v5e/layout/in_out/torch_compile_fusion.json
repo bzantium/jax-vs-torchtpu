@@ -27,7 +27,7 @@
   "env": {
    "MODE": "compile",
    "WEIGHT_LAYOUT": "in_out",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_dpa58u9e"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

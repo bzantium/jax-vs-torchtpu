@@ -1,0 +1,7 @@
+issue	holds	evidence	check
+7277	yes	mlp_fuse: tanh 0, exp 2, divide 2; mlp_strict: tanh 0, exp 1, divide 1; mlp_fuse_excess0: tanh 0, exp 2, divide 2; mlp_fuse_excess1: tanh 0, exp 2, divide 2; mlp_strict_excess0: tanh 0, exp 1, divide 1; mlp_strict_excess1: tanh 0, exp 1, divide 1	all optimized modules of the MLP forward dump
+7278	yes	exit 1: RuntimeError: In order to use an autograd.Function with functorch transforms (vmap, grad, jvp, jacrev, ...), it must override the setup_context staticmethod. For more details, please see https://pytor	ATTN=splash MODE=trainer, 8 GPT steps
+7279	no	instructions with a cudnn op_name: 0; copies 247, tied to attention 72	3 largest optimized modules of the torch.compile GPT step
+7280	yes	cold off 0.727 ms, cold on 0.381 ms, warm on (cold-off cache) 0.732 ms	torch.compile chain tensor/large, ms per queued call
+sgd_in_trainer	yes	exit 1: AssertionError: aot_autograd expected to have an entirely functional graph, but found %_fused_sgd_ : [num_users=0] = call_function[target=torch.ops.aten._fused_sgd_.default](args = ([%arg0_1, %arg1_1,	torch.tpu.optimizers.Sgd in SingleTraceTrainer
+trainer_exit_139	no	exit 0	exit code after a normal SingleTraceTrainer run

@@ -28,7 +28,7 @@
    "MODE": "compile",
    "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=../results/raw/2026-12-01-v5e/dumps_layout/torch_compile_out_in",
    "WEIGHT_LAYOUT": "out_in",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_z42etuyv"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

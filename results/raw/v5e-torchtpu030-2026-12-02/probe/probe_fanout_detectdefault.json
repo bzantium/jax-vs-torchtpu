@@ -1,0 +1,180 @@
+{
+ "p_diamond_one_output": {
+  "ms": 0.7593700001962134,
+  "modules": 1,
+  "device_ms": 0.3639,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "r_kept_and_consumed": {
+  "ms": 0.8542100003978703,
+  "modules": 1,
+  "device_ms": 0.3575,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "t_two_branches_summed": {
+  "ms": 0.8044699998208671,
+  "modules": 1,
+  "device_ms": 0.362,
+  "sequence": [
+   "add"
+  ]
+ },
+ "a_nograd": {
+  "ms": 0.9209199997712858,
+  "modules": 1,
+  "device_ms": 0.5278,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "b_grad_fwd_only": {
+  "ms": 1.111140000375599,
+  "modules": 1,
+  "device_ms": 0.5362,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "c_nograd_keep_intermediates": {
+  "ms": 1.067560000137746,
+  "modules": 1,
+  "device_ms": 0.5339,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "d_fwd_bwd": {
+  "ms": 2.3028900000099384,
+  "modules": 7,
+  "device_ms": 1.5123,
+  "sequence": [
+   "mm",
+   "gelu",
+   "to_copy",
+   "mean",
+   "to_copy",
+   "mm",
+   "mm"
+  ]
+ },
+ "e_saved_hooks": {
+  "ms": 1.078360000065004,
+  "modules": 1,
+  "device_ms": 0.5362,
+  "sequence": [
+   "mean"
+  ]
+ },
+ "h_manual_grad_main_thread": {
+  "ms": 2.1683800000573683,
+  "modules": 7,
+  "device_ms": 1.3799000000000001,
+  "sequence": [
+   "mm",
+   "gelu",
+   "mm",
+   "mean",
+   "to_copy",
+   "mm",
+   "mm"
+  ]
+ },
+ "k_fanout_elementwise": {
+  "ms": 0.832158999855892,
+  "modules": 3,
+  "device_ms": 0.4866,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "l_fanout_matmul": {
+  "ms": 1.2167199997747957,
+  "modules": 3,
+  "device_ms": 0.8422999999999999,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "m_two_outputs_no_fanout": {
+  "ms": 0.8840199998303433,
+  "modules": 1,
+  "device_ms": 0.3805,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "n_input_used_twice": {
+  "ms": 0.6992600001467508,
+  "modules": 1,
+  "device_ms": 0.1808,
+  "sequence": [
+   "sum"
+  ]
+ },
+ "o_matmul_out_reused": {
+  "ms": 0.9536500001559034,
+  "modules": 3,
+  "device_ms": 0.6045,
+  "sequence": [
+   "mm",
+   "sum",
+   "sum"
+  ]
+ },
+ "_backward_threads": {
+  "ops_by_thread": {
+   "main": 7,
+   "other": 15
+  },
+  "ops_on_other_thread": [
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "t",
+   "mm",
+   "t",
+   "mm",
+   "detach",
+   "gelu_backward",
+   "t",
+   "mm",
+   "detach"
+  ]
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:04:02",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/torchinductor_root",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "73188"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

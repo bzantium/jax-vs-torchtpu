@@ -26,7 +26,7 @@
    "ACT": "relu",
    "MODE": "trainer",
    "MLP_TOKENS": "65536",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_3doc1grh"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
