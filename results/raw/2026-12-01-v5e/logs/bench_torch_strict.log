@@ -20,7 +20,7 @@ I0000 00:00:1796125469.833439   76891 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796125469.877892   76891 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796125469.934240   76891 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796125469.934267   76891 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796125469.936198   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_29/c632dda23c9a.xplane.pb
+I0000 00:00:1796125469.936198   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_29/<host>.xplane.pb
 I0000 00:00:1796125469.936206   76891 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:44:29 76891:76891 SyncActivityProfilerHandler.cpp:46] profiler_stop
 [W1201 11:44:29.939202471 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
@@ -31,7 +31,7 @@ I0000 00:00:1796125472.705949   76891 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796125472.750422   76891 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796125472.807477   76891 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796125472.807500   76891 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796125472.809375   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_32/c632dda23c9a.xplane.pb
+I0000 00:00:1796125472.809375   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_32/<host>.xplane.pb
 I0000 00:00:1796125472.809384   76891 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:44:32 76891:76891 SyncActivityProfilerHandler.cpp:46] profiler_stop
 saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_chain.json
@@ -220,7 +220,7 @@ I0000 00:00:1796125485.589428   76891 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796125485.595379   76891 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796125485.627724   76891 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796125485.627764   76891 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796125485.628286   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_45/c632dda23c9a.xplane.pb
+I0000 00:00:1796125485.628286   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_45/<host>.xplane.pb
 I0000 00:00:1796125485.628292   76891 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:44:45 76891:76891 SyncActivityProfilerHandler.cpp:46] profiler_stop
 saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_fusion.json
@@ -310,7 +310,7 @@ I0000 00:00:1796125493.367475   76891 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796125493.410949   76891 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796125493.474551   76891 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796125493.474588   76891 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796125493.476465   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_53/c632dda23c9a.xplane.pb
+I0000 00:00:1796125493.476465   76891 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_44_53/<host>.xplane.pb
 I0000 00:00:1796125493.476474   76891 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:44:53 76891:76891 SyncActivityProfilerHandler.cpp:46] profiler_stop
 saved /content/jvt/results/raw/2026-12-01-v5e/bench/torch_strict_block.json

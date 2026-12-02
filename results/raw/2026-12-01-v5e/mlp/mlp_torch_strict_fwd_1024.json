@@ -68,7 +68,7 @@
   "time": "2026-12-01T12:47:22",
   "env": {
    "MODE": "strict",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_fr3ir4sz"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

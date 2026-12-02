@@ -1,5 +1,5 @@
 framework_vs_jax	loss_abs_diff	grad_rel_max	grad_rel_median	worst_grad_param	torch_adamw_rel_max	tpu_adamw_rel_max
-torch.compile	0.00e+00	7.74e-06	4.23e-06	l2_g1	5.63e-07	
-torch fuse	0.00e+00	6.03e-06	3.64e-06	l2_g1	5.63e-07	
-torch strict	0.00e+00	6.03e-06	3.64e-06	l2_g1	5.63e-07	
-torch trainer	0.00e+00	6.44e-06	3.82e-06	l2_wo	5.63e-07	3.57e-07
+torch.compile	0.00e+00	6.22e-06	4.08e-06	l2_wo	5.63e-07	
+torch fuse	0.00e+00	5.77e-06	3.97e-06	l5_wo	5.63e-07	
+torch strict	0.00e+00	5.68e-06	3.54e-06	l5_wo	5.63e-07	
+torch trainer	0.00e+00	6.36e-06	4.16e-06	l2_wo	5.63e-07	3.57e-07

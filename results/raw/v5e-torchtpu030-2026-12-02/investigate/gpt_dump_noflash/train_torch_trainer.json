@@ -1,0 +1,91 @@
+{
+ "cfg": {
+  "vocab": 128,
+  "seq": 256,
+  "batch": 64,
+  "d": 384,
+  "layers": 6,
+  "heads": 6,
+  "steps": 8,
+  "log_every": 50,
+  "dtype": "bf16",
+  "lr": 0.001,
+  "wd": 0.1,
+  "b1": 0.9,
+  "b2": 0.95,
+  "eps": 1e-08,
+  "eval_batches": 20,
+  "seed": 0,
+  "data_seed": 1
+ },
+ "_meta": {
+  "git_sha": "1924c33",
+  "python": "3.13.18",
+  "time": "2026-12-02T13:51:48",
+  "env": {
+   "STEPS": "8",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "trainer",
+   "LIBTPU_INIT_ARGS": "--xla_tpu_enable_flash_attention=false",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_flashflag/gpt_trainer_noflash",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "3797"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "losses": [
+  4.9054646492004395,
+  3.9600234031677246,
+  4.289536952972412,
+  3.6951611042022705,
+  3.4960880279541016,
+  3.418368101119995,
+  3.3788599967956543,
+  3.4651095867156982
+ ],
+ "val_loss": 3.3652583956718445,
+ "first_step_ms": 14014.746777999902,
+ "step_ms": 14.3392040000208,
+ "dispatch_ms_per_step": 11.751582199985933,
+ "tokens_per_s": 1142601.7790092276,
+ "tflops": 81.2090411801318,
+ "mfu": 0.41222863543214117,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "trace_ms": 913.3302999999842,
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 12.099634765625,
+  "step_span_ms": 12.099634765625,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 2.809677001953125,
+  "top_modules": [
+   [
+    "proxy_tensor_L5_split0_fwd",
+    1.0,
+    12.0996
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/investigate/gpt_dump_noflash/trace_train_torch_trainer",
+ "first_call_ms": 13101.41647799992
+}

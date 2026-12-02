@@ -1,0 +1,1 @@
+gpt_trainer_noflash	module_0048.proxy_tensor_L5_split0_fwd	bf16=111

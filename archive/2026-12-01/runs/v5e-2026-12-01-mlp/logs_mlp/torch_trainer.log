@@ -24,7 +24,7 @@ I0000 00:00:1796122844.117682   41717 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796122844.123300   41717 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796122844.153564   41717 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796122844.153580   41717 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796122844.154076   41717 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_44/c632dda23c9a.xplane.pb
+I0000 00:00:1796122844.154076   41717 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_44/<host>.xplane.pb
 I0000 00:00:1796122844.154083   41717 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:00:44 41717:41717 SyncActivityProfilerHandler.cpp:46] profiler_stop
 [W1201 11:00:44.147216201 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
@@ -37,7 +37,7 @@ I0000 00:00:1796122851.751500   41717 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796122851.780279   41717 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796122851.809773   41717 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796122851.809791   41717 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796122851.810209   41717 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_51/c632dda23c9a.xplane.pb
+I0000 00:00:1796122851.810209   41717 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_00_51/<host>.xplane.pb
 I0000 00:00:1796122851.810214   41717 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:00:51 41717:41717 SyncActivityProfilerHandler.cpp:46] profiler_stop
 trainer train 16384 {'ms': 5.582, 'p10': 5.545, 'p90': 5.645, 'host_ms': 0.303, 'first_ms': 3155.135, 'tflops': 147.738, 'pct_peak_flops': 74.994, 'min_gbps': 69.132, 'pct_peak_bw': 8.441, 'intensity': 2137.043, 'ridge': 240.537, 'roofline_ms': 4.186, 'pct_of_roofline': 74.994}

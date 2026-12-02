@@ -2,13 +2,13 @@
 
 The cover carries no title: the title is printed next to it on the post, on cards and in link
 previews. It draws the post's one idea as a relation the title doesn't say: the same training
-step (the same math) becomes 1 XLA program in jax.jit and 438 in TorchTPU's strict eager mode.
+step (the same math) becomes 1 XLA program in jax.jit and 444 in TorchTPU's strict eager mode.
 
-  isometric    mint          four stacks of the same height (same math), cut into 1, 5, 154, 438
+  isometric    mint          four stacks of the same height (same math), cut into 1, 6, 169, 444
                              (above 40 programs one slab per 4, so the slabs stay visible)
                              (chosen: also written to cover.png, the post's cover-programs.png)
-  split        indigo | ink  one block against 438 tiles, one per program
-  hero_number  paper         438 with a small drawing: one block, then the same block in slivers
+  split        indigo | ink  one block against 444 tiles, one per program
+  hero_number  paper         444 with a small drawing: one block, then the same block in slivers
 
 Program counts come from results/train.tsv (the GPT step, bf16, batch order 1). JAX's count
 there is 2 because of a tiny input-staging module; the step itself is one program, as in the post.
@@ -44,9 +44,9 @@ def isometric():
     fig, ax, s = pk.cover_canvas("mint")
     stacks = [("jax.jit", n["JAX jit"]), ("torch.compile", n["torch.compile"]),
               ("DeferAndFuse", n["torch fuse"]), ("strict eager", n["torch strict"])]  # fmt: skip
-    w, d, H = 13, 13, 44
+    w, d, H = 13, 13, 36
     for k, (name, m) in enumerate(stacks):
-        x, y = 37 + k * 29, 11.5 + k * 3  # the same gap above 438 as below jax.jit
+        x, y = 40 + k * 28, 9.5 + k * 3
         col = s.accent2 if k == 0 else s.accent
         # one slab per program; above 40 programs one slab per 4 (a slab under 1 px wouldn't show),
         # always with a visible gap, so the stack reads finer as the count grows
@@ -59,6 +59,8 @@ def isometric():
         pk.cover_label(ax, s, x, y - 5, name, size=11, ha="center", color=s.ink)
         ax.text(x, y + H + w + 5, f"{m}", fontsize=24, weight="bold", color=s.ink,
                 fontfamily=pk.SANS, ha="center", va="center", zorder=6)  # fmt: skip
+    pk.cover_message(ax, s, 10, 83, f"The same training step: 1 program or {n['torch strict']}",
+                     size=20, va="top")  # fmt: skip
     return fig
 
 
@@ -99,7 +101,7 @@ def hero_number():
     x0, w, hb = 120, 30, 9
     ax.add_patch(FancyBboxPatch((x0, 58), w, hb, boxstyle="round,pad=0,rounding_size=1",
                                 facecolor=s.accent2, lw=0, zorder=2))  # fmt: skip
-    per_row = 30  # 438 in rows of 30 (15 rows): each sliver is a few pixels, not a sub-pixel moire
+    per_row = 30  # 444 in rows of 30 (15 rows): each sliver is a few pixels, not a sub-pixel moire
     step, rh = w / per_row, hb / 15
     for k in range(n):
         r, c = divmod(k, per_row)

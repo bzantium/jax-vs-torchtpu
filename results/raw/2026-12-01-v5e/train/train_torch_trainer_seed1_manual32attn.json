@@ -27,7 +27,7 @@
    "DATA_SEED": "1",
    "MODE": "trainer",
    "RUN_TAG": "_seed1_manual32attn",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_a9417_mm"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

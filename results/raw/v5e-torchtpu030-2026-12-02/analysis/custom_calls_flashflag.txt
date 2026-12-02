@@ -1,0 +1,4 @@
+## gpt_trainer_noflash module_0048.proxy_tensor_L5_split0_fwd.cl_1030535615.after_optimizations.txt
+      1 custom_call_target="AssumeGatherIndicesInBound"
+     87 custom_call_target="ConcatBitcast"
+      1 custom_call_target="GatherScatterIndicesBitpacked"

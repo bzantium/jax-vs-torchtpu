@@ -22,7 +22,7 @@ I0000 00:00:1796133165.298609  215150 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796133165.302463  215150 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796133165.330105  215150 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796133165.330122  215150 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796133165.330520  215150 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_13_52_45/c632dda23c9a.xplane.pb
+I0000 00:00:1796133165.330520  215150 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_13_52_45/<host>.xplane.pb
 I0000 00:00:1796133165.330528  215150 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 13:52:45 215150:215150 SyncActivityProfilerHandler.cpp:46] profiler_stop
 [W1201 13:52:45.322757708 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
@@ -57,7 +57,7 @@ saved ../results/raw/2026-12-01-v5e/layout/dump_in_out/torch_compile_fusion.json
    "MODE": "compile",
    "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=../results/raw/2026-12-01-v5e/dumps_layout/torch_compile_in_out",
    "WEIGHT_LAYOUT": "in_out",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_887j30hs"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

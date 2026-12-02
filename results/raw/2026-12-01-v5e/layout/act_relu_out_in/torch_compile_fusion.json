@@ -28,7 +28,7 @@
    "ACT": "relu",
    "MODE": "compile",
    "WEIGHT_LAYOUT": "out_in",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_7iespte9"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

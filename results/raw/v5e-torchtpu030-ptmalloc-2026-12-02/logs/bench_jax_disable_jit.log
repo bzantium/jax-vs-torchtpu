@@ -1,0 +1,241 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] eager disable_jit
+== chain
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_disable_jit/jax_chain.json
+{
+ "tensor/small": {
+  "jit_first_ms": 56.86831600007736,
+  "jit_ms": 0.19054950001873294,
+  "jit_ms_pipe": 0.11948399999823778,
+  "eager_ms": 21.81780399996569,
+  "eager_ms_pipe": 20.65489639999214
+ },
+ "tensor/large": {
+  "jit_first_ms": 290.44799799999055,
+  "jit_ms": 0.5832000000509652,
+  "jit_ms_pipe": 0.3756020000025728,
+  "eager_ms": 25.01649850000831,
+  "eager_ms_pipe": 21.604412199985745,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.36286172366666686,
+   "step_span_ms": 0.36286172366666686,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.320278182,
+   "top_modules": [
+    [
+     "jit_chain_tensor",
+     1.0,
+     0.3629
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.162936757333322,
+   "step_span_ms": 32.189608536,
+   "busy_pct": 40.89188205756601,
+   "gaps_in_step_ms": 19.026671778666678,
+   "gap_between_ms": 0.41469140499999774,
+   "top_modules": [
+    [
+     "jit_mul",
+     64.0,
+     6.5817
+    ],
+    [
+     "jit_add",
+     64.0,
+     6.5813
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "jit_first_ms": 56.31927599995379,
+  "jit_ms": 0.23807500002703819,
+  "jit_ms_pipe": 0.09206244999973023,
+  "eager_ms": 45.06556600006206,
+  "eager_ms_pipe": 48.65971619999527
+ },
+ "const/large": {
+  "jit_first_ms": 1170.0075989999732,
+  "jit_ms": 0.4353804999936983,
+  "jit_ms_pipe": 0.20068549999905372,
+  "eager_ms": 43.76902149994066,
+  "eager_ms_pipe": 43.502426600002764,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.18569773533333347,
+   "step_span_ms": 0.18569773533333347,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.28828687249999985,
+   "top_modules": [
+    [
+     "jit_chain_const",
+     1.0,
+     0.1857
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 256.0,
+   "unique_modules": 3,
+   "device_ms_per_step": 13.243869414000137,
+   "step_span_ms": 67.15147560633334,
+   "busy_pct": 19.722380326592635,
+   "gaps_in_step_ms": 53.90760619233319,
+   "gap_between_ms": 0.4887025865000105,
+   "top_modules": [
+    [
+     "jit_mul",
+     64.0,
+     6.5846
+    ],
+    [
+     "jit_add",
+     64.0,
+     6.5799
+    ],
+    [
+     "jit_stage",
+     128.0,
+     0.0794
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:24:05",
+  "env": {
+   "EAGER_STYLE": "disable_jit",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "eager_style": "disable_jit"
+ }
+}
+== fusion
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_disable_jit/jax_fusion.json
+{
+ "jaxpr_primitives": 26,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "jit_first_ms": 1443.9647680000007,
+ "jit_ms": 0.4374194999741121,
+ "jit_ms_pipe": 0.2132085000027928,
+ "eager_ms": 5.915734499978953,
+ "eager_ms_pipe": 5.786681600011434,
+ "trace_jit": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.2012730214000003,
+  "step_span_ms": 0.2012730214000003,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.27487179549999974,
+  "top_modules": [
+   [
+    "jit_mlp_block",
+    1.0,
+    0.2013
+   ]
+  ]
+ },
+ "trace_eager": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 32.0,
+  "unique_modules": 11,
+  "device_ms_per_step": 0.9125018514000022,
+  "step_span_ms": 7.7606521538,
+  "busy_pct": 11.758056324598906,
+  "gaps_in_step_ms": 6.848150302399999,
+  "gap_between_ms": 0.3134571479999995,
+  "top_modules": [
+   [
+    "jit_mul",
+    7.0,
+    0.3089
+   ],
+   [
+    "jit_dot_general",
+    2.0,
+    0.2239
+   ],
+   [
+    "jit_add",
+    6.0,
+    0.2147
+   ],
+   [
+    "jit_tanh",
+    1.0,
+    0.0517
+   ],
+   [
+    "jit_integer_pow",
+    1.0,
+    0.0511
+   ],
+   [
+    "jit_convert_element_type",
+    4.0,
+    0.0403
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:24:10",
+  "env": {
+   "EAGER_STYLE": "disable_jit",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "eager_style": "disable_jit"
+ }
+}

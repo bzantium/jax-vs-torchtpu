@@ -10,7 +10,7 @@
   "env": {
    "MODE": "compile",
    "RECOMPILE_LIMIT": "64",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor__oc9wzdi"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

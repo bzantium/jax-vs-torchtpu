@@ -1,0 +1,149 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796204763.385949   46840 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796204764.328660   46840 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796204764.330062   46840 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+/usr/local/lib/python3.13/dist-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+I0000 00:00:1796204764.339784   46840 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796204765.069596   46840 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu mode strict attn sdpa
+I0000 00:00:1796204765.348285   47020 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796204765.348310   47020 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+step 50 loss 3.2898
+step 100 loss 2.9222
+step 150 loss 2.6582
+step 200 loss 2.5509
+step 250 loss 2.5019
+step 300 loss 2.4441
+step 350 loss 2.3755
+step 400 loss 2.2593
+step 450 loss 2.2218
+step 500 loss 2.0823
+step 550 loss 1.9792
+step 600 loss 1.8937
+step 650 loss 1.8426
+step 700 loss 1.7581
+step 750 loss 1.7276
+step 800 loss 1.7107
+step 850 loss 1.6312
+step 900 loss 1.5935
+step 950 loss 1.5791
+USDT:2026-12-02 09:46:49 46840:46840 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796204809.105606   46840 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796204809.105620   46840 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796204809.116059   46840 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796204809.333210   46840 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796204809.632751   46840 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796204809.632799   46840 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796204809.653883   46840 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_09_46_49/<host>.xplane.pb
+I0000 00:00:1796204809.653905   46840 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 09:46:49 46840:46840 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 09:46:49.547328863 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/train_torch_strict_seed1.json {
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:46:50",
+  "env": {
+   "MODE": "strict",
+   "RUN_TAG": "_seed1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "46840"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "val_loss": 1.719768726825714,
+ "first_step_ms": 1129.0987639999912,
+ "step_ms": 41.36254406720159,
+ "dispatch_ms_per_step": 40.97705445737317,
+ "tokens_per_s": 396107.16336453985,
+ "tflops": 28.152838138681325,
+ "mfu": 0.14290780781056509,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "False",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 444.0,
+  "unique_modules": 29,
+  "device_ms_per_step": 38.317056640625,
+  "step_span_ms": 39.7862140625,
+  "busy_pct": 96.30737063957102,
+  "gaps_in_step_ms": 1.469157421875,
+  "gap_between_ms": 1.6824091796875,
+  "top_modules": [
+   [
+    "tt_jit_scaled_dot_product_fused_attention_overrideable_backward",
+    6.0,
+    8.5114
+   ],
+   [
+    "tt_jit_mm",
+    75.0,
+    8.0913
+   ],
+   [
+    "tt_jit_scaled_dot_product_fused_attention_overrideable",
+    6.0,
+    5.8088
+   ],
+   [
+    "tt_jit_mul",
+    130.0,
+    4.7894
+   ],
+   [
+    "tt_jit_add",
+    51.0,
+    2.2092
+   ],
+   [
+    "tt_jit_pow",
+    39.0,
+    1.775
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/trace_train_torch_strict_seed1",
+ "first_call_ms": 1129.0987639999912,
+ "loss@0,100,500,last": [
+  4.905496597290039,
+  2.922231674194336,
+  2.082289695739746,
+  1.5178078413009644
+ ]
+}
+I0000 00:00:1796204811.520719   46840 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796204811.521509   46840 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=449581
+num_cache_hits=449502 {99.9%}
+num_compilations=79
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

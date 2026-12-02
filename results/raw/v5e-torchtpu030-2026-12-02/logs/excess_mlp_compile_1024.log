@@ -1,0 +1,50 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796207235.371917  117833 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796207236.297083  117833 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796207236.298430  117833 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796207236.306804  117833 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796207237.064934  117833 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:65: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  torch.tpu.allow_excess_precision = v == "1"
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision True
+torch 2.15.0+cpu mode compile
+I0000 00:00:1796207237.334080  117833 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796207237.334098  117833 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+USDT:2026-12-02 10:27:18 117833:117833 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796207238.263869  117833 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796207238.263880  117833 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796207238.271345  117833 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796207238.274735  117833 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796207238.300077  117833 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796207238.300098  117833 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796207238.300456  117833 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_10_27_18/<host>.xplane.pb
+I0000 00:00:1796207238.300462  117833 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 10:27:18 117833:117833 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 10:27:18.103823979 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+compile fwd 1024 {'ms': 0.426, 'p10': 0.416, 'p90': 0.453, 'host_ms': 0.096, 'ms_pipe': 0.123, 'first_ms': 1052.927, 'tflops_pipe': 140.125, 'tflops': 40.319, 'pct_peak_flops': 20.467, 'min_gbps': 49.218, 'pct_peak_bw': 6.01, 'intensity': 819.2, 'ridge': 240.537, 'roofline_ms': 0.087, 'pct_of_roofline': 20.467, 'rel_err_vs_f64': 0.003}
+W1202 10:27:18.898000 117833 torch/_logging/_internal.py:1407] [2/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+USDT:2026-12-02 10:27:22 117833:117833 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796207242.315085  117833 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796207242.315097  117833 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796207242.319366  117833 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796207242.327771  117833 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796207242.364799  117833 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796207242.364842  117833 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796207242.365595  117833 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_10_27_22/<host>.xplane.pb
+I0000 00:00:1796207242.365603  117833 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 10:27:22 117833:117833 SyncActivityProfilerHandler.cpp:46] profiler_stop
+compile train 1024 {'ms': 1.302, 'p10': 1.251, 'p90': 1.363, 'host_ms': 0.911, 'ms_pipe': 0.862, 'first_ms': 3439.536, 'tflops_pipe': 59.765, 'tflops': 39.576, 'pct_peak_flops': 20.09, 'min_gbps': 54.753, 'pct_peak_bw': 6.685, 'intensity': 722.824, 'ridge': 240.537, 'roofline_ms': 0.262, 'pct_of_roofline': 20.09}
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/excess/mlp_torch_on/mlp_torch_compile_fwd+train_1024.json
+I0000 00:00:1796207243.568672  117833 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796207243.568713  117833 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=95
+num_cache_hits=88 {92.6%}
+num_compilations=7
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

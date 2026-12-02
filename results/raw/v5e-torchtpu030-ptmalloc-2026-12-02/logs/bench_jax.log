@@ -1,0 +1,461 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] eager plain
+== chain
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_chain.json
+{
+ "tensor/small": {
+  "jit_first_ms": 58.33276700002443,
+  "jit_ms": 0.20634500000937805,
+  "jit_ms_pipe": 0.09186550000208626,
+  "eager_ms": 13.39946399997416,
+  "eager_ms_pipe": 13.043785200000002
+ },
+ "tensor/large": {
+  "jit_first_ms": 292.02082399996243,
+  "jit_ms": 0.6235750000200824,
+  "jit_ms_pipe": 0.3799149999991869,
+  "eager_ms": 13.927894500000093,
+  "eager_ms_pipe": 13.535203200001433,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.36434627400000014,
+   "step_span_ms": 0.36434627400000014,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.35261297949999926,
+   "top_modules": [
+    [
+     "jit_chain_tensor",
+     1.0,
+     0.3643
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.16570079799999,
+   "step_span_ms": 16.69682306333333,
+   "busy_pct": 78.85153210320722,
+   "gaps_in_step_ms": 3.531122265333343,
+   "gap_between_ms": 0.2616068814999999,
+   "top_modules": [
+    [
+     "jit_multiply",
+     64.0,
+     6.583
+    ],
+    [
+     "jit_add",
+     64.0,
+     6.5827
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "jit_first_ms": 55.46688700002278,
+  "jit_ms": 0.2096300000005158,
+  "jit_ms_pipe": 0.09194444999991447,
+  "eager_ms": 13.728039499994793,
+  "eager_ms_pipe": 14.591803200005415
+ },
+ "const/large": {
+  "jit_first_ms": 1222.5338899999656,
+  "jit_ms": 0.40429450001511213,
+  "jit_ms_pipe": 0.19744544999866775,
+  "eager_ms": 13.635324000034643,
+  "eager_ms_pipe": 13.456431200006591,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.1857931973333334,
+   "step_span_ms": 0.1857931973333334,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.3060975825,
+   "top_modules": [
+    [
+     "jit_chain_const",
+     1.0,
+     0.1858
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.162606059666663,
+   "step_span_ms": 14.052327375333334,
+   "busy_pct": 93.66851275306581,
+   "gaps_in_step_ms": 0.8897213156666721,
+   "gap_between_ms": 0.2888119414999983,
+   "top_modules": [
+    [
+     "jit_add",
+     64.0,
+     6.5818
+    ],
+    [
+     "jit_multiply",
+     64.0,
+     6.5808
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:19:31",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "eager_style": "plain"
+ }
+}
+== matmul
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_matmul.json
+{
+ "1024": {
+  "ms": 0.19033500001341963,
+  "ms_pipe": 0.09957950000227811,
+  "tflops": 11.282652417309434,
+  "tflops_pipe": 21.56551948895979
+ },
+ "2048": {
+  "ms": 0.27013000001829823,
+  "ms_pipe": 0.10157594999782305,
+  "tflops": 63.598523610247874,
+  "tflops_pipe": 169.13323660146122
+ },
+ "4096": {
+  "ms": 0.9492100000159098,
+  "ms_pipe": 0.7324884500008011,
+  "tflops": 144.79298940139313,
+  "tflops_pipe": 187.6329291906919
+ },
+ "8192": {
+  "ms": 6.20459449999089,
+  "ms_pipe": 5.915761150001231,
+  "tflops": 177.20926448579587,
+  "tflops_pipe": 185.86139634386205
+ },
+ "1000": {
+  "ms": 0.20567499998946914,
+  "ms_pipe": 0.07500650000054065,
+  "tflops": 9.724079251743785,
+  "tflops_pipe": 26.664355755642298
+ },
+ "2000": {
+  "ms": 0.29345000001512744,
+  "ms_pipe": 0.09978244999899744,
+  "tflops": 54.523768952718335,
+  "tflops_pipe": 160.3488389006359
+ },
+ "4000": {
+  "ms": 0.9305654999707258,
+  "ms_pipe": 0.7118339500010507,
+  "tflops": 137.55076886476738,
+  "tflops_pipe": 179.81721720326922
+ },
+ "4100": {
+  "ms": 1.0012550000055853,
+  "ms_pipe": 0.7864734500003578,
+  "tflops": 137.66922512170333,
+  "tflops_pipe": 175.26592919307993
+ },
+ "8000": {
+  "ms": 5.8188300000097115,
+  "ms_pipe": 5.519744699998341,
+  "tflops": 175.980394683861,
+  "tflops_pipe": 185.51582648384223
+ },
+ "8200": {
+  "ms": 6.374814499991999,
+  "ms_pipe": 6.107463649999545,
+  "tflops": 172.98322955144562,
+  "tflops_pipe": 180.55547493927074
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:19:49",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+== precision
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_precision.json
+{
+ "default": {
+  "ms": 0.9585749999985183,
+  "ms_pipe": 0.7346044499996651,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.4578850000125385,
+  "ms_pipe": 2.1927648999991334,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.717510000006087,
+  "ms_pipe": 4.464532250000275,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:20:00",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+== fusion
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_fusion.json
+{
+ "jaxpr_primitives": 26,
+ "hlo_fusion_ops": 8,
+ "hlo_convolution_or_dot": 2,
+ "jit_first_ms": 1423.5521589999962,
+ "jit_ms": 0.4302049999864721,
+ "jit_ms_pipe": 0.21034399999848574,
+ "eager_ms": 2.055694999995694,
+ "eager_ms_pipe": 1.9433259999914299,
+ "trace_jit": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 0.2012823449999998,
+  "step_span_ms": 0.2012823449999998,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.2669643352500002,
+  "top_modules": [
+   [
+    "jit_mlp_block",
+    1.0,
+    0.2013
+   ]
+  ]
+ },
+ "trace_eager": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 21.0,
+  "unique_modules": 8,
+  "device_ms_per_step": 0.9010337400000015,
+  "step_span_ms": 2.3964357246000008,
+  "busy_pct": 37.598911197603556,
+  "gaps_in_step_ms": 1.495401984599999,
+  "gap_between_ms": 0.2600870842499999,
+  "top_modules": [
+   [
+    "jit_multiply",
+    7.0,
+    0.3087
+   ],
+   [
+    "jit_matmul",
+    2.0,
+    0.2238
+   ],
+   [
+    "jit_add",
+    6.0,
+    0.2137
+   ],
+   [
+    "jit_tanh",
+    1.0,
+    0.0519
+   ],
+   [
+    "jit_integer_pow",
+    1.0,
+    0.0514
+   ],
+   [
+    "jit_convert_element_type",
+    2.0,
+    0.039
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:20:04",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "eager_style": "plain"
+ }
+}
+== recompile
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_recompile.json
+{
+ "shapes": 24,
+ "first_pass_ms": 11479.202235000002,
+ "second_pass_ms": 5.590620000020863,
+ "cache_size": 25,
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:20:17",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+== block
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_block.json
+{
+ "first_ms": 2879.2558359999703,
+ "step_ms": 2.423724999971455,
+ "step_ms_pipe": 2.0800319000017,
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 2.0497493258,
+  "step_span_ms": 2.0497493258,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 0.42735161574999936,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    2.0497
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:20:22",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+== sync
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/jax_sync.json
+{
+ "10_steps_no_read_ms": 3.8663299999939227,
+ "10_steps_read_each_ms": 7.401479499975494,
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:20:22",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

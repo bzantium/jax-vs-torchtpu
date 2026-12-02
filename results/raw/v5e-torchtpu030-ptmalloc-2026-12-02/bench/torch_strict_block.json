@@ -1,0 +1,72 @@
+{
+ "first_ms": 854.2545429999677,
+ "step_ms": 6.5784794999785845,
+ "step_ms_pipe": 5.638213699998573,
+ "attn": "sdpa",
+ "trace": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 65.0,
+  "unique_modules": 18,
+  "device_ms_per_step": 5.4570117187500005,
+  "step_span_ms": 6.1345212890625,
+  "busy_pct": 88.9557874463577,
+  "gaps_in_step_ms": 0.6775095703125,
+  "gap_between_ms": 0.434904296875,
+  "top_modules": [
+   [
+    "tt_jit_linear_backward",
+    4.0,
+    1.5195
+   ],
+   [
+    "tt_jit_linear",
+    4.0,
+    0.8175
+   ],
+   [
+    "tt_jit_mul",
+    15.0,
+    0.637
+   ],
+   [
+    "tt_jit_scaled_dot_product_cudnn_attention_backward",
+    1.0,
+    0.5275
+   ],
+   [
+    "tt_jit_pow",
+    6.0,
+    0.3308
+   ],
+   [
+    "tt_jit_to_copy",
+    8.0,
+    0.3122
+   ]
+  ]
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:20:53",
+  "env": {
+   "MODE": "strict",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "2896"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

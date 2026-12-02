@@ -1,0 +1,130 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796209226.165629  171722 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796209227.100529  171722 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796209227.101902  171722 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796209227.109657  171722 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796209227.897867  171722 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:65: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  torch.tpu.allow_excess_precision = v == "1"
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu torch_tpu ? mode compile allow_excess_precision True
+== chain
+I0000 00:00:1796209227.914847  171898 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796209227.914866  171898 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+USDT:2026-12-02 11:00:28 171722:171722 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796209228.615424  171722 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796209228.615436  171722 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796209228.624905  171722 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796209228.628998  171722 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796209228.656571  171722 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796209228.656609  171722 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796209228.657011  171722 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_11_00_28/<host>.xplane.pb
+I0000 00:00:1796209228.657018  171722 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 11:00:28 171722:171722 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 11:00:28.460187916 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+USDT:2026-12-02 11:00:28 171722:171722 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796209228.965324  171722 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796209228.965338  171722 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796209228.971794  171722 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796209228.974671  171722 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796209229.000919  171722 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796209229.000956  171722 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796209229.001325  171722 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_11_00_29/<host>.xplane.pb
+I0000 00:00:1796209229.001332  171722 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 11:00:29 171722:171722 SyncActivityProfilerHandler.cpp:46] profiler_stop
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/issues/7280_warm_on/torch_compile_chain.json
+{
+ "tensor/small": {
+  "first_ms": 468.16033300001436,
+  "ms": 0.26716999946074793,
+  "ms_pipe": 0.07254245001604431
+ },
+ "tensor/large": {
+  "first_ms": 119.34631100029947,
+  "ms": 1.0675394996724208,
+  "ms_pipe": 0.7316564500342793,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.7097216796875,
+   "step_span_ms": 0.7097216796875,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.41039013671875,
+   "top_modules": [
+    [
+     "bench_torch_L92_split1_fwd",
+     1.0,
+     0.7097
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "first_ms": 109.039020999262,
+  "ms": 0.35555999966163654,
+  "ms_pipe": 0.08057350000854058
+ },
+ "const/large": {
+  "first_ms": 116.4499500000602,
+  "ms": 0.707769500422728,
+  "ms_pipe": 0.3764790000332141,
+  "trace": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.357796875,
+   "step_span_ms": 0.357796875,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.45756005859375,
+   "top_modules": [
+    [
+     "bench_torch_L86_split3_fwd",
+     1.0,
+     0.3578
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T11:00:29",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/ind_off_nrI1",
+   "MODE": "compile",
+   "ALLOW_EXCESS_PRECISION": "1",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "171722"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+I0000 00:00:1796209230.021242  171722 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796209230.021277  171722 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=4
+num_cache_hits=2 {50.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

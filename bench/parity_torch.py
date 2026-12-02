@@ -1,10 +1,11 @@
 """Numerical parity, TorchTPU side (see parity_jax.py). Usage: MODE=strict|fuse|compile|trainer python parity_torch.py
 Gradients come from the mode under test. The AdamW check runs torch.optim.AdamW (eager) and, in
 trainer mode, torch.tpu.optimizers.AdamW (use_bfloat16_moments=False) on the same fixed gradients."""
+import json
 import os
 
 os.environ.setdefault("DTYPE", "fp32")
-from common import cold_compile_cache  # noqa: E402  (before torch is imported)
+from common import cold_compile_cache, meta  # noqa: E402  (before torch is imported)
 cold_compile_cache()
 import train_torch as T   # reads MODE and sets the eager mode; must come before `import torch`,
                           # which autoloads torch_tpu and fixes the eager mode for the process
@@ -56,6 +57,7 @@ def main():
         out.update({f"tpu_adamw/{k}": v.detach().cpu().numpy() for k, v in pg.params.items()})
     os.makedirs(OUT, exist_ok=True)
     np.savez(os.path.join(OUT, f"parity_torch_{MODE}.npz"), **out)
+    json.dump({"_meta": meta()}, open(os.path.join(OUT, f"parity_torch_{MODE}.meta.json"), "w"), indent=1)
     print("parity_torch", MODE, "loss", out["loss"])
 
 

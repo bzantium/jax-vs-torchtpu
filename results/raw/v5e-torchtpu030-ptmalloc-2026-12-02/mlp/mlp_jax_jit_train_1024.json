@@ -1,0 +1,72 @@
+{
+ "jit/train/1024": {
+  "ms": 0.7119204999526119,
+  "p10": 0.6870610000305533,
+  "p90": 0.7702680000420514,
+  "host_ms": 0.07822500003840105,
+  "ms_pipe": 0.3424870000003466,
+  "peak_mem_bytes": 27548160,
+  "first_ms": 1184.1066960000717,
+  "tflops_pipe": 150.48631788052637,
+  "tflops": 72.39517271300751,
+  "pct_peak_flops": 36.748818636044426,
+  "min_gbps": 100.15608204110741,
+  "pct_peak_bw": 12.229069846289063,
+  "intensity": 722.8235294117648,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.2616223733604061,
+  "pct_of_roofline": 36.74881863604443,
+  "xla_flops": 51862577152.0,
+  "xla_bytes": 199287808.0,
+  "xla_mem": {
+   "argument_size_in_bytes": 18876416,
+   "output_size_in_bytes": 16780288,
+   "temp_size_in_bytes": 442368,
+   "alias_size_in_bytes": 0,
+   "generated_code_size_in_bytes": 3995648
+  },
+  "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/mlp/trace_jax_jit_train_1024",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.3181736909999998,
+   "step_span_ms": 0.3181736909999998,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.5191751545000002,
+   "top_modules": [
+    [
+     "jit_train_step",
+     1.0,
+     0.3182
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:36:28",
+  "env": {
+   "MLP_WLS": "train",
+   "MLP_TOKENS": "1024",
+   "MLP_JAX_MODES": "jit",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

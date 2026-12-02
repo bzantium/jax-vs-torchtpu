@@ -1,0 +1,38 @@
+{
+ "dir": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_investigate/mlp_fuse_excess0",
+ "modules_after_opt": 6,
+ "modules": [
+  "module_0000.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0003.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0006.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0009.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0012.tt_jit_add.cl_1030535615.after_optimizations.txt",
+  "module_0018.tt_jit_add.cl_1030535615.after_optimizations.txt"
+ ],
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:36:32",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "fuse",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_investigate/mlp_fuse_excess0",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "139026"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

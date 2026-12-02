@@ -25,7 +25,7 @@
   "env": {
    "MODE": "trainer",
    "RUN_TAG": "_seed1_devbatchidx",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_ewg1abin"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

@@ -32,7 +32,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/investigate/dump/torch_fuse_dump.j
    "MODE": "fuse",
    "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/2026-12-01-v5e/dumps_investigate/mlp_fuse_excess0",
    "TORCH_TPU_DEFER_AND_FUSE": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_e3l1myin"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

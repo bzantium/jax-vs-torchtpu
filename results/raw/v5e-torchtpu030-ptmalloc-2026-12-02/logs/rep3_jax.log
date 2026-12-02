@@ -1,0 +1,128 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)] eager plain
+== matmul
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/rep3/jax_matmul.json
+{
+ "1024": {
+  "ms": 0.24425500004099376,
+  "ms_pipe": 0.10664550000001327,
+  "tflops": 8.791974156678814,
+  "tflops_pipe": 20.13665506748745
+ },
+ "2048": {
+  "ms": 0.2988550000395662,
+  "ms_pipe": 0.10244650000004185,
+  "tflops": 57.485634109268744,
+  "tflops_pipe": 167.6960089802285
+ },
+ "4096": {
+  "ms": 0.9443149999697198,
+  "ms_pipe": 0.7314684499988289,
+  "tflops": 145.54354582571185,
+  "tflops_pipe": 187.89457490917079
+ },
+ "8192": {
+  "ms": 6.182009499980268,
+  "ms_pipe": 5.9057922000022245,
+  "tflops": 177.85667067957587,
+  "tflops_pipe": 186.1751295237895
+ },
+ "1000": {
+  "ms": 0.22414000000026135,
+  "ms_pipe": 0.09742700000288096,
+  "tflops": 8.922994556962916,
+  "tflops_pipe": 20.528190336773783
+ },
+ "2000": {
+  "ms": 0.32489000000168744,
+  "ms_pipe": 0.1009935000013229,
+  "tflops": 49.24743759400689,
+  "tflops_pipe": 158.4260373171582
+ },
+ "4000": {
+  "ms": 0.953435000042191,
+  "ms_pipe": 0.7118729499950405,
+  "tflops": 134.2514172380244,
+  "tflops_pipe": 179.80736590832922
+ },
+ "4100": {
+  "ms": 1.0356550000096831,
+  "ms_pipe": 0.7838789999993878,
+  "tflops": 133.09644620912485,
+  "tflops_pipe": 175.8460170512383
+ },
+ "8000": {
+  "ms": 5.826054999999997,
+  "ms_pipe": 5.519277650000731,
+  "tflops": 175.7621580984046,
+  "tflops_pipe": 185.53152512627523
+ },
+ "8200": {
+  "ms": 6.45057999997789,
+  "ms_pipe": 6.107845100001441,
+  "tflops": 170.9514493276232,
+  "tflops_pipe": 180.54419880421324
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:28:01",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+== precision
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/rep3/jax_precision.json
+{
+ "default": {
+  "ms": 0.9477800000468051,
+  "ms_pipe": 0.7386244500025896,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.4423149999961424,
+  "ms_pipe": 2.1900528499998018,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.729139500000201,
+  "ms_pipe": 4.4603666999989855,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:28:11",
+  "env": {
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

@@ -2,12 +2,15 @@
 steps on fixed gradients. fp32 with matmul precision "highest", so what's left is real math
 differences, not bf16 rounding. Writes OUT/parity_jax.npz; analysis/parity.py compares the files.
 Usage: python parity_jax.py"""
+import json
 import os
 
 os.environ.setdefault("DTYPE", "fp32")
 import jax
 import jax.numpy as jnp
 import numpy as np
+
+from common import meta
 import optax
 
 jax.config.update("jax_default_matmul_precision", "highest")
@@ -33,6 +36,7 @@ def main():
     out.update({f"adamw/{k}": np.asarray(v) for k, v in p.items()})
     os.makedirs(OUT, exist_ok=True)
     np.savez(os.path.join(OUT, "parity_jax.npz"), **out)
+    json.dump({"_meta": meta()}, open(os.path.join(OUT, "parity_jax.meta.json"), "w"), indent=1)
     print("parity_jax loss", float(loss))
 
 

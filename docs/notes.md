@@ -5,6 +5,11 @@ hardware, then show with experiments how each framework turns Python into TPU wo
 
 ## Status (2026-12-01)
 
+> This section and "Experiments" below are the state of the first run (TorchTPU 0.2.0); the paths
+> they name (RESULTS.md, runs/...) are now under [archive/2026-12-01/](../archive/2026-12-01/), and
+> the scripts are `scripts/run_all.sh` with outputs in `results/raw/<run>/`. The TorchTPU 0.3.0
+> findings read from the code are in "What changed in torch_tpu 0.2.0 to 0.3.0" further down.
+
 - Research done (below). All experiments ran on a Colab v5e-1 on 2026-12-01 (TPU came up
   after ~20 create_runtime retries). Results summary: RESULTS.md; raw: runs/v5e-2026-12-01/.
   Follow-ups (traces, DeferAndFuse, repeats, GPT training comparison, MLP deep dive) ran the
@@ -66,6 +71,74 @@ hardware, then show with experiments how each framework turns Python into TPU wo
 - One process per device; collectives lowered to StableHLO; backend "tpu_dist".
 - Profiling: torch.profiler with ProfilerActivity CPU+TPU and a TpuProfilerConfig; view in xprof.
 
+## What changed in torch_tpu 0.2.0 to 0.3.0, read from the code (round 12)
+
+Source: the upstream repo at the tips of the release branches, `release/0.2.0` (8db05a52) and
+`release/0.3.0` (68fdc954); there is no v0.3.0 tag. The wheels in `.cache/src/` match these
+branches for the Python files compared. libtpu 0.0.53.2 is closed source; only its strings were
+read (`strings libtpu.so`).
+
+### Why `.to("tpu")` now blocks the host every step
+
+- 0.2.0: a blocking host-to-device copy awaited only that copy's own buffer
+  ([csrc/pjrt/pjrt_transfer.cc:294-305](https://github.com/google-pytorch/torch_tpu/blob/8db05a526945a58fa23885339572d07c485adff4/csrc/pjrt/pjrt_transfer.cc#L294-L305): `future.Await()` on the new buffer). Work already
+  queued on the stream (the previous step) kept running while Python went on to the next step.
+- 0.3.0: [a5d6af14](https://github.com/google-pytorch/torch_tpu/commit/a5d6af1402572a7405c769eebc3a2dfa1758481b) (Define TransferSyncMode enum) and
+  [7862132e](https://github.com/google-pytorch/torch_tpu/commit/7862132e494be3f7aba40760227f651344d745cd) (Define and apply eager blocking semantics) make a
+  blocking copy "fully synchronize the stream it takes place on", as CUDA does.
+  [csrc/ops/copy_from/copy_common.h:41-54](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/csrc/ops/copy_from/copy_common.h#L41-L54) defines `kEagerBlocking`;
+  [csrc/ops/copy_from/copy_common.cc:206-216](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/csrc/ops/copy_from/copy_common.cc#L206-L216) picks it whenever `non_blocking=False`;
+  [csrc/ops/copy_from/cpu_to_tpu.cc:165-177](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/csrc/ops/copy_from/cpu_to_tpu.cc#L165-L177) then calls
+  `MaterializeCurrentStream(kCpuTransfer)` and `Synchronize()`, so the host waits for every
+  program queued before the copy, including the previous train step.
+- `non_blocking=True` takes `kEagerNonBlocking`: the copy is recorded on the stream and the call
+  returns; the source is first copied into pinned memory if it is not pinned
+  ([csrc/ops/copy_from/cpu_to_tpu.cc:122-125](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/csrc/ops/copy_from/cpu_to_tpu.cc#L122-L125),
+  [ab218d63](https://github.com/google-pytorch/torch_tpu/commit/ab218d6367d61140d0de9a46c2682b83d233dbed) (Replicate CUDA pinning behavior for non-blocking transfers)).
+- There is no switch that restores the 0.2.0 behaviour for blocking copies (the only other mode,
+  `kIsolated`, is used internally while tracing an FX graph). The measurement that confirms it is
+  E29: with `non_blocking=True` the trainer step goes from 17.66 to 14.66 ms and host dispatch from
+  17.35 to 1.84 ms; pinning the batch first gives the same.
+- torch 2.15: the only torch-version gate in these files is `TT_TORCH_VERSION_GE(2, 14)` in
+  `copy_common.cc:145`, true for both 2.14 and 2.15, so the torch version does not pick a different
+  path here.
+
+### Why the trainer's attention now runs a custom kernel
+
+- SingleTraceTrainer restricts SDPA to the OVERRIDEABLE and MATH backends while it traces, in both
+  releases ([src/torch_tpu/_internal/optimizers/single_trace_trainer.py:102-105](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/src/torch_tpu/_internal/optimizers/single_trace_trainer.py#L102-L105)). So
+  the trainer never takes TorchTPU's FlashAttention (Kiln) kernel, and the new short-sequence
+  routing ([9d8cd69a](https://github.com/google-pytorch/torch_tpu/commit/9d8cd69a8a0a5844ce13b2905aeb2c1450ce7789) (Route single-tile and memory-bounded sub-tile SDPA to SHLO),
+  `ShouldPreferShloSdpa` at [csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_aten_kernels.cc:114-165](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_aten_kernels.cc#L114-L165))
+  does not apply to it at any sequence length. Both dumps agree: the step's attention is
+  `scaled_dot_product_fused_attention_overrideable`, the StableHLO lowering, at seq 256 in 0.2.0
+  and 0.3.0 and at seq 1024 in 0.3.0.
+- What changed is how that StableHLO lowering writes the softmax. 0.2.0 wrote
+  `exp * (1 / sum)` for sequences aligned to 128 when the head dimension is below 128
+  ([csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_shlo.cc:176-190](https://github.com/google-pytorch/torch_tpu/blob/8db05a526945a58fa23885339572d07c485adff4/csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_shlo.cc#L176-L190),
+  `CanUseXlaOnlineSoftmax`, and its use at
+  [csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_shlo.cc:521-528](https://github.com/google-pytorch/torch_tpu/blob/8db05a526945a58fa23885339572d07c485adff4/csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_shlo.cc#L521-L528)).
+  Its own comment says the `exp / sum` form is what lets XLA's `MatchSoftmax` rewriter replace the
+  attention with a "VMEM-tiled online-softmax custom call", and the code kept head_dim < 128 off
+  that path. Our GPT has head_dim 64 (d 384, 6 heads; 768 / 12 at seq 1024).
+- [3bafaf87](https://github.com/google-pytorch/torch_tpu/commit/3bafaf878f9d931c9ccb5539cdc6cef1844c9cff) (Revert shape-gated SDPA overrideable routing and softmax heuristics)
+  removed that gate: the lowering now "unconditionally emit[s] canonical `Div(exp_val, sum_exp_broadcasted)`
+  across all tensor shapes, enabling XLA's `MatchSoftmax` (`online-softmax`) fusion"
+  ([csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_shlo.cc:479-484](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_shlo.cc#L479-L484)).
+  `MatchSoftmax` and `online-softmax` are symbols in libtpu 0.0.53.2.
+- Measured on 0.3.0: 6 `tpu_custom_call` in the trainer's step at seq 256 and at 1024 (one per
+  layer), none in the 0.2.0 step; the attention's device cost over the written-out path is
+  2.2 ms (14.57 against 12.38 ms). Copies tied to the SDPA in the step: 6 in 0.2.0, 36 in 0.3.0
+  (24 `as_strided`, 12 `as_strided_inverse`; `analysis/hlo_copies.py`). That the copies are layout
+  changes for the custom call's operands is an inference: the rewrite happens inside libtpu.
+- The one-flag check (E32, `scripts/run_flashflag.sh`) turns the rewrite off with the libtpu flag
+  `xla_tpu_enable_flash_attention=false` (a string in libtpu.so; its effect is what the run
+  measures) and counts the custom calls again.
+- Not the cause in the trainer: the Kiln FlashAttention migration
+  ([d7be622f](https://github.com/google-pytorch/torch_tpu/commit/d7be622f20d60dc1172798758c153b0636433fae) (Migrate FlashAttention kernels to Kiln)) and the
+  new tiling heuristics, because the trainer never selects that backend. They do apply to eager,
+  DeferAndFuse and torch.compile SDPA above 256 tokens.
+
 ## Experiments (scripts in this folder)
 
 | Exp | What it shows |
@@ -116,7 +189,7 @@ Run: `bash run_all.sh` on the TPU host; results land in results/ and logs/.
 ### Where torch.compile's written-out GPT step spends its device time
 
 - **Seen so far:** 21.4 ms step, 19.8 ms device, 99.8% busy, 5.8 ms copies; JAX 10.2 ms.
-- **Next experiment:** an op breakdown of that profile (analysis/op_breakdown.py).
+- **Next experiment:** an op breakdown of that profile (archive/2026-12-01/scripts/op_breakdown.py).
 - **Why parked:** the post's guidance for training is SingleTraceTrainer; torch.compile's step is
   context, not the comparison.
 - **Own post?** No, a line in known_issues.md once broken down.

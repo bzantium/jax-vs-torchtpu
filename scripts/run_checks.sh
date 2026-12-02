@@ -7,6 +7,7 @@
 #   GIT_SHA=... bash scripts/run_checks.sh RUN_NAME
 set -u
 cd "$(dirname "$0")/.."
+source scripts/env_tpu.sh
 RAW=$PWD/results/raw/${1:?run name}; L=$RAW/logs; C=$RAW/checks; D=$RAW/dumps_checks; T=$RAW/train
 mkdir -p $L $C $D $T
 export GIT_SHA=${GIT_SHA:-unknown}
@@ -27,7 +28,7 @@ for m in trainer strict fuse; do
 done
 # 3
 for a in sdpa manual; do
-  STEPS=8 BENCH_OUT=$C/sdpa_dump ATTN=$a MODE=compile TORCH_TPU_INTERNAL_XLA_OPTIONS="xla_dump_to=$D/gpt_compile_$a" \
+  STEPS=8 BENCH_OUT=$C/sdpa_dump RUN_TAG=_$a ATTN=$a MODE=compile TORCH_TPU_INTERNAL_XLA_OPTIONS="xla_dump_to=$D/gpt_compile_$a" \
     python train_torch.py > $L/check_dump_compile_$a.log 2>&1
 done
 echo "[$(date +%H:%M:%S)] CHECKS_DONE" | tee -a $L/progress.txt

@@ -1,0 +1,92 @@
+# torch-tpu 0.2.0 -> 0.3.0, cp313 wheels from PyPI (sha256 checked)
+
+## bundled XLA commit
+0.2.0 82e6c3119a9463bfc27add150c8ae8b12c2ca405
+0.3.0 ce107528b122ec3ac3ae9ed35b5cdd0813e6b61c
+
+## Python files added or removed (excluding empty __init__.py)
+Only in 0.3.0/torch_tpu/_internal/compile: flex_attention_redirect.py
+Only in 0.3.0/torch_tpu/_internal/compile: meta_registration_overrides.py
+Only in 0.3.0/torch_tpu/_internal/compile: nested_compile_region.py
+Only in 0.3.0/torch_tpu/_internal/ops: scaled_grouped_mm
+Only in 0.3.0/torch_tpu/_internal/ops/scaled_mm/kernels: aot_target.py
+Only in 0.3.0/torch_tpu/_internal/pallas: verify
+Only in 0.3.0/torch_tpu/_internal/profiler: named_scope.py
+Only in 0.2.0/torch_tpu: torch_tpu_dist_info_METADATA
+Only in 0.2.0/torch_tpu: torch_tpu_dist_info_entry_points.txt
+
+## Python files changed: lines differing
+663 _internal/compile/fx_passes/mark_activation_checkpoints.py
+473 _internal/compile/split_compiler.py
+405 _internal/ops/splash_attention.py
+368 _internal/utils/hardware.py
+311 _internal/compile/_backend.py
+309 _internal/device/_device_module.py
+276 _internal/export/export.py
+259 _internal/compile/grouped_mm_meta.py
+244 _versioned_so_loader.py
+234 _internal/optimizers/single_trace_trainer.py
+218 _internal/distributed/handshake.py
+193 _internal/compile/fx_passes/clone_mutated_returned_placeholders.py
+190 _internal/pallas/pallas.py
+165 _internal/compile/__init__.py
+147 _internal/compile/dynamic/view_ops_passes.py
+122 _internal/distributed/process_group_utils.py
+104 _internal/ops/jagged.py
+94 _internal/utils/annotations.py
+87 _internal/compile/fx_passes/mark_embedded_constants.py
+83 _internal/compile/torch_tpu_compiled_executable.py
+70 _internal/compile/dynamic/sym_bounds_manager.py
+67 _internal/compile/compiler.py
+62 _internal/stream/streams.py
+61 _internal/ops/scaled_mm/kernels/blockwise128_scaled_mm_kernel.py
+56 _internal/ops/scaled_mm/kernels/blockwise_scaled_mm_kernel.py
+45 _internal/compile/dynamic/view_decomposition.py
+44 _internal/device_utils/annotations.py
+43 _internal/warnings.py
+42 _internal/distributed/distributed.py
+41 _internal/benchmarks/export_adapter.py
+40 _tcmalloc_check.py
+37 _internal/public_api.py
+36 _internal/distributed/device_mesh.py
+21 _internal/compile/dynamic/symbol_bounds.py
+18 _internal/distributed/torchcomm_tpu.py
+15 _internal/env_utils.py
+15 _internal/compile/dynamic/graph_transform_context.py
+13 _loader.py
+12 _internal/optimizers/muon.py
+12 _internal/ops/ops.py
+10 _internal/utils/tracer_utils.py
+10 _internal/pallas/mesh.py
+8 _internal/optimizers/sgd.py
+8 _internal/optimizers/adamw.py
+8 _internal/distributed/spmd_util.py
+7 _internal/sync/sync.py
+7 _internal/ops/collectives.py
+7 __init__.py
+6 _internal/benchmarks/xprof_adapter.py
+5 _internal/optimizers/optim.py
+4 _internal/utils/utils.py
+4 _internal/tracing/__init__.py
+3 _internal/compile/fx_passes/detect_causal_mask.py
+2 include/XLA_COMMIT
+2 _internal/precision/precision.py
+
+## claims the post makes, checked in the sources
+- splash autograd.Function has setup_context (issue #7278):
+  0.2.0: 0
+  0.3.0: 0
+- SingleTraceTrainer gradient path for plain tensors is func.grad_and_value:
+  0.2.0: 2
+  0.3.0: 2
+- SingleTraceTrainer handles tensor subclasses (SimpleFSDP):
+  0.2.0: 0
+  0.3.0: 4
+- Python mentions of 'gelu' outside tests:
+  0.2.0: 1
+  0.3.0: 1
+- 'Kiln' strings in the torch 2.14 glue library (FlashAttention moved to Kiln in 0.3.0):
+  0.2.0: 1
+  0.3.0: 813
+- allow_excess_precision Python wrapper unchanged:
+  precision.py differing lines: 2

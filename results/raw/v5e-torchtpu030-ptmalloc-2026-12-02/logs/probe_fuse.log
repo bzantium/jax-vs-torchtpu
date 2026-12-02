@@ -1,0 +1,163 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796203797.332199   16743 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1202 09:29:58.074120459 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796203798.273416   16743 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796203798.274782   16743 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+/usr/local/lib/python3.13/dist-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+I0000 00:00:1796203798.288042   16743 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796203799.034655   16743 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1796203799.135877   16923 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796203799.135900   16923 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+USDT:2026-12-02 09:30:04 16743:16743 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796203804.533877   16743 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796203804.533887   16743 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796203804.544445   16743 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796203804.551821   16743 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796203804.583498   16743 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796203804.583521   16743 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796203804.584047   16743 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_09_30_04/<host>.xplane.pb
+I0000 00:00:1796203804.584055   16743 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 09:30:04 16743:16743 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 09:30:04.388256932 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+== sdpa_fwd_detectdefault: 1.72 ms, 33 aten ops, 6 heavy, 2 modules
+USDT:2026-12-02 09:30:08 16743:16743 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796203808.835948   16743 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796203808.835966   16743 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796203808.842082   16743 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796203808.865222   16743 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796203808.913303   16743 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796203808.913330   16743 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796203808.914296   16743 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_09_30_08/<host>.xplane.pb
+I0000 00:00:1796203808.914306   16743 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 09:30:08 16743:16743 SyncActivityProfilerHandler.cpp:46] profiler_stop
+     0.246 tt_jit_scaled_dot_product_cudnn_attention_as_strided    xla_ops= 15 [('copy-start', 4), ('copy-done', 4), ('copy', 3), ('fusion', 2)]
+     0.676 tt_jit_add                                              xla_ops= 37 [('slice-start', 12), ('slice-done', 12), ('custom-call', 3), ('fusion', 3)]
+   heavy ops: linear _scaled_dot_product_cudnn_attention linear linear gelu linear
+== sdpa_step_detectdefault: 5.60 ms, 95 aten ops, 13 heavy, 22 modules
+USDT:2026-12-02 09:30:18 16743:16743 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796203818.331786   16743 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796203818.331796   16743 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796203818.337155   16743 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796203818.344292   16743 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796203818.374773   16743 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796203818.374789   16743 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796203818.375233   16743 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_09_30_18/<host>.xplane.pb
+I0000 00:00:1796203818.375240   16743 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 09:30:18 16743:16743 SyncActivityProfilerHandler.cpp:46] profiler_stop
+     0.258 tt_jit_scaled_dot_product_cudnn_attention_as_strided    xla_ops= 18 [('copy-start', 5), ('copy-done', 5), ('copy', 3), ('fusion', 2)]
+     0.071 tt_jit_scaled_dot_product_cudnn_attention               xla_ops=  1 [('scaled_dot_product_cudnn_attention', 1)]
+     0.025 tt_jit_scaled_dot_product_cudnn_attention_as_strided_in xla_ops=  1 [('copy', 1)]
+     0.072 tt_jit_add                                              xla_ops=  6 [('copy-start', 2), ('copy-done', 2), ('as_strided', 1), ('convolution_add_fusion', 1)]
+     0.039 tt_jit_to_copy                                          xla_ops=  1 [('to_copy', 1)]
+     0.024 tt_jit_rsqrt                                            xla_ops=  3 [('multiply_reduce_fusion', 1), ('add_rsqrt_fusion', 1), ('reshape', 1)]
+     0.038 tt_jit_to_copy                                          xla_ops=  2 [('copy', 1), ('multiply_convert_fusion', 1)]
+     0.027 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.196 tt_jit_linear                                           xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.105 tt_jit_gelu                                             xla_ops=  1 [('fusion', 1)]
+     0.228 tt_jit_to_copy                                          xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.025 tt_jit_mean                                             xla_ops=  1 [('multiply_reduce_fusion', 1)]
+     0.058 tt_jit_to_copy                                          xla_ops=  1 [('multiply_convert_fusion', 1)]
+     0.412 tt_jit_linear_backward                                  xla_ops=  9 [('copy-start', 3), ('copy-done', 3), ('convolution_bitcast_fusion', 1), ('fusion', 1)]
+     0.508 tt_jit_linear_backward                                  xla_ops= 15 [('slice-start', 4), ('slice-done', 4), ('fusion', 2), ('copy-start', 1)]
+     0.039 tt_jit_mul                                              xla_ops=  1 [('mul', 1)]
+     0.026 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.014 tt_jit_sum                                              xla_ops=  2 [('convert_reduce_fusion', 1), ('reshape', 1)]
+     0.228 tt_jit_linear_backward                                  xla_ops= 25 [('copy-start', 4), ('slice-start', 4), ('copy-done', 4), ('slice-done', 4)]
+     0.621 tt_jit_linear_backward                                  xla_ops= 50 [('copy', 14), ('slice-start', 12), ('slice-done', 12), ('fusion', 3)]
+     0.026 tt_jit_sum                                              xla_ops=  2 [('convert_reduce_fusion', 1), ('reshape', 1)]
+     0.107 tt_jit_foreach_add_                                     xla_ops= 43 [('slice-start', 12), ('slice-done', 12), ('add_convert_fusion', 6), ('copy-start', 4)]
+   heavy ops: linear _scaled_dot_product_cudnn_attention linear linear gelu linear linear_backward gelu_backward linear_backward linear_backward _scaled_dot_product_cudnn_attention_backward linear_backward _foreach_add_
+== manual_fwd_detectdefault: 1.94 ms, 55 aten ops, 8 heavy, 1 modules
+USDT:2026-12-02 09:30:21 16743:16743 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796203821.281290   16743 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796203821.281300   16743 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796203821.288458   16743 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796203821.312164   16743 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796203821.360946   16743 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796203821.360971   16743 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796203821.362043   16743 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_09_30_21/<host>.xplane.pb
+I0000 00:00:1796203821.362051   16743 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 09:30:21 16743:16743 SyncActivityProfilerHandler.cpp:46] profiler_stop
+     0.865 tt_jit_add                                              xla_ops= 54 [('slice-start', 12), ('slice-done', 12), ('fusion', 9), ('copy', 6)]
+   heavy ops: linear bmm _softmax bmm linear linear gelu linear
+== manual_step_detectdefault: 6.39 ms, 137 aten ops, 19 heavy, 29 modules
+/content/jvt/bench/probe_fuse.py:95: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// set_eager_mode is experimental and subject to change: Context manager for setting the eager mode.
+  ctx = lambda: set_eager_mode(execution_mode_impl._EagerMode.INTERNAL_DEFER_ALL)
+USDT:2026-12-02 09:30:21 16743:16743 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796203821.868302   16743 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796203821.868312   16743 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796203821.875111   16743 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796203821.896150   16743 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796203821.942046   16743 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796203821.942066   16743 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796203821.943073   16743 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_09_30_21/<host>.xplane.pb
+I0000 00:00:1796203821.943082   16743 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 09:30:21 16743:16743 SyncActivityProfilerHandler.cpp:46] profiler_stop
+     0.035 tt_jit_to_copy                                          xla_ops=  5 [('fusion', 2), ('copy-start', 1), ('add_rsqrt_fusion', 1), ('copy-done', 1)]
+     0.026 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.151 tt_jit_linear                                           xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.035 tt_jit_copy__as_strided                                 xla_ops=  4 [('copy', 2), ('slice-start', 1), ('slice-done', 1)]
+     0.025 tt_jit_copy__as_strided                                 xla_ops=  3 [('slice-start', 1), ('slice-done', 1), ('copy', 1)]
+     0.076 tt_jit_mul                                              xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('convolution_multiply_fusion', 1)]
+     0.001 tt_jit_bitwise_not                                      xla_ops=  1 [('fusion', 1)]
+     0.162 tt_jit_softmax                                          xla_ops=  8 [('fusion', 2), ('copy-start', 1), ('copy', 1), ('convert', 1)]
+     0.035 tt_jit_copy__as_strided                                 xla_ops=  4 [('copy', 2), ('slice-start', 1), ('slice-done', 1)]
+     0.086 tt_jit_copy__as_strided                                 xla_ops=  4 [('copy-start', 1), ('copy-done', 1), ('fusion', 1), ('copy', 1)]
+     0.072 tt_jit_add                                              xla_ops=  6 [('copy-start', 2), ('copy-done', 2), ('as_strided', 1), ('convolution_add_fusion', 1)]
+     0.039 tt_jit_to_copy                                          xla_ops=  1 [('to_copy', 1)]
+     0.024 tt_jit_rsqrt                                            xla_ops=  3 [('multiply_reduce_fusion', 1), ('add_rsqrt_fusion', 1), ('reshape', 1)]
+     0.037 tt_jit_to_copy                                          xla_ops=  2 [('copy', 1), ('multiply_convert_fusion', 1)]
+     0.026 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.196 tt_jit_linear                                           xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.105 tt_jit_gelu                                             xla_ops=  1 [('fusion', 1)]
+     0.228 tt_jit_to_copy                                          xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.025 tt_jit_mean                                             xla_ops=  1 [('multiply_reduce_fusion', 1)]
+     0.058 tt_jit_to_copy                                          xla_ops=  1 [('multiply_convert_fusion', 1)]
+     0.411 tt_jit_linear_backward                                  xla_ops=  9 [('copy-start', 3), ('copy-done', 3), ('convolution_bitcast_fusion', 1), ('fusion', 1)]
+     0.508 tt_jit_linear_backward                                  xla_ops= 15 [('slice-start', 4), ('slice-done', 4), ('fusion', 2), ('copy-start', 1)]
+     0.039 tt_jit_mul                                              xla_ops=  1 [('mul', 1)]
+     0.026 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.014 tt_jit_sum                                              xla_ops=  2 [('convert_reduce_fusion', 1), ('reshape', 1)]
+     0.228 tt_jit_linear_backward                                  xla_ops= 25 [('copy-start', 4), ('slice-start', 4), ('copy-done', 4), ('slice-done', 4)]
+     0.531 tt_jit_linear_backward                                  xla_ops= 50 [('slice-start', 12), ('slice-done', 12), ('copy', 8), ('fusion', 6)]
+     0.026 tt_jit_sum                                              xla_ops=  2 [('convert_reduce_fusion', 1), ('reshape', 1)]
+     0.108 tt_jit_foreach_add_                                     xla_ops= 43 [('slice-start', 12), ('slice-done', 12), ('add_convert_fusion', 6), ('copy-start', 4)]
+   heavy ops: linear bmm _softmax bmm linear linear gelu linear linear_backward gelu_backward linear_backward linear_backward bmm bmm _softmax_backward_data bmm bmm linear_backward _foreach_add_
+== sdpa_step_deferall_detectdefault: 5.71 ms, 95 aten ops, 13 heavy, 24 modules
+     0.035 tt_jit_to_copy                                          xla_ops=  5 [('fusion', 2), ('copy-start', 1), ('add_rsqrt_fusion', 1), ('copy-done', 1)]
+     0.026 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.151 tt_jit_linear                                           xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.126 tt_jit_scaled_dot_product_cudnn_attention               xla_ops=  6 [('copy', 4), ('fusion', 1), ('scaled_dot_product_cudnn_attention', 1)]
+     0.025 tt_jit_scaled_dot_product_cudnn_attention_as_strided_in xla_ops=  1 [('copy', 1)]
+     0.072 tt_jit_add                                              xla_ops=  6 [('copy-start', 2), ('copy-done', 2), ('as_strided', 1), ('convolution_add_fusion', 1)]
+     0.039 tt_jit_to_copy                                          xla_ops=  1 [('to_copy', 1)]
+     0.024 tt_jit_rsqrt                                            xla_ops=  3 [('multiply_reduce_fusion', 1), ('add_rsqrt_fusion', 1), ('reshape', 1)]
+     0.037 tt_jit_to_copy                                          xla_ops=  2 [('copy', 1), ('multiply_convert_fusion', 1)]
+     0.027 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.196 tt_jit_linear                                           xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.105 tt_jit_gelu                                             xla_ops=  1 [('fusion', 1)]
+     0.228 tt_jit_to_copy                                          xla_ops=  3 [('copy-start', 1), ('copy-done', 1), ('fusion', 1)]
+     0.025 tt_jit_mean                                             xla_ops=  1 [('multiply_reduce_fusion', 1)]
+     0.058 tt_jit_to_copy                                          xla_ops=  1 [('multiply_convert_fusion', 1)]
+     0.411 tt_jit_linear_backward                                  xla_ops=  9 [('copy-start', 3), ('copy-done', 3), ('convolution_bitcast_fusion', 1), ('fusion', 1)]
+     0.508 tt_jit_linear_backward                                  xla_ops= 15 [('slice-start', 4), ('slice-done', 4), ('fusion', 2), ('copy-start', 1)]
+     0.039 tt_jit_mul                                              xla_ops=  1 [('mul', 1)]
+     0.026 tt_jit_mul                                              xla_ops=  1 [('broadcast_multiply_fusion', 1)]
+     0.014 tt_jit_sum                                              xla_ops=  2 [('convert_reduce_fusion', 1), ('reshape', 1)]
+     0.228 tt_jit_linear_backward                                  xla_ops= 25 [('copy-start', 4), ('slice-start', 4), ('copy-done', 4), ('slice-done', 4)]
+     0.622 tt_jit_linear_backward                                  xla_ops= 50 [('copy', 14), ('slice-start', 12), ('slice-done', 12), ('fusion', 3)]
+     0.026 tt_jit_sum                                              xla_ops=  2 [('convert_reduce_fusion', 1), ('reshape', 1)]
+     0.107 tt_jit_foreach_add_                                     xla_ops= 43 [('slice-start', 12), ('slice-done', 12), ('add_convert_fusion', 6), ('copy-start', 4)]
+   heavy ops: linear _scaled_dot_product_cudnn_attention linear linear gelu linear linear_backward gelu_backward linear_backward linear_backward _scaled_dot_product_cudnn_attention_backward linear_backward _foreach_add_
+I0000 00:00:1796203823.022062   16743 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796203823.022147   16743 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=1358
+num_cache_hits=1312 {96.6%}
+num_compilations=46
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

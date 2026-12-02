@@ -26,7 +26,7 @@
    "ATTN": "manual",
    "MODE": "trainer",
    "RUN_TAG": "_seed1_manualattn",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_zxnllg0v"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

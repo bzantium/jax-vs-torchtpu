@@ -85,7 +85,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep3/torch_fuse_matmul.json
   "env": {
    "MODE": "fuse",
    "TORCH_TPU_DEFER_AND_FUSE": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_j_h1z3fb"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
@@ -116,7 +116,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep3/torch_fuse_precision.js
   "env": {
    "MODE": "fuse",
    "TORCH_TPU_DEFER_AND_FUSE": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_j_h1z3fb"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

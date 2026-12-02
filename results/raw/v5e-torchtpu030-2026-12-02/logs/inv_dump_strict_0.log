@@ -1,0 +1,72 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796207772.212086  138295 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796207773.235521  138295 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796207773.237100  138295 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796207773.245346  138295 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796207774.021194  138295 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu torch_tpu ? mode strict allow_excess_precision False
+== dump
+I0000 00:00:1796207774.114263  138475 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796207774.114291  138475 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/investigate/dump/torch_strict_dump.json
+{
+ "dir": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_investigate/mlp_strict_excess0",
+ "modules_after_opt": 17,
+ "modules": [
+  "module_0000.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0003.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0006.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0009.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0012.tt_jit_ones.cl_1030535615.after_optimizations.txt",
+  "module_0013.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0016.tt_jit_pow.cl_1030535615.after_optimizations.txt",
+  "module_0018.tt_jit_mean.cl_1030535615.after_optimizations.txt",
+  "module_0019.tt_jit_add.cl_1030535615.after_optimizations.txt",
+  "module_0021.tt_jit_rsqrt.cl_1030535615.after_optimizations.txt",
+  "module_0025.tt_jit_mul.cl_1030535615.after_optimizations.txt",
+  "module_0027.tt_jit_to_copy.cl_1030535615.after_optimizations.txt",
+  "module_0031.tt_jit_mul.cl_1030535615.after_optimizations.txt",
+  "module_0032.tt_jit_linear.cl_1030535615.after_optimizations.txt",
+  "module_0039.tt_jit_gelu.cl_1030535615.after_optimizations.txt",
+  "module_0040.tt_jit_linear.cl_1030535615.after_optimizations.txt",
+  "module_0045.tt_jit_add.cl_1030535615.after_optimizations.txt"
+ ],
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:36:14",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "strict",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_investigate/mlp_strict_excess0",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "138295"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+I0000 00:00:1796207775.663804  138295 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796207775.663834  138295 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=30
+num_cache_hits=13 {43.3%}
+num_compilations=17
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
