@@ -12,7 +12,8 @@ differ in layout and surface (plotkit's rule: don't reuse the last post's night 
 Program counts come from results/train.tsv (the GPT step, bf16, batch order 1). JAX's count
 there is 2 because of a tiny input-staging module; the step itself is one program, as in the post.
 
-  uv run python analysis/cover.py      # docs/figures/cover_<name>.png and cover_sheet.png
+  uv run python analysis/cover.py      # docs/figures/cover_<name>.png, cover_header.png (the
+                                       # chosen cover without its title) and cover_sheet.png
 """
 import csv
 import os
@@ -81,16 +82,19 @@ def hero_number():
     return fig
 
 
-def isometric():
-    """Four stacks of the same height (the same math), each cut into its programs."""
+def isometric(title=True):
+    """Four stacks of the same height (the same math), each cut into its programs.
+
+    title=False draws the stacks alone, centered: the cover shown above the post, under the
+    page's own title (the titled one stays for cards and link previews)."""
     n = programs()
     fig, ax, s = pk.cover_canvas("mint")
     stacks = [("jax.jit", n["JAX jit"]), ("torch.compile", n["torch.compile"]),
               ("DeferAndFuse", n["torch fuse"]), ("strict eager", n["torch strict"])]  # fmt: skip
-    w, d, H = 7, 7, 32
+    w, d, H = (7, 7, 32) if title else (9, 9, 42)
     c30 = 0.866
     for k, (name, m) in enumerate(stacks):
-        x, y = 104 + k * 14.5, 18 + k * 2.6
+        x, y = (104 + k * 14.5, 18 + k * 2.6) if title else (51.5 + k * 19, 14 + k * 3.4)
         col = s.accent2 if k == 0 else s.accent
         # one slab per program; above 40 programs one slab per 4 (a slab under 1 px wouldn't show),
         # always with a visible gap, so the stack reads finer as the count grows
@@ -100,12 +104,14 @@ def isometric():
         for i in range(slabs):
             pk.iso_box(ax, x, y + i * (h + gap), w, d, h, top=pk.shade(col, 0.4),
                        left=pk.shade(col, -0.15), right=col, zorder=3 + k)  # fmt: skip
-        pk.cover_label(ax, s, x, y - 4.5, name, size=8.5, ha="center", color=s.ink)
-        pk.cover_label(ax, s, x, y + H + w + 4, f"{m}", size=12, ha="center", color=s.ink,
+        big = 1 if title else 1.25
+        pk.cover_label(ax, s, x, y - 4.5 * big, name, size=8.5 * big, ha="center", color=s.ink)
+        pk.cover_label(ax, s, x, y + H + w + 4, f"{m}", size=12 * big, ha="center", color=s.ink,
                        weight="bold")  # fmt: skip
-    pk.cover_title(ax, s, TITLE, sub=SUB, size=25, y=52)
-    pk.cover_label(ax, s, 10, 16, "XLA programs per training step,", size=10)
-    pk.cover_label(ax, s, 10, 11.5, "the same stack height: the same math", size=10)
+    if title:
+        pk.cover_title(ax, s, TITLE, sub=SUB, size=25, y=52)
+        pk.cover_label(ax, s, 10, 16, "XLA programs per training step,", size=10)
+        pk.cover_label(ax, s, 10, 11.5, "the same stack height: the same math", size=10)
     return fig
 
 
@@ -116,6 +122,8 @@ if __name__ == "__main__":
     for name, fn in CANDIDATES.items():
         paths.append(pk.save_cover(fn(), os.path.join(OUT, f"cover_{name}.png")))
         print("wrote", paths[-1])
+    # the chosen cover without its title, for the top of the post
+    print("wrote", pk.save_cover(isometric(title=False), os.path.join(OUT, "cover_header.png")))
     old = os.path.join(OUT, "cover_a.png")   # the current cover, for comparison
     sheet = pk.contact_sheet(paths + ([old] if os.path.exists(old) else []), os.path.join(OUT, "cover_sheet.png"))
     print("wrote", sheet)
