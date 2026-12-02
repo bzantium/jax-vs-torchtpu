@@ -46,7 +46,7 @@ def isometric():
               ("DeferAndFuse", n["torch fuse"]), ("strict eager", n["torch strict"])]  # fmt: skip
     w, d, H = 13, 13, 44
     for k, (name, m) in enumerate(stacks):
-        x, y = 37 + k * 29, 13 + k * 3
+        x, y = 37 + k * 29, 11.5 + k * 3  # the same gap above 438 as below jax.jit
         col = s.accent2 if k == 0 else s.accent
         # one slab per program; above 40 programs one slab per 4 (a slab under 1 px wouldn't show),
         # always with a visible gap, so the stack reads finer as the count grows
