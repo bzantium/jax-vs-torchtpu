@@ -29,7 +29,7 @@
    "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=../results/raw/2026-12-01-v5e/dumps_layout/torch_fuse_in_out",
    "WEIGHT_LAYOUT": "in_out",
    "TORCH_TPU_DEFER_AND_FUSE": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_acn8827d"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

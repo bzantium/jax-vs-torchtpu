@@ -26,7 +26,7 @@
    "MODE": "trainer",
    "RUN_TAG": "_seed1_lbon",
    "LIBTPU_INIT_ARGS": "--xla_tpu_use_enhanced_launch_barrier=true",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_9k48sj_b"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

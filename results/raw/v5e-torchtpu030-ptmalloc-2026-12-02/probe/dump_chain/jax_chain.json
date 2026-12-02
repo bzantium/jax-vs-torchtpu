@@ -1,0 +1,135 @@
+{
+ "tensor/small": {
+  "jit_first_ms": 68.69765500005087,
+  "jit_ms": 0.22202000002380373,
+  "jit_ms_pipe": 0.08725349999849641,
+  "eager_ms": 13.423844000044483,
+  "eager_ms_pipe": 14.798872999972446
+ },
+ "tensor/large": {
+  "jit_first_ms": 320.6461169997965,
+  "jit_ms": 0.5747950000341007,
+  "jit_ms_pipe": 0.3756294499908108,
+  "eager_ms": 14.984808999997767,
+  "eager_ms_pipe": 13.654537000002165,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.36277218400000066,
+   "step_span_ms": 0.36277218400000066,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.3574940349999997,
+   "top_modules": [
+    [
+     "jit_chain_tensor",
+     1.0,
+     0.3628
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.167300906999971,
+   "step_span_ms": 16.135801695999998,
+   "busy_pct": 81.60301641699088,
+   "gaps_in_step_ms": 2.968500789000027,
+   "gap_between_ms": 0.2705844354999972,
+   "top_modules": [
+    [
+     "jit_add",
+     64.0,
+     6.5841
+    ],
+    [
+     "jit_multiply",
+     64.0,
+     6.5832
+    ]
+   ]
+  }
+ },
+ "const/small": {
+  "jit_first_ms": 62.85583499993663,
+  "jit_ms": 0.19983950005553197,
+  "jit_ms_pipe": 0.09992999999894892,
+  "eager_ms": 13.069918999917718,
+  "eager_ms_pipe": 15.638622999995277
+ },
+ "const/large": {
+  "jit_first_ms": 1171.2275290001344,
+  "jit_ms": 0.4404750000048807,
+  "jit_ms_pipe": 0.20008899999766072,
+  "eager_ms": 15.149518499924852,
+  "eager_ms_pipe": 13.459156999988409,
+  "trace_jit": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.18572147833333322,
+   "step_span_ms": 0.18572147833333322,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.2679346755000006,
+   "top_modules": [
+    [
+     "jit_chain_const",
+     1.0,
+     0.1857
+    ]
+   ]
+  },
+  "trace_eager": {
+   "steps": 3,
+   "uneven_steps": false,
+   "modules_per_step": 128.0,
+   "unique_modules": 2,
+   "device_ms_per_step": 13.165220712333324,
+   "step_span_ms": 13.466394919666664,
+   "busy_pct": 97.76351273573971,
+   "gaps_in_step_ms": 0.3011742073333377,
+   "gap_between_ms": 0.27915604100000385,
+   "top_modules": [
+    [
+     "jit_add",
+     64.0,
+     6.5833
+    ],
+    [
+     "jit_multiply",
+     64.0,
+     6.582
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:32:30",
+  "env": {
+   "XLA_FLAGS": "--xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps/chain_jax --xla_dump_hlo_as_text",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "eager_style": "plain"
+ }
+}

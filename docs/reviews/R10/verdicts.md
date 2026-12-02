@@ -1,0 +1,21 @@
+# Round 10 skeptic verdicts
+
+- X1 real, high: E24 covers only GPT train stage + seq-1024 trainer SDPA; block/MLP/manualattn rows uncontrolled; host-bound modes; no CPU in _meta.
+- X2 real, medium: measured spread (+-9-14% on micro rows) exceeds the flat 5% band.
+- X3 real, medium: torch.compile chain is the only workload with a clear excess-precision effect (0.732 vs 0.384 ms); no positive control.
+- X4 real, medium: no threshold for H5's 10% bound or the torch.compile SDPA GPT step.
+- X5 real, low: kernel identity at seq 1024 is a small extra; fits in the 0.2.0 pass.
+- X6 real, medium: strict and fuse call SDPA (tt_jit_scaled_dot_product_cudnn_attention programs in 0.2.0).
+- X7 real, medium: the 18-vs-0 fp32-output matmul count was read by hand; nothing re-derives it.
+- X8 real, low: one setup clause (torch pinned to 2.14.1; 2.15 not measured), not new runs.
+- K1 real, high: cold_compile_cache() disables FX and AOT autograd caches via setdefault.
+- K2 real, medium: before/after under one tag overwrite; no control script.
+- K3 real, medium: jax[tpu]==0.11.2 pins libtpu 0.0.48.*; torch 2.14.1 on PyPI is the CUDA build; unpinned guide line installs jax 0.12.1/libtpu 0.0.53/torch 2.15/torch-tpu 0.3.0.
+- K4 real, medium: the plan doesn't say JAX numbers and ratios come from the new tag.
+- S1 real, medium: duplicated stages (excess, fixes, investigate 5/7, splash); E25 is ~0.67 h.
+- S2 real, high: runs no sentence uses (TorchTPU splash timings, device-batch cause runs, JAX gelusig, E7).
+- S3 refuted: ratios need both sides from the same runtime; JAX rows are the drift column.
+- S4 real, medium: one 0.2.0 pass after the 0.3.0 runs suffices, scoped to the rows the table cites.
+- S6 real, medium: 2.25-2.37 h exceeds the old "under 2 h without asking".
+- T1 real, low: a U-to-sentence map for non-number text, and the table placement.
+- Not verified (low): T2, T3, S5.

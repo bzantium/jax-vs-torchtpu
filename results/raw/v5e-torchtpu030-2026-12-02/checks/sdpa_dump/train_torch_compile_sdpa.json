@@ -1,0 +1,122 @@
+{
+ "cfg": {
+  "vocab": 128,
+  "seq": 256,
+  "batch": 64,
+  "d": 384,
+  "layers": 6,
+  "heads": 6,
+  "steps": 8,
+  "log_every": 50,
+  "dtype": "bf16",
+  "lr": 0.001,
+  "wd": 0.1,
+  "b1": 0.9,
+  "b2": 0.95,
+  "eps": 1e-08,
+  "eval_batches": 20,
+  "seed": 0,
+  "data_seed": 1
+ },
+ "_meta": {
+  "git_sha": "093f91b",
+  "python": "3.13.18",
+  "time": "2026-12-02T14:27:27",
+  "env": {
+   "ATTN": "sdpa",
+   "STEPS": "8",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "compile",
+   "RUN_TAG": "_sdpa",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_checks/gpt_compile_sdpa",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "32333"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "losses": [
+  4.905496597290039,
+  3.959470748901367,
+  4.291759490966797,
+  3.6954054832458496,
+  3.49611234664917,
+  3.418414831161499,
+  3.378925085067749,
+  3.4609415531158447
+ ],
+ "val_loss": 3.3651013493537905,
+ "first_step_ms": 12885.29966499982,
+ "step_ms": 47.919187800016516,
+ "dispatch_ms_per_step": 39.21997220004414,
+ "tokens_per_s": 341908.96699618833,
+ "tflops": 24.300766803221958,
+ "mfu": 0.12335414620924852,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "True",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 6.0,
+  "unique_modules": 6,
+  "device_ms_per_step": 45.9728115234375,
+  "step_span_ms": 46.0313982421875,
+  "busy_pct": 99.87272444247347,
+  "gaps_in_step_ms": 0.05858671875,
+  "gap_between_ms": 2.299778564453125,
+  "top_modules": [
+   [
+    "train_torch_L51_split1_bwd",
+    1.0,
+    17.9063
+   ],
+   [
+    "tt_jit_ones_like",
+    1.0,
+    16.507
+   ],
+   [
+    "train_torch_L51_split0_fwd",
+    1.0,
+    7.2794
+   ],
+   [
+    "tt_jit_execute_as_strided",
+    1.0,
+    4.0078
+   ],
+   [
+    "adam_L648_split2_fwd",
+    1.0,
+    0.2717
+   ],
+   [
+    "train_torch_L138_split3_fwd",
+    1.0,
+    0.0006
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/checks/sdpa_dump/trace_train_torch_compile_sdpa",
+ "first_call_ms": 12885.29966499982
+}

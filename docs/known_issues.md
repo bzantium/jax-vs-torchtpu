@@ -1,8 +1,10 @@
 # Known issues
 
 Things that broke or behaved unexpectedly while building these benchmarks, with the workaround
-used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab TPU v5e-1 image of
-2026-12-01.
+used. First found on TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50 (2026-12-01); each item
+that was checked again says whether it still holds on TorchTPU 0.3.0 (torch 2.15.0), JAX 0.12.1,
+libtpu 0.0.53.2 (2026-12-02, `results/issue_checks.tsv`, `scripts/run_issue_checks.sh`); items
+without a 0.3.0 note were not rechecked.
 
 ## TorchTPU
 
@@ -13,11 +15,11 @@ used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab 
 - **`torch.tpu.optimizers.Sgd` in `SingleTraceTrainer`**: lowers to `aten._fused_sgd_`, which
   aot_autograd rejects (`expected to have an entirely functional graph`). `ReferenceSgd`
   (`torch_tpu._internal.optimizers.sgd`) and `torch.tpu.optimizers.AdamW` work
-  (`bench/mlp_torch.py`).
+  (`bench/mlp_torch.py`). Still fails on 0.3.0.
 - **Segfault at interpreter exit after `SingleTraceTrainer`**: a SIGSEGV in
   `PjRtCApiLoadedExecutable::~PjRtCApiLoadedExecutable` during the final garbage collection
   (`Py_RunMain -> PyGC_Collect`). It happens after the script has saved its results, so the data is
-  fine, but the exit code is 139.
+  fine, but the exit code is 139. Gone on 0.3.0 (exit 0).
 - **PyTorch's compile cache ignores `set_float32_matmul_precision`**: with a warm cache,
   torch.compile reused programs compiled at another precision, so `high` and `highest` gave the
   one-pass error (2.35e-3), even with one setting per fresh process (`bench/precision_per_process`
@@ -47,9 +49,11 @@ used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab 
   after it (`view(): cannot create a view of shape [8, 512, 1024] from the input tensor of shape
   [8, 512, 8, 128] and strides [524288, 128, 65536, 1]`), also with `.contiguous()` before the
   reshape.
-- **`nn.Linear`'s (out, in) weight layout costs time in the second matmul of an MLP**: 182 us
-  against 98 us for the same matmul with an (in, out) weight in DeferAndFuse (E4 in
-  `docs/results.md`). JAX barely notices the layout.
+- **`nn.Linear`'s (out, in) weight layout costs time in an MLP, depending on the mode**: on 0.3.0
+  the MLP forward takes 0.242 ms on the device in DeferAndFuse with (out, in) weights against 0.196
+  with (in, out), and torch.compile goes the other way, 0.192 against 0.238 (`results/layout.tsv`,
+  E4 in `docs/results.md`). JAX moves by 0.011 ms. (On 0.2.0 the second matmul alone took 182 us
+  against 98 us in DeferAndFuse.)
 - **XLA dumps**: `LIBTPU_INIT_ARGS=--xla_dump_to` is rejected (`Unknown command line flag
   'xla_dump_to'`). `TORCH_TPU_INTERNAL_XLA_OPTIONS="xla_dump_to=DIR"` works, but takes a single
   flag: everything after the first `=` becomes the path (a comma-separated second flag ends up in
@@ -81,15 +85,21 @@ used. Versions: TorchTPU 0.2.0 (torch 2.14.1), JAX 0.11.2, libtpu 0.0.50, Colab 
   heartbeat (a small `execute_code` call every 20 minutes) kept it alive.
 - Transparent hugepages are off on the image (JAX warns at startup); it affects startup time only.
 
-## Filed upstream (google-pytorch/torch_tpu, reproduced on 0.3.0)
+## Filed upstream (google-pytorch/torch_tpu), checked on 0.3.0 + torch 2.15.0 (2026-12-02)
 
-- tanh GELU lowered as `x / (1 + exp(-2z))`: [#7277](https://github.com/google-pytorch/torch_tpu/issues/7277)
+- tanh GELU lowered as `x / (1 + exp(-2z))`: [#7277](https://github.com/google-pytorch/torch_tpu/issues/7277).
+  Still holds.
 - `splash_sdpa` has no `setup_context` (no SingleTraceTrainer, no `torch.func`):
   [#7278](https://github.com/google-pytorch/torch_tpu/issues/7278), fix in
-  [#7281](https://github.com/google-pytorch/torch_tpu/pull/7281)
+  [#7281](https://github.com/google-pytorch/torch_tpu/pull/7281). Still holds.
 - SDPA under torch.compile goes through `_scaled_dot_product_cudnn_attention` and copies:
-  [#7279](https://github.com/google-pytorch/torch_tpu/issues/7279)
+  [#7279](https://github.com/google-pytorch/torch_tpu/issues/7279). Not as filed on 0.3.0 for torch.compile
+  at sequence 256: its step no longer has the cudnn op (it uses
+  `scaled_dot_product_fused_attention_overrideable`), though strict eager, DeferAndFuse and the
+  trainer at sequence 1024 still trace a cudnn-named SDPA module. The copies remain: 72 copies tied to attention in the GPT step, which takes 48.4 ms against 19.3 ms
+  with attention written out.
 - the compile cache ignores `allow_excess_precision`:
   [#7280](https://github.com/google-pytorch/torch_tpu/issues/7280), fix in
   [#7282](https://github.com/google-pytorch/torch_tpu/pull/7282) (the `set_float32_matmul_precision`
-  half is already fixed on main after 0.3.0)
+  half is already fixed on main after 0.3.0). The `allow_excess_precision` half still holds on 0.3.0
+  (torch.compile chain: cold off 0.727 ms, cold on 0.381, warm on with the cold-off cache 0.732).

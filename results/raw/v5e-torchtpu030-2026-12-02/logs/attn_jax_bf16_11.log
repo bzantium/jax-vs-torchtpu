@@ -1,0 +1,88 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+step 50 loss 3.2087
+step 100 loss 2.8232
+step 150 loss 2.5602
+step 200 loss 2.4991
+step 250 loss 2.4661
+step 300 loss 2.4178
+step 350 loss 2.3648
+step 400 loss 2.2737
+step 450 loss 2.2141
+step 500 loss 2.1177
+step 550 loss 1.9692
+step 600 loss 1.8937
+step 650 loss 1.7572
+step 700 loss 1.7461
+step 750 loss 1.6358
+step 800 loss 1.5427
+step 850 loss 1.5118
+step 900 loss 1.4752
+step 950 loss 1.4423
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/train_jax_seed11_bf16attn.json {
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:38:57",
+  "env": {
+   "ATTN": "bf16",
+   "DATA_SEED": "11",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "RUN_TAG": "_seed11_bf16attn",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "val_loss": 1.6251181423664094,
+ "first_step_ms": 6756.698563999635,
+ "step_ms": 10.192224684052292,
+ "dispatch_ms_per_step": 6.9265800060193365,
+ "tokens_per_s": 1607499.8842633383,
+ "tflops": 114.25111241415658,
+ "mfu": 0.5799548853510487,
+ "attn": "bf16",
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/trace_train_jax_seed11_bf16attn",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 10.170616050600001,
+  "step_span_ms": 10.619683470600002,
+  "busy_pct": 95.77136718581849,
+  "gaps_in_step_ms": 0.44906742000000016,
+  "gap_between_ms": 0.630520849499997,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    10.1697
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ },
+ "loss@0,100,500,last": [
+  4.903729438781738,
+  2.8232409954071045,
+  2.1176705360412598,
+  1.3919239044189453
+ ]
+}

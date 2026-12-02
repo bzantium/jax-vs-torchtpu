@@ -1,0 +1,91 @@
+{
+ "fuse/train/16384": {
+  "ms": 6.9862294999438745,
+  "p10": 6.934545899912337,
+  "p90": 7.09305289956319,
+  "host_ms": 0.7591099997625861,
+  "ms_pipe": 5.8611179500076105,
+  "peak_mem_bytes": 646371840,
+  "first_ms": 2213.298808000218,
+  "tflops_pipe": 140.6956365433542,
+  "tflops": 118.03702137735739,
+  "pct_peak_flops": 59.91726973469919,
+  "min_gbps": 55.233794996728925,
+  "pct_peak_bw": 6.744053113153715,
+  "intensity": 2137.0434782608695,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 4.185957973766498,
+  "pct_of_roofline": 59.91726973469919,
+  "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/mlp_mem/trace_torch_fuse_train_16384",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 12.0,
+   "unique_modules": 8,
+   "device_ms_per_step": 5.7209777343749995,
+   "step_span_ms": 5.77610859375,
+   "busy_pct": 99.04553630735658,
+   "gaps_in_step_ms": 0.055130859374999994,
+   "gap_between_ms": 1.495543701171875,
+   "top_modules": [
+    [
+     "tt_jit_mm",
+     3.0,
+     2.2972
+    ],
+    [
+     "tt_jit_to_copy",
+     3.0,
+     1.0807
+    ],
+    [
+     "tt_jit_gelu_backward",
+     1.0,
+     0.9067
+    ],
+    [
+     "tt_jit_sum",
+     1.0,
+     0.7482
+    ],
+    [
+     "tt_jit_gelu",
+     1.0,
+     0.4124
+    ],
+    [
+     "tt_jit_mul",
+     1.0,
+     0.1017
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:34:12",
+  "env": {
+   "MLP_WLS": "train",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "fuse",
+   "MLP_TOKENS": "16384",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "134173"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

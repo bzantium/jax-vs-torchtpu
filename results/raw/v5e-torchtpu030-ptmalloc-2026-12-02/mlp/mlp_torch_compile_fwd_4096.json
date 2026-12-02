@@ -1,0 +1,45 @@
+{
+ "compile/fwd/4096": {
+  "ms": 0.7775495001851596,
+  "p10": 0.7649229999287854,
+  "p90": 0.8139559999335688,
+  "host_ms": 0.12373000004117785,
+  "ms_pipe": 0.4149874499944417,
+  "peak_mem_bytes": 43984384,
+  "first_ms": 1763.0928080000103,
+  "tflops_pipe": 165.59410829633623,
+  "tflops": 88.37955232385292,
+  "pct_peak_flops": 44.86271691566139,
+  "min_gbps": 43.15407828313131,
+  "pct_peak_bw": 5.269118227488561,
+  "intensity": 2048.0,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.3488298311472081,
+  "pct_of_roofline": 44.86271691566138
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:34:12",
+  "env": {
+   "MLP_WLS": "fwd",
+   "MODE": "compile",
+   "MLP_TOKENS": "4096",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "25531"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

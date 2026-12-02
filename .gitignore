@@ -8,3 +8,6 @@ bench/data/
 *.trace.json.gz
 *.npz
 .venv/
+
+# downloaded wheels, venvs and package caches for probes
+.cache/

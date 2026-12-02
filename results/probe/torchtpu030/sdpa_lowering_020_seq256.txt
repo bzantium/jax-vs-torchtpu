@@ -1,0 +1,11 @@
+# 0.2.0 trainer GPT step (seq 256), module_0035.tt_jit_proxy_tensor_L1558C0_forward_addcdiv.cl_994787025.after_optimizations.txt
+## custom_call targets
+      1 custom_call_target="AssumeGatherIndicesInBound"
+     72 custom_call_target="ConcatBitcast"
+      1 custom_call_target="GatherScatterIndicesBitpacked"
+## ops tied to SDPA in metadata
+    102 op_name="scaled_dot_product_fused_attention_overrideable/as_strided"
+      6 op_name="scaled_dot_product_fused_attention_overrideable/as_strided_inverse"
+    222 op_name="scaled_dot_product_fused_attention_overrideable/scaled_dot_product_fused_attention_overrideable"
+      6 op_name="scaled_dot_product_fused_attention_overrideable_backward/as_strided"
+    252 op_name="scaled_dot_product_fused_attention_overrideable_backward/scaled_dot_product_fused_attention_overrideable_backward"

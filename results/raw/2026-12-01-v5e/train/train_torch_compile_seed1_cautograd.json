@@ -26,7 +26,7 @@
    "COMPILED_AUTOGRAD": "1",
    "MODE": "compile",
    "RUN_TAG": "_seed1_cautograd",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_awfoxog0"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

@@ -1,5 +1,4 @@
 # Research-loop state
 
-The brief, experiment plan, review ledger and round-by-round journal that drove the experiments and
-the post's revisions. Kept for the record; the results themselves are in
-[docs/results.md](../../docs/results.md).
+The brief, plan, ledger and journal were moved back to [docs/](../../docs/) on 2026-12-02 for the
+TorchTPU 0.3.0 update of the post. They return here when the update is finished.

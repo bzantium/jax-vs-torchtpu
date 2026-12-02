@@ -1,0 +1,146 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796204814.549596   47710 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796204815.500742   47710 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796204815.502125   47710 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+/usr/local/lib/python3.13/dist-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+I0000 00:00:1796204815.512194   47710 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796204816.309792   47710 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu mode compile attn manual
+I0000 00:00:1796204816.563378   47894 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796204816.563405   47894 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+W1202 09:46:57.912000 47710 torch/_logging/_internal.py:1407] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+step 50 loss 3.1835
+step 100 loss 2.8139
+step 150 loss 2.5475
+step 200 loss 2.4990
+step 250 loss 2.4495
+step 300 loss 2.3985
+step 350 loss 2.3431
+step 400 loss 2.2607
+step 450 loss 2.1716
+step 500 loss 2.0542
+step 550 loss 1.9587
+step 600 loss 1.8752
+step 650 loss 1.7846
+step 700 loss 1.6858
+step 750 loss 1.6186
+step 800 loss 1.5593
+step 850 loss 1.5312
+step 900 loss 1.4705
+step 950 loss 1.4655
+USDT:2026-12-02 09:47:31 47710:47710 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796204851.349583   47710 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796204851.349605   47710 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796204851.359051   47710 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796204851.459700   47710 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796204851.676737   47710 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796204851.676780   47710 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796204851.682851   47710 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_09_47_31/<host>.xplane.pb
+I0000 00:00:1796204851.682868   47710 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 09:47:31 47710:47710 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 09:47:31.546270681 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/train_torch_compile_seed1_manualattn.json {
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:47:32",
+  "env": {
+   "ATTN": "manual",
+   "MODE": "compile",
+   "RUN_TAG": "_seed1_manualattn",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "47710"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "val_loss": 1.6344019174575806,
+ "first_step_ms": 14042.920591999973,
+ "step_ms": 19.51203357673013,
+ "dispatch_ms_per_step": 19.206014972917625,
+ "tokens_per_s": 839686.9519299826,
+ "tflops": 59.67973576658559,
+ "mfu": 0.3029428211501806,
+ "attn": "manual",
+ "allow_excess_precision": false,
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "True",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 5.0,
+  "unique_modules": 5,
+  "device_ms_per_step": 17.292756640625,
+  "step_span_ms": 17.342715234375,
+  "busy_pct": 99.71193326376611,
+  "gaps_in_step_ms": 0.04995859375,
+  "gap_between_ms": 2.269722900390625,
+  "top_modules": [
+   [
+    "train_torch_L49_split1_bwd",
+    1.0,
+    7.4374
+   ],
+   [
+    "train_torch_L49_split0_fwd",
+    1.0,
+    7.1844
+   ],
+   [
+    "tt_jit_ones_like",
+    1.0,
+    2.3991
+   ],
+   [
+    "adam_L648_split2_fwd",
+    1.0,
+    0.2713
+   ],
+   [
+    "train_torch_L131_split3_fwd",
+    1.0,
+    0.0006
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/trace_train_torch_compile_seed1_manualattn",
+ "first_call_ms": 14042.920591999973,
+ "loss@0,100,500,last": [
+  4.905465602874756,
+  2.813868522644043,
+  2.054177761077881,
+  1.4057952165603638
+ ]
+}
+I0000 00:00:1796204853.911346   47710 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796204853.911424   47710 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=4650
+num_cache_hits=4601 {98.9%}
+num_compilations=49
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

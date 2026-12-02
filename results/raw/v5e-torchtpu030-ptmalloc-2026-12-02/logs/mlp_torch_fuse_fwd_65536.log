@@ -1,0 +1,28 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796204119.269207   28658 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1202 09:35:20.010907520 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796204120.210231   28658 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796204120.211578   28658 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+/usr/local/lib/python3.13/dist-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+I0000 00:00:1796204120.221362   28658 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796204120.939649   28658 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision False
+torch 2.15.0+cpu mode fuse
+I0000 00:00:1796204122.246794   28853 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796204122.246832   28853 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+fuse fwd 65536 {'ms': 6.839, 'p10': 6.775, 'p90': 6.902, 'host_ms': 0.229, 'ms_pipe': 7.82, 'first_ms': 2054.554, 'tflops_pipe': 140.596, 'tflops': 160.762, 'pct_peak_flops': 81.605, 'min_gbps': 41.702, 'pct_peak_bw': 5.092, 'intensity': 3855.059, 'ridge': 240.537, 'roofline_ms': 5.581, 'pct_of_roofline': 81.605}
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/mlp/mlp_torch_fuse_fwd_65536.json
+I0000 00:00:1796204127.535936   28658 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796204127.536011   28658 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=83
+num_cache_hits=80 {96.3%}
+num_compilations=3
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
