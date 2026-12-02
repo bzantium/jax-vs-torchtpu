@@ -1,15 +1,18 @@
 """Animated mechanism diagrams for the post (schematic, no measured data in them).
 
 program_boundaries_anim: the static program_boundaries diagram, set in motion on one shared clock.
-The same three operations run as one XLA program and as three; each step lights up in the accent\nwhile it runs (a launch, a trip drawn along its arrow, an operation filling its tile) and then\nsettles into the finished diagram. The one
-program reads its input once, keeps intermediates in VMEM and is done; the three programs each wait
-for a launch and make a round trip through HBM. Elapsed-time bars under each side end at the
-schematic total, so the last frame (the poster) shows the conclusion without the motion.
+The same three operations run as one XLA program and as three. Each step lights up while it runs (a
+launch, a trip drawn along its arrow, an operation filling its tile) and then settles into the
+finished diagram. The one program reads its input once, keeps intermediates in VMEM and is done;
+the three programs each wait for a launch and make a round trip through HBM. Elapsed-time bars
+under each side end at the schematic total, so the last frame (the poster) shows the conclusion
+without the motion.
 
   uv run python analysis/animations.py   # docs/figures/program_boundaries_anim[-dark].{mp4,webm,png}
 """
 import os
 
+import matplotlib.pyplot as plt
 import plotkit as pk
 from matplotlib.patches import Rectangle
 
@@ -152,11 +155,16 @@ def program_boundaries_anim():
             p["done"].set_x(p["lx"] + p["total"] * unit_w - 0.8)  # inside the bar's end
             p["done"].set_alpha(pk.beat(i, p["total"] * FRAMES_PER_UNIT, 8, "out"))
 
+    update.frames = max(p["total"] for p in panels) * FRAMES_PER_UNIT + SETTLE + 8
     return fig, update
 
 
 def frames():
-    return 3 * (LAUNCH + 2 * IO + OP) * FRAMES_PER_UNIT + SETTLE + 8
+    """Long enough for the slower panel's last step to settle and its "done" to fade in."""
+    with pk.theme("light"):
+        fig, update = program_boundaries_anim()
+    plt.close(fig)
+    return update.frames
 
 
 if __name__ == "__main__":
