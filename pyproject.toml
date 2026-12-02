@@ -15,4 +15,4 @@ dependencies = [
 package = false
 
 [tool.uv.sources]
-plotkit = { git = "https://github.com/bzantium/plotkit", rev = "v0.3.0" }
+plotkit = { git = "https://github.com/bzantium/plotkit", rev = "v0.4.0" }
