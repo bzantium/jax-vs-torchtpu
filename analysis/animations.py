@@ -1,7 +1,7 @@
 """Animated mechanism diagrams for the post (schematic, no measured data in them).
 
 program_boundaries_anim: the static program_boundaries diagram, set in motion on one shared clock.
-A block of data moves through the same three operations as one XLA program and as three. The one
+The same three operations run as one XLA program and as three; each step lights up in the accent\nwhile it runs (a launch, a trip drawn along its arrow, an operation filling its tile) and then\nsettles into the finished diagram. The one
 program reads its input once, keeps intermediates in VMEM and is done; the three programs each wait
 for a launch and make a round trip through HBM. Elapsed-time bars under each side end at the
 schematic total, so the last frame (the poster) shows the conclusion without the motion.
@@ -22,51 +22,68 @@ FRAMES_PER_UNIT = 2
 OPS = ["matmul", "bias + GELU", "matmul"]
 
 
+SETTLE = 6  # frames for the accent to settle back to the diagram's ink
+
+
 def _label(ax, x, y, s, t, size=9, color=None, **kw):
     return ax.text(x, y, s, fontsize=pk.fs(size), color=color or t.ink, **kw)
 
 
 def _arrow(ax, x0, y0, x1, y1, t):
-    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
-                arrowprops=dict(arrowstyle="->", color=t.ink2, lw=1.1, shrinkA=0, shrinkB=0))  # fmt: skip
+    """A static arrow, drawn faint until the data has made that trip."""
+    a = ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="->", color=t.ink2, lw=1.1, shrinkA=0, shrinkB=0))  # fmt: skip
+    a.arrow_patch.set_alpha(0.25)
+    return a
 
 
-def _segments_one(lx, x1, bw):
-    """(duration, (x0, y0), (x1, y1), lit op index or None, launch index or None) for one program."""
-    bx = [lx + 1.5 + i * (bw + 1.5) for i in range(3)]
-    rx, wx = lx + 2.5, x1 - 2.0
-    segs = [(LAUNCH, (rx, 1.35), (rx, 1.35), None, 0), (IO, (rx, 1.35), (rx, 5.0), None, None)]
-    x = rx
-    for i in range(3):
-        end = bx[i] + bw if i < 2 else wx
-        segs.append((OP, (x, 5.0), (end, 5.0), i, None))
-        if i < 2:
-            segs.append((HOP, (end, 5.0), (bx[i + 1], 5.0), None, None))
-            x = bx[i + 1]
-    segs.append((IO, (wx, 5.0), (wx, 1.35), None, None))
-    return segs
+class Step:
+    """One beat on a panel's clock: a launch (the tick lights up), a trip (its arrow is drawn on) or
+    an operation (its tile fills). Launches and trips, the overhead, light up in the accent while
+    they run and settle into the diagram's ink; the work fills in its own color."""
+
+    def __init__(self, kind, dur, artist, **kw):
+        self.kind, self.dur, self.artist, self.kw, self.start = kind, dur, artist, kw, 0
+
+    def show(self, frame, t):
+        a, kw = self.artist, self.kw
+        s, n = self.start * FRAMES_PER_UNIT, self.dur * FRAMES_PER_UNIT
+        f = pk.beat(frame, s, n)  # eased progress of this step
+        settle = pk.beat(frame, s + n, SETTLE, "out")  # 0 while running, 1 once settled
+        if self.kind == "launch":
+            on = pk.beat(frame, s, n * 0.4, "out")
+            a.set_color(pk.mix(t.ink2, t.orange, on * (1 - settle)))
+        elif self.kind == "trip":
+            (x0, y0), (x1, y1) = kw["path"]
+            a.set_data([x0, x0 + (x1 - x0) * f], [y0, y0 + (y1 - y0) * f])
+            a.set_color(pk.mix(t.orange, t.ink2, settle))
+            a.set_visible(f > 0)
+            kw["arrow"].arrow_patch.set_alpha(0.25 + 0.75 * settle)
+        else:  # an operation: the tile fills left to right in its own color
+            a.set_width(kw["w"] * f)
+            kw["text"].set_color(pk.text_on(kw["color"]) if f > 0.55 else t.ink)
+        return f >= 1 and settle >= 1
 
 
-def _segments_three(lx, bw):
-    segs = []
-    for i in range(3):
-        bx = lx + 0.5 + i * (bw + 1.5)
-        rx, wx = bx + 1.5, bx + bw - 1.5
-        segs += [(LAUNCH, (rx, 1.35), (rx, 1.35), None, i), (IO, (rx, 1.35), (rx, 5.0), None, None),
-                 (OP, (rx, 5.0), (wx, 5.0), i, None), (IO, (wx, 5.0), (wx, 1.35), None, None)]  # fmt: skip
-    return segs
+def _trip(ax, t, x0, y0, x1, y1, arrow, dur):
+    (ln,) = ax.plot([x0, x0], [y0, y0], color=t.orange, lw=2.0, zorder=5, solid_capstyle="round")
+    return Step("trip", dur, ln, path=((x0, y0), (x1, y1)), arrow=arrow)
 
 
-def _at(segs, clock):
-    """Where the data is at ``clock``: (x, y, lit op, launch, finished)."""
-    t0 = 0
-    for dur, (xa, ya), (xb, yb), op, launch in segs:
-        if clock < t0 + dur:
-            f = (clock - t0) / dur
-            return xa + (xb - xa) * f, ya + (yb - ya) * f, op, launch, False
-        t0 += dur
-    _, _, (xb, yb), _, _ = segs[-1]
-    return xb, yb, None, None, True
+def _op(ax, t, bx, y, bw, h, color, name, dur):
+    base = Rectangle((bx, y), bw, h, facecolor=pk.mix(t.bg, color, 0.22), lw=0, zorder=3)
+    fill = Rectangle((bx, y), 0, h, facecolor=color, lw=0, zorder=3.5)
+    ax.add_patch(base)
+    ax.add_patch(fill)
+    text = _label(ax, bx + bw / 2, y + h / 2, name, t, size=8.5, ha="center", va="center", zorder=4)
+    return Step("op", dur, fill, w=bw, color=color, text=text)
+
+
+def _launch(ax, t, x, dur):
+    ax.plot([x + 0.3, x + 0.3], [8.15, 6.6], color=t.ink2, lw=1.1, zorder=2)
+    tick = Rectangle((x, 7.85), 0.6, 0.6, color=t.ink2, lw=0, zorder=3)
+    ax.add_patch(tick)
+    return Step("launch", dur, tick)
 
 
 def program_boundaries_anim():
@@ -81,85 +98,70 @@ def program_boundaries_anim():
     panels = []
     for panel, (x0, x1, title) in enumerate([(3, 47, "One program"), (53, 97, "Three programs")]):
         _label(ax, x0, 9.55, title, t, size=10.5, va="top", weight="semibold")
-        _label(ax, x0, 8.15, "host", t, size=8.5, color=t.ink2, va="center")
-        _label(ax, x0, 5.0, "TPU", t, size=8.5, color=t.ink2, va="center")
-        _label(ax, x0, 1.35, "HBM", t, size=8.5, color=t.ink2, va="center")
-        _label(ax, x0, -1.2, "time", t, size=8.5, color=t.ink2, va="center")
+        for y, s in [(8.15, "host"), (5.0, "TPU"), (1.35, "HBM"), (-1.2, "time")]:
+            _label(ax, x0, y, s, t, size=8.5, color=t.ink2, va="center")
         lx = x0 + 6.0
         w = x1 - lx
         pk.tile(ax, lx, 0.85, w, 1.0, t.gray, alpha=0.35)
         ax.plot([lx, x1], [8.15, 8.15], color=t.grid, lw=1, zorder=1)
         ax.plot([lx, x1], [-1.2, -1.2], color=t.grid, lw=1, zorder=1)
         color = t.blue if panel == 0 else t.gray
-        tiles, ticks = [], []
+        steps = []
         if panel == 0:
-            pk.tile(ax, lx + 0.5, 3.4, w - 1.0, 3.2, t.blue, alpha=0.18)
-            ax.plot([lx + 0.5, lx + 0.5], [8.15, 6.6], color=t.ink2, lw=1.1, zorder=2)
-            ticks.append(Rectangle((lx + 0.2, 7.85), 0.6, 0.6, color=t.ink2, zorder=3))
+            pk.tile(ax, lx + 0.5, 3.4, w - 1.0, 3.2, t.blue, alpha=0.12)
             bw = (w - 6.0) / 3
+            bxs = [lx + 1.5 + i * (bw + 1.5) for i in range(3)]
+            rx, wx = lx + 2.5, x1 - 2.0
+            steps.append(_launch(ax, t, lx + 0.2, LAUNCH))
+            steps.append(_trip(ax, t, rx, 1.85, rx, 4.2, _arrow(ax, rx, 1.85, rx, 4.2, t), IO))
             for i, op in enumerate(OPS):
-                bx = lx + 1.5 + i * (bw + 1.5)
-                tiles.append(Rectangle((bx, 4.2), bw, 1.6, color=color, zorder=3))
-                _label(ax, bx + bw / 2, 5.0, op, t, size=8.5, color=pk.text_on(color), ha="center",
-                       va="center", zorder=4)  # fmt: skip
                 if i:
-                    _arrow(ax, bx - 1.5, 5.0, bx, 5.0, t)
-            _arrow(ax, lx + 2.5, 1.85, lx + 2.5, 4.2, t)
-            _arrow(ax, x1 - 2.0, 4.2, x1 - 2.0, 1.85, t)
-            segs = _segments_one(lx, x1, bw)
+                    hop = _arrow(ax, bxs[i] - 1.5, 5.0, bxs[i], 5.0, t)
+                    steps.append(_trip(ax, t, bxs[i] - 1.5, 5.0, bxs[i], 5.0, hop, HOP))
+                steps.append(_op(ax, t, bxs[i], 4.2, bw, 1.6, color, op, OP))
+            steps.append(_trip(ax, t, wx, 4.2, wx, 1.85, _arrow(ax, wx, 4.2, wx, 1.85, t), IO))
         else:
             bw = (w - 4.0) / 3
             for i, op in enumerate(OPS):
                 bx = lx + 0.5 + i * (bw + 1.5)
-                pk.tile(ax, bx, 3.4, bw, 3.2, t.gray, alpha=0.25)
-                tiles.append(Rectangle((bx + 0.7, 4.2), bw - 1.4, 1.6, color=color, zorder=3))
-                _label(ax, bx + bw / 2, 5.0, op, t, size=8.5, color=pk.text_on(color), ha="center",
-                       va="center", zorder=4)  # fmt: skip
-                ax.plot([bx, bx], [8.15, 6.6], color=t.ink2, lw=1.1, zorder=2)
-                ticks.append(Rectangle((bx - 0.3, 7.85), 0.6, 0.6, color=t.ink2, zorder=3))
-                _arrow(ax, bx + 1.5, 1.85, bx + 1.5, 3.4, t)
-                _arrow(ax, bx + bw - 1.5, 3.4, bx + bw - 1.5, 1.85, t)
-            segs = _segments_three(lx, bw)
-        for p in tiles + ticks:
-            ax.add_patch(p)
-        (dot,) = ax.plot([0], [0], "o", ms=pk.fs(9), color=t.orange, zorder=6)  # round on screen
+                pk.tile(ax, bx, 3.4, bw, 3.2, t.gray, alpha=0.18)
+                rx, wx = bx + 1.5, bx + bw - 1.5
+                steps.append(_launch(ax, t, bx - 0.3, LAUNCH))
+                steps.append(_trip(ax, t, rx, 1.85, rx, 3.4, _arrow(ax, rx, 1.85, rx, 3.4, t), IO))
+                steps.append(_op(ax, t, bx + 0.7, 4.2, bw - 1.4, 1.6, color, op, OP))
+                steps.append(_trip(ax, t, wx, 3.4, wx, 1.85, _arrow(ax, wx, 3.4, wx, 1.85, t), IO))
+        clock = 0
+        for s in steps:
+            s.start, clock = clock, clock + s.dur
         bar = Rectangle((lx, -1.6), 0, 0.8, color=color, zorder=3)
         ax.add_patch(bar)
         done = _label(ax, lx, -1.2, "", t, size=8.5, va="center", ha="right", weight="semibold",
                       color=pk.text_on(color), zorder=4)  # fmt: skip
-        panels.append(dict(lx=lx, w=w, segs=segs, tiles=tiles, ticks=ticks, dot=dot, bar=bar,
-                           done=done, total=sum(s[0] for s in segs)))  # fmt: skip
+        panels.append(dict(lx=lx, w=w, steps=steps, bar=bar, done=done, total=clock))
     longest = max(p["total"] for p in panels)
     unit_w = min(p["w"] for p in panels) / longest  # the same clock scale on both sides
 
     def update(i):
-        clock = i / FRAMES_PER_UNIT
         for p in panels:
-            x, y, op, launch, finished = _at(p["segs"], clock)
-            p["dot"].set_data([x], [y])
-            p["dot"].set_visible(not finished)
-            for k, tile in enumerate(p["tiles"]):
-                tile.set_alpha(1.0 if k == op else 0.45)
-            for k, tick in enumerate(p["ticks"]):
-                tick.set_color(t.orange if k == launch else t.ink2)
-            el = min(clock, p["total"])
+            for s in p["steps"]:
+                s.show(i, t)
+            el = min(i / FRAMES_PER_UNIT, p["total"])  # the clock runs at constant speed
             p["bar"].set_width(el * unit_w)
-            if finished:
-                p["done"].set_text("done")
-                p["done"].set_x(p["lx"] + p["total"] * unit_w - 0.8)  # inside the bar's end
-                for tile in p["tiles"]:
-                    tile.set_alpha(1.0)
+            finished = i / FRAMES_PER_UNIT >= p["total"]
+            p["done"].set_text("done" if finished else "")
+            p["done"].set_x(p["lx"] + p["total"] * unit_w - 0.8)  # inside the bar's end
+            p["done"].set_alpha(pk.beat(i, p["total"] * FRAMES_PER_UNIT, 8, "out"))
 
     return fig, update
 
 
 def frames():
-    return round(max(sum(s[0] for s in _segments_three(0, 1)), 1) * FRAMES_PER_UNIT) + 1
+    return 3 * (LAUNCH + 2 * IO + OP) * FRAMES_PER_UNIT + SETTLE + 8
 
 
 if __name__ == "__main__":
     a = pk.animate(
-        program_boundaries_anim, "program_boundaries_anim", OUT, frames=frames(), fps=30, hold=2.0,
+        program_boundaries_anim, "program_boundaries_anim", OUT, frames=frames(), fps=30, hold=2.0, fade=0.6,
         alt="On one clock, one XLA program reads its input once, runs the three operations through "
             "VMEM and finishes first; three programs each wait for a launch and a round trip through "
             "HBM and finish later (schematic)",
