@@ -1,0 +1,11 @@
+## gpt_trainer_noflash  module_0048.proxy_tensor_L5_split0_fwd
+    70  copy        (no op_name)
+    18  copy        scaled_dot_product_fused_attention_overrideable/as_strided
+    18  copy        cat/cat
+     6  copy        scaled_dot_product_fused_attention_overrideable/as_strided_inverse
+## gpt_trainer_noflash  module_0213.tt_jit_cross_entropy_loss
+     2  copy        (no op_name)
+## gpt_trainer_noflash  module_0168.tt_jit_scaled_dot_product_fused_attention_overrideable
+     4  copy        (no op_name)
+     2  copy        scaled_dot_product_fused_attention_overrideable/as_strided
+     1  copy        scaled_dot_product_fused_attention_overrideable/scaled_dot_product_fused_attention_overrideable

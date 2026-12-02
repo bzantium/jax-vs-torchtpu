@@ -1,0 +1,3 @@
+gpt_trainer_manual	module_0048.proxy_tensor_L5_split0_fwd	bf16=111
+gpt_trainer_manualbf16	module_0048.proxy_tensor_L5_split0_fwd	bf16=117
+gpt_jax_bf16	module_0055.jit_train_step	bf16=111

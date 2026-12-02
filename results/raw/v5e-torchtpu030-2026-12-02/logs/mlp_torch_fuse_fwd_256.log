@@ -1,0 +1,26 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796205926.531651   76821 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1202 10:05:27.294936726 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796205927.494387   76821 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796205927.495841   76821 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796205927.504359   76821 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796205928.297590   76821 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision False
+torch 2.15.0+cpu mode fuse
+I0000 00:00:1796205928.429236   77012 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796205928.429268   77012 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+fuse fwd 256 {'ms': 0.521, 'p10': 0.5, 'p90': 0.612, 'host_ms': 0.155, 'ms_pipe': 0.181, 'first_ms': 560.443, 'tflops_pipe': 23.701, 'tflops': 8.238, 'pct_peak_flops': 4.182, 'min_gbps': 34.189, 'pct_peak_bw': 4.175, 'intensity': 240.941, 'ridge': 240.537, 'roofline_ms': 0.022, 'pct_of_roofline': 4.182}
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/mlp/mlp_torch_fuse_fwd_256.json
+I0000 00:00:1796205930.649481   76821 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796205930.649518   76821 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=83
+num_cache_hits=80 {96.3%}
+num_compilations=3
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

@@ -1,0 +1,29 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796206240.741721   91140 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796206241.672896   91140 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796206241.674343   91140 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796206241.682893   91140 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796206242.452633   91140 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision False
+torch 2.15.0+cpu mode trainer
+/content/jvt/bench/mlp_torch.py:84: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// SingleTraceTrainer is experimental and subject to change: SingleTraceTrainer is experimental and may change or be removed without notice.
+  tr = torch.tpu.optimizers.SingleTraceTrainer(
+/content/jvt/bench/mlp_torch.py:90: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// make_compiled_train_step is experimental and subject to change: make_compiled_train_step() is experimental and may change or be removed without notice.
+  step = tr.make_compiled_train_step(example_inputs=x)
+I0000 00:00:1796206242.943017   91140 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796206242.943050   91140 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+trainer train 4096 {'ms': 2.001, 'p10': 1.962, 'p90': 2.07, 'host_ms': 0.295, 'ms_pipe': 1.356, 'first_ms': 3910.582, 'tflops_pipe': 152.004, 'tflops': 103.048, 'pct_peak_flops': 52.308, 'min_gbps': 67.088, 'pct_peak_bw': 8.191, 'intensity': 1536.0, 'ridge': 240.537, 'roofline_ms': 1.046, 'pct_of_roofline': 52.308}
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/mlp/mlp_torch_trainer_train_4096.json
+I0000 00:00:1796206247.666969   91140 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796206247.667020   91140 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=1
+num_cache_hits=0 {0.0%}
+num_compilations=1
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

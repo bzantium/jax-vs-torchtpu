@@ -45,6 +45,9 @@ def main(d):
             np.savez(os.path.join(d, "_tmp_tpu_adamw.npz"), **tt)
             out[mode]["tpu_adamw"] = compare(np.load(os.path.join(d, "_tmp_tpu_adamw.npz")), j, "adamw")
             os.remove(os.path.join(d, "_tmp_tpu_adamw.npz"))
+    # provenance of every input (bench/parity_*.py write <name>.meta.json next to each npz)
+    out["_meta"] = {os.path.basename(f)[:-len(".meta.json")]: json.load(open(f))["_meta"]
+                    for f in sorted(glob.glob(os.path.join(d, "parity_*.meta.json")))}
     json.dump(out, open(os.path.join(d, "parity_summary.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 

@@ -28,7 +28,7 @@ from torch.utils._python_dispatch import TorchDispatchMode
 
 import bench_torch  # noqa: E402
 from bench_torch import BLOCK, Block, DEV, profile, sync  # noqa: E402
-from common import timeit  # noqa: E402
+from common import meta, timeit  # noqa: E402
 
 OUT = os.environ.get("BENCH_OUT", "results_probe")
 DETECT = os.environ.get("TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS", "default")
@@ -132,7 +132,7 @@ def main():
             print(f"   {s['ms']:7.3f} {s['module'][:55]:55} xla_ops={s['xla_ops']:3d} {s['top']}")
         print("   heavy ops:", " ".join(r["heavy_op_list"]))
     os.makedirs(OUT, exist_ok=True)
-    json.dump(res, open(os.path.join(OUT, f"probe_detect{DETECT}.json"), "w"), indent=1)
+    json.dump({**res, "_meta": meta()}, open(os.path.join(OUT, f"probe_detect{DETECT}.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

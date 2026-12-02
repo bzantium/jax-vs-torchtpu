@@ -1,0 +1,112 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796209015.139413  167242 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796209016.065455  167242 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796209016.066819  167242 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796209016.075366  167242 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796209016.852042  167242 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu mode trainer attn sdpa
+I0000 00:00:1796209017.472667  167426 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796209017.472710  167426 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+/content/jvt/bench/train_torch.py:106: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// AdamW is experimental and subject to change: AdamW is experimental and may change or be removed without notice.
+  topt = torch.tpu.optimizers.AdamW(lr=CFG["lr"], weight_decay=CFG["wd"], beta1=CFG["b1"],
+/content/jvt/bench/train_torch.py:109: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// SingleTraceTrainer is experimental and subject to change: SingleTraceTrainer is experimental and may change or be removed without notice.
+  trainer = torch.tpu.optimizers.SingleTraceTrainer(
+/content/jvt/bench/train_torch.py:113: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// make_compiled_train_step is experimental and subject to change: make_compiled_train_step() is experimental and may change or be removed without notice.
+  train_step = trainer.make_compiled_train_step(example_inputs=example)
+USDT:2026-12-02 10:57:11 167242:167242 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796209031.217916  167242 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796209031.217928  167242 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796209031.226382  167242 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796209031.623281  167242 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796209031.870871  167242 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796209031.870913  167242 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796209031.881895  167242 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_10_57_11/<host>.xplane.pb
+I0000 00:00:1796209031.881913  167242 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 10:57:11 167242:167242 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 10:57:11.773996573 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+/content/jvt/bench/train_torch.py:115: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// params is experimental and subject to change: params is experimental and may change or be removed without notice.
+  params_now = lambda: trainer.params
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dump_s1024/train_torch_trainer_s1024.json {
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:57:13",
+  "env": {
+   "STEPS": "8",
+   "GPT_HEADS": "12",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "GPT_D": "768",
+   "MODE": "trainer",
+   "RUN_TAG": "_s1024",
+   "GPT_SEQ": "1024",
+   "GPT_BATCH": "16",
+   "GPT_LAYERS": "6",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_scale/gpt_trainer_s1024",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "167242"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "val_loss": 3.555831229686737,
+ "first_step_ms": 12529.902005000622,
+ "step_ms": 78.18399979987589,
+ "dispatch_ms_per_step": 62.82442700012325,
+ "tokens_per_s": 209556.94313334438,
+ "tflops": 65.38530693171462,
+ "mfu": 0.33190511132850065,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "trace_ms": 935.9612850003032,
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 74.84348417968751,
+  "step_span_ms": 74.84348417968751,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 4.117811767578125,
+  "top_modules": [
+   [
+    "proxy_tensor_L5_split0_fwd",
+    1.0,
+    74.8435
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dump_s1024/trace_train_torch_trainer_s1024",
+ "first_call_ms": 11593.940720000319,
+ "loss@0,100,500,last": [
+  4.93912935256958,
+  3.957763671875
+ ]
+}
+I0000 00:00:1796209034.729520  167242 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796209034.729561  167242 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=3362
+num_cache_hits=3321 {98.7%}
+num_compilations=41
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

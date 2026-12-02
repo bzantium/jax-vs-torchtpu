@@ -42,7 +42,7 @@
   "time": "2026-12-01T12:49:02",
   "env": {
    "MODE": "compile",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_pd6xilsz"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

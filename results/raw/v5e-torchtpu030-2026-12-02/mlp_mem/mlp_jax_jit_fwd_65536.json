@@ -1,0 +1,54 @@
+{
+ "jit/fwd/65536": {
+  "ms": 6.427744500342669,
+  "p10": 6.3868879999972705,
+  "p90": 6.468182999742567,
+  "host_ms": 0.11337500018271385,
+  "ms_pipe": 6.133087499983958,
+  "peak_mem_bytes": 421444608,
+  "first_ms": 1122.8821329996208,
+  "tflops_pipe": 179.27538581161215,
+  "tflops": 171.05714574021792,
+  "pct_peak_flops": 86.83103844681112,
+  "min_gbps": 44.37212337621619,
+  "pct_peak_bw": 5.417841682077679,
+  "intensity": 3855.0588235294117,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 5.58127729835533,
+  "pct_of_roofline": 86.8310384468111,
+  "xla_flops": 1104209248256.0,
+  "xla_bytes": 1695558656.0,
+  "xla_mem": {
+   "argument_size_in_bytes": 150996992,
+   "output_size_in_bytes": 134217728,
+   "temp_size_in_bytes": 536903680,
+   "alias_size_in_bytes": 0,
+   "generated_code_size_in_bytes": 2721792
+  }
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:33:08",
+  "env": {
+   "MLP_WLS": "fwd",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MLP_TOKENS": "65536",
+   "MLP_JAX_MODES": "jit",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

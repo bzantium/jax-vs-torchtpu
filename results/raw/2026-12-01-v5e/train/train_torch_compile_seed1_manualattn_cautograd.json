@@ -27,7 +27,7 @@
    "COMPILED_AUTOGRAD": "1",
    "MODE": "compile",
    "RUN_TAG": "_seed1_manualattn_cautograd",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_4gpiorel"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

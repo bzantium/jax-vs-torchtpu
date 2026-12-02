@@ -24,7 +24,7 @@
   "env": {
    "MODE": "fuse",
    "TORCH_TPU_DEFER_AND_FUSE": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_zplbx4_o"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

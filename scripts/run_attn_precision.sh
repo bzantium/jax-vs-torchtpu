@@ -6,6 +6,7 @@
 #   GIT_SHA=... bash scripts/run_attn_precision.sh RUN_NAME
 set -u
 cd "$(dirname "$0")/.."
+source scripts/env_tpu.sh
 RAW=$PWD/results/raw/${1:?run name}; L=$RAW/logs; T=$RAW/train
 export GIT_SHA=${GIT_SHA:-unknown}
 cd bench

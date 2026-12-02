@@ -1,0 +1,55 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796205455.325477   66607 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796205456.282924   66607 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796205456.284350   66607 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796205456.292199   66607 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796205457.071761   66607 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu torch_tpu ? mode compile allow_excess_precision False
+== recompile
+I0000 00:00:1796205457.167430   66787 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796205457.167453   66787 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/recompile64/torch_compile_recompile.json
+{
+ "shapes": 24,
+ "first_pass_ms": 14023.43160099963,
+ "second_pass_ms": 10.768249000193464,
+ "recompile_limit": 64,
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:57:51",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "compile",
+   "RECOMPILE_LIMIT": "64",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "66607"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+I0000 00:00:1796205472.658355   66607 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796205472.658386   66607 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=53
+num_cache_hits=1 {1.8%}
+num_compilations=52
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

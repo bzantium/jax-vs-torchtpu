@@ -83,7 +83,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep2/torch_strict_matmul.jso
   "time": "2026-12-01T12:41:25",
   "env": {
    "MODE": "strict",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_4codoslu"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
@@ -113,7 +113,7 @@ saved /content/jvt/results/raw/2026-12-01-v5e/bench/rep2/torch_strict_precision.
   "time": "2026-12-01T12:41:28",
   "env": {
    "MODE": "strict",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_4codoslu"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

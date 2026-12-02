@@ -1,0 +1,121 @@
+{
+ "jit/fwd/1024": {
+  "ms": 0.3280555001765606,
+  "p10": 0.3028790001735615,
+  "p90": 0.34655189965633326,
+  "host_ms": 0.09200550039167865,
+  "ms_pipe": 0.13844000000062806,
+  "peak_mem_bytes": 27548160,
+  "first_ms": 1352.1112939997693,
+  "tflops_pipe": 124.09613683850087,
+  "tflops": 52.368788740788474,
+  "pct_peak_flops": 26.58314149278603,
+  "min_gbps": 63.926744068345315,
+  "pct_peak_bw": 7.805463256208219,
+  "intensity": 819.2,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.08720745778680203,
+  "pct_of_roofline": 26.583141492786027,
+  "xla_flops": 17286823936.0,
+  "xla_bytes": 106981888.0,
+  "xla_mem": {
+   "argument_size_in_bytes": 18876416,
+   "output_size_in_bytes": 2097152,
+   "temp_size_in_bytes": 0,
+   "alias_size_in_bytes": 0,
+   "generated_code_size_in_bytes": 2520576
+  },
+  "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/excess/mlp_jax_off/trace_jax_jit_fwd_1024",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.12863103480000043,
+   "step_span_ms": 0.12863103480000043,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.2662199432499995,
+   "top_modules": [
+    [
+     "jit_mlp",
+     1.0,
+     0.1286
+    ]
+   ]
+  },
+  "rel_err_vs_f64": 0.004265317497710279
+ },
+ "jit/train/1024": {
+  "ms": 0.6186850000631239,
+  "p10": 0.6059511003513762,
+  "p90": 0.6476579001173377,
+  "host_ms": 0.06400999973266153,
+  "ms_pipe": 0.37048144999971555,
+  "peak_mem_bytes": 62628864,
+  "first_ms": 1592.481654999574,
+  "tflops_pipe": 139.11521765000532,
+  "tflops": 83.30508667050512,
+  "pct_peak_flops": 42.28684602563712,
+  "min_gbps": 115.24955024402564,
+  "pct_peak_bw": 14.071984156779688,
+  "intensity": 722.8235294117648,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.2616223733604061,
+  "pct_of_roofline": 42.28684602563712,
+  "xla_flops": 52019863552.0,
+  "xla_bytes": 199287808.0,
+  "xla_mem": {
+   "argument_size_in_bytes": 18876416,
+   "output_size_in_bytes": 16780288,
+   "temp_size_in_bytes": 442368,
+   "alias_size_in_bytes": 0,
+   "generated_code_size_in_bytes": 4378624
+  },
+  "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/excess/mlp_jax_off/trace_jax_jit_train_1024",
+  "trace_stats": {
+   "steps": 5,
+   "uneven_steps": false,
+   "modules_per_step": 1.0,
+   "unique_modules": 1,
+   "device_ms_per_step": 0.35273714720000027,
+   "step_span_ms": 0.35273714720000027,
+   "busy_pct": 100.0,
+   "gaps_in_step_ms": 0.0,
+   "gap_between_ms": 0.41092166474999975,
+   "top_modules": [
+    [
+     "jit_train_step",
+     1.0,
+     0.3527
+    ]
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:27:33",
+  "env": {
+   "MLP_WLS": "fwd,train",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "XLA_FLAGS": "--xla_allow_excess_precision=false",
+   "MLP_TOKENS": "1024",
+   "MLP_JAX_MODES": "jit",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

@@ -52,7 +52,7 @@
   "env": {
    "MODE": "strict",
    "ALLOW_EXCESS_PRECISION": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_f3j31ady"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

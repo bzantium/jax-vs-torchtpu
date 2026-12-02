@@ -1,0 +1,40 @@
+{
+ "medium": {
+  "ms": 1.062605500067093,
+  "ms_pipe": 0.7410473999982514,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.6115345000334855,
+  "ms_pipe": 2.199088849999953,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.859489500006475,
+  "ms_pipe": 4.474646700003859,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:29:53",
+  "env": {
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "16219"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

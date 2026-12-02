@@ -1,0 +1,90 @@
+{
+ "cfg": {
+  "vocab": 128,
+  "seq": 256,
+  "batch": 64,
+  "d": 384,
+  "layers": 6,
+  "heads": 6,
+  "steps": 8,
+  "log_every": 50,
+  "dtype": "bf16",
+  "lr": 0.001,
+  "wd": 0.1,
+  "b1": 0.9,
+  "b2": 0.95,
+  "eps": 1e-08,
+  "eval_batches": 20,
+  "seed": 0,
+  "data_seed": 1
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T11:01:07",
+  "env": {
+   "STEPS": "8",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "trainer",
+   "RUN_TAG": "_exit",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "172606"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "losses": [
+  4.905496597290039,
+  3.959686756134033,
+  4.289665222167969,
+  3.6943626403808594,
+  3.4956603050231934,
+  3.4182448387145996,
+  3.3789265155792236,
+  3.460775375366211
+ ],
+ "val_loss": 3.3652947187423705,
+ "first_step_ms": 16255.048540999269,
+ "step_ms": 17.730034399937722,
+ "dispatch_ms_per_step": 14.591434800240677,
+ "tokens_per_s": 924081.6814240105,
+ "tflops": 65.6779892165404,
+ "mfu": 0.33339080820578876,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "trace_ms": 915.136347999578,
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 14.5749783203125,
+  "step_span_ms": 14.5749783203125,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 4.119265625,
+  "top_modules": [
+   [
+    "proxy_tensor_L5_split0_fwd",
+    1.0,
+    14.575
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/issues/exit/trace_train_torch_trainer_exit",
+ "first_call_ms": 15339.91219299969
+}

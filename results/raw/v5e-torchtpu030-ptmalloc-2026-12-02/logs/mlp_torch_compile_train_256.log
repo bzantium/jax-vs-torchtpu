@@ -1,0 +1,28 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796204169.073705   31022 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796204170.062146   31022 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796204170.063566   31022 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+/usr/local/lib/python3.13/dist-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+I0000 00:00:1796204170.073438   31022 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796204170.871463   31022 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+allow_excess_precision False
+torch 2.15.0+cpu mode compile
+W1202 09:36:11.239000 31022 torch/_logging/_internal.py:1407] [1/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+I0000 00:00:1796204171.460422   31022 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796204171.460446   31022 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+compile train 256 {'ms': 1.116, 'p10': 1.083, 'p90': 1.169, 'host_ms': 0.778, 'ms_pipe': 0.81, 'first_ms': 2462.223, 'tflops_pipe': 15.904, 'tflops': 11.544, 'pct_peak_flops': 5.86, 'min_gbps': 49.789, 'pct_peak_bw': 6.079, 'intensity': 231.849, 'ridge': 240.537, 'roofline_ms': 0.068, 'pct_of_roofline': 6.079}
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/mlp/mlp_torch_compile_train_256.json
+I0000 00:00:1796204174.542125   31022 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796204174.542225   31022 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=88
+num_cache_hits=83 {94.3%}
+num_compilations=5
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

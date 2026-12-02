@@ -1,0 +1,155 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796203632.865852   13949 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796203633.814322   13949 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796203633.815743   13949 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+/usr/local/lib/python3.13/dist-packages/torch_tpu/__init__.py:40: UserWarning: //TorchTpu/Performance/TcMalloc// tcmalloc is not loaded; TorchTPU host performance may be degraded due to glibc ptmalloc contention. Preload libtcmalloc before starting Python (e.g. LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4), or set PYTHONWARNINGS="ignore://TorchTpu/Performance/TcMalloc/" to suppress this warning.
+  _tcmalloc_check.check_tcmalloc()
+I0000 00:00:1796203633.824855   13949 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796203634.549016   13949 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu torch_tpu ? mode compile allow_excess_precision False
+== matmul
+I0000 00:00:1796203634.565218   14129 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796203634.565235   14129 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/rep2/torch_compile_matmul.json
+{
+ "1024": {
+  "ms": 0.30601499997828796,
+  "ms_pipe": 0.09913949999713623,
+  "tflops": 7.017576419954466,
+  "tflops_pipe": 21.661231376616108
+ },
+ "2048": {
+  "ms": 0.3470700000320903,
+  "ms_pipe": 0.10491650000403752,
+  "tflops": 49.49972392431365,
+  "tflops_pipe": 163.7480204099342
+ },
+ "4096": {
+  "ms": 1.0172799999850213,
+  "ms_pipe": 0.7366049499978544,
+  "tflops": 135.10435030082542,
+  "tflops_pipe": 186.58434683665962
+ },
+ "8192": {
+  "ms": 6.27788999997847,
+  "ms_pipe": 5.913290649999681,
+  "tflops": 175.14031430620332,
+  "tflops_pipe": 185.93904694606198
+ },
+ "1000": {
+  "ms": 0.34655500002145345,
+  "ms_pipe": 0.10208400000237816,
+  "tflops": 5.771089725660257,
+  "tflops_pipe": 19.591708788384153
+ },
+ "2000": {
+  "ms": 0.3813149999700727,
+  "ms_pipe": 0.10421750000091379,
+  "tflops": 41.96005927187693,
+  "tflops_pipe": 153.52507975973046
+ },
+ "4000": {
+  "ms": 1.0047654999993938,
+  "ms_pipe": 0.7168779500034361,
+  "tflops": 127.39290909180025,
+  "tflops_pipe": 178.55201153750994
+ },
+ "4100": {
+  "ms": 1.0925155000336417,
+  "ms_pipe": 0.7891299499988236,
+  "tflops": 126.16937699808877,
+  "tflops_pipe": 174.6759199802333
+ },
+ "8000": {
+  "ms": 5.914235000034296,
+  "ms_pipe": 5.529628649998131,
+  "tflops": 173.14158128550218,
+  "tflops_pipe": 185.18422570751585
+ },
+ "8200": {
+  "ms": 6.557934999989357,
+  "ms_pipe": 6.120941649999168,
+  "tflops": 168.1529322876469,
+  "tflops_pipe": 180.1579010314777
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:27:28",
+  "env": {
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "13949"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+== precision
+/usr/local/lib/python3.13/dist-packages/torch/_ops.py:916: UserWarning: //TorchTpu/Performance// TPU is using HIGH precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return self._op(*args, **kwargs)
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/rep2/torch_compile_precision.json
+{
+ "medium": {
+  "ms": 1.0504290000312722,
+  "ms_pipe": 0.7464474499954576,
+  "rel_max_err": 0.002351916828734253
+ },
+ "high": {
+  "ms": 2.56059999998115,
+  "ms_pipe": 2.2044528999970225,
+  "rel_max_err": 1.3041545893200964e-05
+ },
+ "highest": {
+  "ms": 4.887530000019069,
+  "ms_pipe": 4.485079750003251,
+  "rel_max_err": 5.67564902888794e-07
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:27:39",
+  "env": {
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "13949"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+I0000 00:00:1796203660.925614   13949 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796203660.925707   13949 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=53
+num_cache_hits=20 {37.7%}
+num_compilations=33
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

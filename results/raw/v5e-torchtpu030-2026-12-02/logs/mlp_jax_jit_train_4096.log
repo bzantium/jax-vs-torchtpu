@@ -1,0 +1,5 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+jit train 4096 {'ms': 1.434, 'p10': 1.426, 'p90': 1.464, 'host_ms': 0.056, 'ms_pipe': 1.164, 'first_ms': 2122.341, 'tflops_pipe': 177.092, 'tflops': 143.807, 'pct_peak_flops': 72.998, 'min_gbps': 93.624, 'pct_peak_bw': 11.432, 'intensity': 1536.0, 'ridge': 240.537, 'roofline_ms': 1.046, 'pct_of_roofline': 72.998, 'xla_flops': 207299280896.0, 'xla_bytes': 444728320.0}
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/mlp/mlp_jax_jit_train_4096.json

@@ -1,0 +1,1911 @@
+{
+ "sdpa_fwd_detect0": {
+  "ms": 1.786880000054225,
+  "aten_ops": 33,
+  "heavy_ops": 6,
+  "modules": 1,
+  "heavy_op_list": [
+   "linear",
+   "_scaled_dot_product_cudnn_attention",
+   "linear",
+   "linear",
+   "gelu",
+   "linear"
+  ],
+  "aten_op_list": [
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "_scaled_dot_product_cudnn_attention",
+   "transpose",
+   "view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_add",
+    "ms": 0.8927,
+    "xla_ops": 44,
+    "top": [
+     [
+      "slice-start",
+      8
+     ],
+     [
+      "slice-done",
+      8
+     ],
+     [
+      "copy",
+      7
+     ],
+     [
+      "fusion",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ "sdpa_step_detect0": {
+  "ms": 5.854169000031106,
+  "aten_ops": 95,
+  "heavy_ops": 13,
+  "modules": 24,
+  "heavy_op_list": [
+   "linear",
+   "_scaled_dot_product_cudnn_attention",
+   "linear",
+   "linear",
+   "gelu",
+   "linear",
+   "linear_backward",
+   "gelu_backward",
+   "linear_backward",
+   "linear_backward",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "linear_backward",
+   "_foreach_add_"
+  ],
+  "aten_op_list": [
+   "_record_function_enter_new",
+   "_record_function_exit",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "_scaled_dot_product_cudnn_attention",
+   "detach",
+   "transpose",
+   "view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "detach",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "ones_like",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "linear_backward",
+   "detach",
+   "gelu_backward",
+   "linear_backward",
+   "detach",
+   "mul",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_to_copy",
+   "mul",
+   "mul",
+   "sum",
+   "detach",
+   "pow",
+   "mul",
+   "mul",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "add",
+   "_to_copy",
+   "add",
+   "linear_backward",
+   "detach",
+   "view",
+   "transpose",
+   "detach",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "cat",
+   "linear_backward",
+   "detach",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_record_function_enter_new",
+   "_foreach_add_",
+   "_record_function_exit"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0356,
+    "xla_ops": 5,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0264,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1513,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention",
+    "ms": 0.1265,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy",
+      4
+     ],
+     [
+      "fusion",
+      1
+     ],
+     [
+      "scaled_dot_product_cudnn_attention",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention_as_strided_inverse",
+    "ms": 0.0259,
+    "xla_ops": 1,
+    "top": [
+     [
+      "copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_add",
+    "ms": 0.072,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy-start",
+      2
+     ],
+     [
+      "copy-done",
+      2
+     ],
+     [
+      "as_strided",
+      1
+     ],
+     [
+      "convolution_add_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0394,
+    "xla_ops": 1,
+    "top": [
+     [
+      "to_copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_rsqrt",
+    "ms": 0.0239,
+    "xla_ops": 3,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0374,
+    "xla_ops": 2,
+    "top": [
+     [
+      "copy",
+      1
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0268,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1959,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_gelu",
+    "ms": 0.1059,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.228,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mean",
+    "ms": 0.025,
+    "xla_ops": 1,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0581,
+    "xla_ops": 1,
+    "top": [
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.4116,
+    "xla_ops": 9,
+    "top": [
+     [
+      "copy-start",
+      3
+     ],
+     [
+      "copy-done",
+      3
+     ],
+     [
+      "convolution_bitcast_fusion",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.5078,
+    "xla_ops": 15,
+    "top": [
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ],
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0391,
+    "xla_ops": 1,
+    "top": [
+     [
+      "mul",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0267,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0136,
+    "xla_ops": 2,
+    "top": [
+     [
+      "convert_reduce_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.2284,
+    "xla_ops": 25,
+    "top": [
+     [
+      "copy-start",
+      4
+     ],
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "copy-done",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.6217,
+    "xla_ops": 50,
+    "top": [
+     [
+      "copy",
+      14
+     ],
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "fusion",
+      3
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0262,
+    "xla_ops": 2,
+    "top": [
+     [
+      "convert_reduce_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_foreach_add_",
+    "ms": 0.1073,
+    "xla_ops": 43,
+    "top": [
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "add_convert_fusion",
+      6
+     ],
+     [
+      "copy-start",
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "manual_fwd_detect0": {
+  "ms": 1.9072700001743215,
+  "aten_ops": 55,
+  "heavy_ops": 8,
+  "modules": 1,
+  "heavy_op_list": [
+   "linear",
+   "bmm",
+   "_softmax",
+   "bmm",
+   "linear",
+   "linear",
+   "gelu",
+   "linear"
+  ],
+  "aten_op_list": [
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "transpose",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "mul",
+   "ones",
+   "tril",
+   "bitwise_not",
+   "masked_fill",
+   "_softmax",
+   "expand",
+   "view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_add",
+    "ms": 0.8645,
+    "xla_ops": 54,
+    "top": [
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "fusion",
+      9
+     ],
+     [
+      "copy",
+      6
+     ]
+    ]
+   }
+  ]
+ },
+ "manual_step_detect0": {
+  "ms": 6.09631949987488,
+  "aten_ops": 137,
+  "heavy_ops": 19,
+  "modules": 29,
+  "heavy_op_list": [
+   "linear",
+   "bmm",
+   "_softmax",
+   "bmm",
+   "linear",
+   "linear",
+   "gelu",
+   "linear",
+   "linear_backward",
+   "gelu_backward",
+   "linear_backward",
+   "linear_backward",
+   "bmm",
+   "bmm",
+   "_softmax_backward_data",
+   "bmm",
+   "bmm",
+   "linear_backward",
+   "_foreach_add_"
+  ],
+  "aten_op_list": [
+   "_record_function_enter_new",
+   "_record_function_exit",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "transpose",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "mul",
+   "ones",
+   "tril",
+   "bitwise_not",
+   "masked_fill",
+   "_softmax",
+   "detach",
+   "expand",
+   "view",
+   "expand",
+   "clone",
+   "_unsafe_view",
+   "bmm",
+   "_unsafe_view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "detach",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "ones_like",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "linear_backward",
+   "detach",
+   "gelu_backward",
+   "linear_backward",
+   "detach",
+   "mul",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_to_copy",
+   "mul",
+   "mul",
+   "sum",
+   "detach",
+   "pow",
+   "mul",
+   "mul",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "add",
+   "_to_copy",
+   "add",
+   "linear_backward",
+   "detach",
+   "view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "transpose",
+   "bmm",
+   "transpose",
+   "bmm",
+   "view",
+   "view",
+   "detach",
+   "_softmax_backward_data",
+   "masked_fill",
+   "mul",
+   "view",
+   "transpose",
+   "bmm",
+   "transpose",
+   "bmm",
+   "view",
+   "view",
+   "transpose",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "transpose",
+   "view",
+   "transpose",
+   "clone",
+   "_unsafe_view",
+   "cat",
+   "linear_backward",
+   "detach",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_record_function_enter_new",
+   "_foreach_add_",
+   "_record_function_exit"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0356,
+    "xla_ops": 5,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0262,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.151,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.0347,
+    "xla_ops": 4,
+    "top": [
+     [
+      "copy",
+      2
+     ],
+     [
+      "slice-start",
+      1
+     ],
+     [
+      "slice-done",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.0251,
+    "xla_ops": 3,
+    "top": [
+     [
+      "slice-start",
+      1
+     ],
+     [
+      "slice-done",
+      1
+     ],
+     [
+      "copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0758,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "convolution_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_bitwise_not",
+    "ms": 0.0008,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_softmax",
+    "ms": 0.1618,
+    "xla_ops": 8,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy",
+      1
+     ],
+     [
+      "convert",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.0343,
+    "xla_ops": 4,
+    "top": [
+     [
+      "copy",
+      2
+     ],
+     [
+      "slice-start",
+      1
+     ],
+     [
+      "slice-done",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_copy__as_strided",
+    "ms": 0.086,
+    "xla_ops": 4,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ],
+     [
+      "copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_add",
+    "ms": 0.072,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy-start",
+      2
+     ],
+     [
+      "copy-done",
+      2
+     ],
+     [
+      "as_strided",
+      1
+     ],
+     [
+      "convolution_add_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0393,
+    "xla_ops": 1,
+    "top": [
+     [
+      "to_copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_rsqrt",
+    "ms": 0.0239,
+    "xla_ops": 3,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0375,
+    "xla_ops": 2,
+    "top": [
+     [
+      "copy",
+      1
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0261,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1959,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_gelu",
+    "ms": 0.1058,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.2281,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mean",
+    "ms": 0.0251,
+    "xla_ops": 1,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0578,
+    "xla_ops": 1,
+    "top": [
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.4116,
+    "xla_ops": 9,
+    "top": [
+     [
+      "copy-start",
+      3
+     ],
+     [
+      "copy-done",
+      3
+     ],
+     [
+      "convolution_bitcast_fusion",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.5077,
+    "xla_ops": 15,
+    "top": [
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ],
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.039,
+    "xla_ops": 1,
+    "top": [
+     [
+      "mul",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0262,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0135,
+    "xla_ops": 2,
+    "top": [
+     [
+      "convert_reduce_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.2282,
+    "xla_ops": 25,
+    "top": [
+     [
+      "copy-start",
+      4
+     ],
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "copy-done",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.5314,
+    "xla_ops": 50,
+    "top": [
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "copy",
+      8
+     ],
+     [
+      "fusion",
+      6
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0262,
+    "xla_ops": 2,
+    "top": [
+     [
+      "convert_reduce_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_foreach_add_",
+    "ms": 0.1071,
+    "xla_ops": 43,
+    "top": [
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "add_convert_fusion",
+      6
+     ],
+     [
+      "copy-start",
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "sdpa_step_deferall_detect0": {
+  "ms": 5.660244499722467,
+  "aten_ops": 95,
+  "heavy_ops": 13,
+  "modules": 24,
+  "heavy_op_list": [
+   "linear",
+   "_scaled_dot_product_cudnn_attention",
+   "linear",
+   "linear",
+   "gelu",
+   "linear",
+   "linear_backward",
+   "gelu_backward",
+   "linear_backward",
+   "linear_backward",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "linear_backward",
+   "_foreach_add_"
+  ],
+  "aten_op_list": [
+   "_record_function_enter_new",
+   "_record_function_exit",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "split",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "_scaled_dot_product_cudnn_attention",
+   "detach",
+   "transpose",
+   "view",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "add",
+   "rsqrt",
+   "detach",
+   "mul",
+   "_to_copy",
+   "mul",
+   "linear",
+   "gelu",
+   "linear",
+   "add",
+   "_to_copy",
+   "pow",
+   "mean",
+   "ones_like",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "_to_copy",
+   "linear_backward",
+   "detach",
+   "gelu_backward",
+   "linear_backward",
+   "detach",
+   "mul",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_to_copy",
+   "mul",
+   "mul",
+   "sum",
+   "detach",
+   "pow",
+   "mul",
+   "mul",
+   "expand",
+   "div",
+   "pow",
+   "mul",
+   "mul",
+   "add",
+   "_to_copy",
+   "add",
+   "linear_backward",
+   "detach",
+   "view",
+   "transpose",
+   "detach",
+   "_scaled_dot_product_cudnn_attention_backward",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "transpose",
+   "view",
+   "cat",
+   "linear_backward",
+   "detach",
+   "mul",
+   "sum",
+   "view",
+   "detach",
+   "_record_function_enter_new",
+   "_foreach_add_",
+   "_record_function_exit"
+  ],
+  "module_sequence": [
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0358,
+    "xla_ops": 5,
+    "top": [
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0265,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1514,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention",
+    "ms": 0.1264,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy",
+      4
+     ],
+     [
+      "fusion",
+      1
+     ],
+     [
+      "scaled_dot_product_cudnn_attention",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_scaled_dot_product_cudnn_attention_as_strided_inverse",
+    "ms": 0.0254,
+    "xla_ops": 1,
+    "top": [
+     [
+      "copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_add",
+    "ms": 0.0719,
+    "xla_ops": 6,
+    "top": [
+     [
+      "copy-start",
+      2
+     ],
+     [
+      "copy-done",
+      2
+     ],
+     [
+      "as_strided",
+      1
+     ],
+     [
+      "convolution_add_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0394,
+    "xla_ops": 1,
+    "top": [
+     [
+      "to_copy",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_rsqrt",
+    "ms": 0.0239,
+    "xla_ops": 3,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ],
+     [
+      "add_rsqrt_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0376,
+    "xla_ops": 2,
+    "top": [
+     [
+      "copy",
+      1
+     ],
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0264,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear",
+    "ms": 0.1959,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_gelu",
+    "ms": 0.1057,
+    "xla_ops": 1,
+    "top": [
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.2282,
+    "xla_ops": 3,
+    "top": [
+     [
+      "copy-start",
+      1
+     ],
+     [
+      "copy-done",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mean",
+    "ms": 0.025,
+    "xla_ops": 1,
+    "top": [
+     [
+      "multiply_reduce_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_to_copy",
+    "ms": 0.0581,
+    "xla_ops": 1,
+    "top": [
+     [
+      "multiply_convert_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.4115,
+    "xla_ops": 9,
+    "top": [
+     [
+      "copy-start",
+      3
+     ],
+     [
+      "copy-done",
+      3
+     ],
+     [
+      "convolution_bitcast_fusion",
+      1
+     ],
+     [
+      "fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.5079,
+    "xla_ops": 15,
+    "top": [
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ],
+     [
+      "fusion",
+      2
+     ],
+     [
+      "copy-start",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0389,
+    "xla_ops": 1,
+    "top": [
+     [
+      "mul",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_mul",
+    "ms": 0.0259,
+    "xla_ops": 1,
+    "top": [
+     [
+      "broadcast_multiply_fusion",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0135,
+    "xla_ops": 2,
+    "top": [
+     [
+      "convert_reduce_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.2281,
+    "xla_ops": 25,
+    "top": [
+     [
+      "copy-start",
+      4
+     ],
+     [
+      "slice-start",
+      4
+     ],
+     [
+      "copy-done",
+      4
+     ],
+     [
+      "slice-done",
+      4
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_linear_backward",
+    "ms": 0.6216,
+    "xla_ops": 50,
+    "top": [
+     [
+      "copy",
+      14
+     ],
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "fusion",
+      3
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_sum",
+    "ms": 0.0263,
+    "xla_ops": 2,
+    "top": [
+     [
+      "convert_reduce_fusion",
+      1
+     ],
+     [
+      "reshape",
+      1
+     ]
+    ]
+   },
+   {
+    "module": "tt_jit_foreach_add_",
+    "ms": 0.1073,
+    "xla_ops": 43,
+    "top": [
+     [
+      "slice-start",
+      12
+     ],
+     [
+      "slice-done",
+      12
+     ],
+     [
+      "add_convert_fusion",
+      6
+     ],
+     [
+      "copy-start",
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "_meta": {
+  "git_sha": "80d4736",
+  "python": "3.13.18",
+  "time": "2026-12-02T14:32:23",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS": "0",
+   "MODE": "fuse",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/torchinductor_root",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "39161"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

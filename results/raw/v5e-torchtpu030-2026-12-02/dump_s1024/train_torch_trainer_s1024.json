@@ -1,0 +1,96 @@
+{
+ "cfg": {
+  "vocab": 128,
+  "seq": 1024,
+  "batch": 16,
+  "d": 768,
+  "layers": 6,
+  "heads": 12,
+  "steps": 8,
+  "log_every": 50,
+  "dtype": "bf16",
+  "lr": 0.001,
+  "wd": 0.1,
+  "b1": 0.9,
+  "b2": 0.95,
+  "eps": 1e-08,
+  "eval_batches": 20,
+  "seed": 0,
+  "data_seed": 1
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:57:13",
+  "env": {
+   "STEPS": "8",
+   "GPT_HEADS": "12",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "GPT_D": "768",
+   "MODE": "trainer",
+   "RUN_TAG": "_s1024",
+   "GPT_SEQ": "1024",
+   "GPT_BATCH": "16",
+   "GPT_LAYERS": "6",
+   "TORCH_TPU_INTERNAL_XLA_OPTIONS": "xla_dump_to=/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dumps_scale/gpt_trainer_s1024",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "167242"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "losses": [
+  4.93912935256958,
+  4.809335708618164,
+  7.233412265777588,
+  5.034524440765381,
+  4.714100360870361,
+  4.427823066711426,
+  4.1529951095581055,
+  3.957763671875
+ ],
+ "val_loss": 3.555831229686737,
+ "first_step_ms": 12529.902005000622,
+ "step_ms": 78.18399979987589,
+ "dispatch_ms_per_step": 62.82442700012325,
+ "tokens_per_s": 209556.94313334438,
+ "tflops": 65.38530693171462,
+ "mfu": 0.33190511132850065,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "trace_ms": 935.9612850003032,
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 1.0,
+  "unique_modules": 1,
+  "device_ms_per_step": 74.84348417968751,
+  "step_span_ms": 74.84348417968751,
+  "busy_pct": 100.0,
+  "gaps_in_step_ms": 0.0,
+  "gap_between_ms": 4.117811767578125,
+  "top_modules": [
+   [
+    "proxy_tensor_L5_split0_fwd",
+    1.0,
+    74.8435
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/dump_s1024/trace_train_torch_trainer_s1024",
+ "first_call_ms": 11593.940720000319
+}

@@ -9,3 +9,6 @@ if [ $# -ge 1 ] && ls "$1"/bench/trace_* >/dev/null 2>&1; then
   uv run python analysis/timeline.py "$1/bench"
 fi
 uv run python analysis/plots.py
+uv run python analysis/diagrams.py     # program_boundaries, fuse_split
+uv run python analysis/animations.py   # program_boundaries_anim
+uv run python analysis/cover.py        # cover candidates and cover.png

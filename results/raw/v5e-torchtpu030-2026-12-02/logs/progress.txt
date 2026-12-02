@@ -1,0 +1,43 @@
+[09:51:50] bench
+[10:02:29] probe
+[10:05:08] mlp
+[10:13:14] train
+[10:24:02] parity
+[10:25:44] excess
+[10:35:32] EXCESS_DONE
+[10:35:32] ALL_DONE
+[10:35:32] investigate
+[10:37:27] INVESTIGATE_DONE
+[10:37:27] attn_precision
+[10:40:23] ATTN_PRECISION_DONE
+[10:40:23] layout
+[10:43:09] LAYOUT_DONE
+[10:43:09] checks
+[10:47:53] CHECKS_DONE
+[10:47:53] gpt_defaults
+[10:52:17] GPT_DEFAULTS_DONE
+[10:52:17] scale
+[10:57:52] SCALE_DONE
+[10:57:52] compiled_autograd
+[11:00:04] COMPILED_AUTOGRAD_DONE
+[11:00:04] issue_checks
+[11:01:09] ISSUE_CHECKS_DONE
+[11:01:23] h2d
+[11:03:31] H2D_DONE
+[13:49:53] flashflag
+[13:52:34] FLASHFLAG_DONE
+[13:52:34] gelu_dump
+[13:52:49] GELU_DUMP_DONE
+[13:52:49] nonblocking
+[14:05:09] NONBLOCKING_DONE
+ALL_DONE
+[14:13:12] samecode
+[14:17:53] SAMECODE_DONE
+[14:23:24] samecode2
+[14:24:59] SAMECODE2_DONE
+[14:25:53] dumps_tagged
+[14:27:51] DUMPS_TAGGED_DONE
+[14:29:03] r14_reruns (parity and probe_fuse into parity_r14/, probe_r14/ on the runtime; copied over parity/ and probe/, same numbers, now with _meta)
+[14:32:25] R14_RERUNS_DONE
+[14:43:33] r15_seed11 (run_nonblocking.sh's seed-11 compile, fuse and strict rows, ad hoc at 58164e7)
+[14:46:50] R15_SEED11_DONE

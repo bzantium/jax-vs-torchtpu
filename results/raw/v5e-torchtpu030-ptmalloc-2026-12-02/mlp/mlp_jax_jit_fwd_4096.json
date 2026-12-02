@@ -1,0 +1,53 @@
+{
+ "jit/fwd/4096": {
+  "ms": 0.6141900000784517,
+  "p10": 0.6054739999171943,
+  "p90": 0.6279639999092979,
+  "host_ms": 0.09908500010169519,
+  "ms_pipe": 0.40650999999343185,
+  "peak_mem_bytes": 43832320,
+  "first_ms": 1660.5132549998416,
+  "tflops_pipe": 169.04744468059906,
+  "tflops": 111.88634905684287,
+  "pct_peak_flops": 56.79510104408268,
+  "min_gbps": 54.63200637541156,
+  "pct_peak_bw": 6.6705746490124005,
+  "intensity": 2048.0,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.3488298311472081,
+  "pct_of_roofline": 56.79510104408267,
+  "xla_flops": 69013078016.0,
+  "xla_bytes": 201402880.0,
+  "xla_mem": {
+   "argument_size_in_bytes": 25167872,
+   "output_size_in_bytes": 8388608,
+   "temp_size_in_bytes": 0,
+   "alias_size_in_bytes": 0,
+   "generated_code_size_in_bytes": 2683392
+  }
+ },
+ "_meta": {
+  "git_sha": "fd42731",
+  "python": "3.13.18",
+  "time": "2026-12-02T09:33:42",
+  "env": {
+   "MLP_WLS": "fwd",
+   "MLP_TOKENS": "4096",
+   "MLP_JAX_MODES": "jit",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

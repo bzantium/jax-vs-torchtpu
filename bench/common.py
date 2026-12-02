@@ -88,12 +88,41 @@ def meta(extra=None):
     """Provenance stored next to every result: code version, host, relevant env vars."""
     env = {k: v for k, v in os.environ.items()
            if k.startswith(("TORCH_TPU_", "XLA_", "LIBTPU_", "JAX_", "GPT_", "MLP_")) or k in
-           ("MODE", "DTYPE", "ATTN", "WEIGHT_LAYOUT", "ACT", "COMPILED_AUTOGRAD", "DEVICE_BATCHES", "STEPS",
+           ("MODE", "LD_PRELOAD", "H2D", "H2D_PIN", "DTYPE", "ATTN", "WEIGHT_LAYOUT", "ACT", "COMPILED_AUTOGRAD", "DEVICE_BATCHES", "STEPS",
             "ADAMW_FUSED", "EAGER_OPT_LEVEL", "PRECISIONS", "TORCH_LOGS", "ALLOW_EXCESS_PRECISION", "TORCHINDUCTOR_CACHE_DIR", "EAGER_STYLE", "RECOMPILE_LIMIT", "PIPELINE_K", "DATA_SEED", "RUN_TAG")}
     m = {"git_sha": os.environ.get("GIT_SHA", "unknown"), "python": platform.python_version(),
-         "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "env": env}
+         "time": time.strftime("%Y-%m-%dT%H:%M:%S"), "env": env,
+         "versions": versions(), "host": host()}
     m.update(extra or {})
     return m
+
+
+VERSIONED = ("jax", "jaxlib", "libtpu", "torch", "torch-tpu", "optax", "numpy")
+
+
+def versions():
+    """Installed versions of the packages a result depends on (None if not installed)."""
+    from importlib import metadata
+    out = {}
+    for p in VERSIONED:
+        try:
+            out[p] = metadata.version(p)
+        except metadata.PackageNotFoundError:
+            out[p] = None
+    return out
+
+
+def host():
+    """CPU model and core count of the host (the TPU's host CPU runs dispatch and Python)."""
+    model = platform.processor() or ""
+    try:
+        for line in open("/proc/cpuinfo"):
+            if line.startswith("model name"):
+                model = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    return {"cpu": model, "cores": os.cpu_count()}
 
 
 def save(name, data, extra_meta=None):

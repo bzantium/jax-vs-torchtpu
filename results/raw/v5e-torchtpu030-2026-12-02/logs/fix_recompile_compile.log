@@ -1,0 +1,59 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796207519.890163  128887 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+I0000 00:00:1796207520.820094  128887 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796207520.821464  128887 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796207520.829246  128887 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796207521.607274  128887 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu torch_tpu ? mode compile allow_excess_precision False
+== recompile
+I0000 00:00:1796207521.698313  129067 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796207521.698337  129067 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+W1202 10:32:06.066000 128887 torch/_dynamo/convert_frame.py:2061] [0/8] torch._dynamo hit config.recompile_limit (8)
+W1202 10:32:06.066000 128887 torch/_dynamo/convert_frame.py:2061] [0/8]    function: 'forward' (/content/jvt/bench/bench_torch.py:188)
+W1202 10:32:06.066000 128887 torch/_dynamo/convert_frame.py:2061] [0/8]    last reason: 0/7: tensor 'x' size mismatch at index 0. expected 120, actual 128
+W1202 10:32:06.066000 128887 torch/_dynamo/convert_frame.py:2061] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1202 10:32:06.066000 128887 torch/_dynamo/convert_frame.py:2061] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/bench/torch_compile_recompile.json
+{
+ "shapes": 24,
+ "first_pass_ms": 7349.199303000205,
+ "second_pass_ms": 20.132388999627437,
+ "recompile_limit": 8,
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:32:09",
+  "env": {
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "compile",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "128887"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}
+I0000 00:00:1796207530.527451  128887 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796207530.527484  128887 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=421
+num_cache_hits=193 {45.8%}
+num_compilations=228
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

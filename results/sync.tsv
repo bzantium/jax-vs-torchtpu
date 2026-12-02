@@ -1,6 +1,6 @@
 framework	10_steps_no_read_ms	10_steps_read_each_ms
-JAX jit	3.899	7.952
-torch strict	135.005	139.926
-torch fuse	101.511	106.661
-torch.compile	7.532	12.989
-torch fuse, repeated-op heuristic off	71.455	36.008
+JAX jit	3.868	6.805
+torch strict	135.112	140.013
+torch fuse	102.455	108.736
+torch.compile	7.574	13.771
+torch fuse, repeated-op heuristic off	67.236	25.107

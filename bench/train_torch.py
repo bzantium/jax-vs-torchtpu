@@ -27,7 +27,9 @@ ACT = os.environ.get("ACT", "gelu")     # gelu: F.gelu(approximate="tanh"); relu
 ATTN = os.environ.get("ATTN", "sdpa")   # sdpa: F.scaled_dot_product_attention; manual: matmul + softmax;
                                         # splash: torch.tpu.ops.splash_sdpa (Pallas splash kernel);
                                         # manual32: manual with fp32 scores and softmax, like
-                                        # jax.nn.dot_product_attention
+                                        # jax.nn.dot_product_attention; manualbf16: manual with the
+                                        # softmax written out (exp(s - max) / sum) so it stays bf16,
+                                        # like jax.nn.softmax on bf16 scores
 H, L = CFG["heads"], CFG["layers"]
 
 
@@ -61,6 +63,11 @@ class GPT(torch.nn.Module):
                 s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
                 s = s.masked_fill(~torch.ones(T, T, dtype=torch.bool, device=s.device).tril(), float("-inf"))
                 a = s.softmax(-1) @ v
+            elif ATTN == "manualbf16":
+                s = (q @ k.transpose(-1, -2)) * (q.shape[-1] ** -0.5)
+                s = s.masked_fill(~torch.ones(T, T, dtype=torch.bool, device=s.device).tril(), float("-inf"))
+                e = torch.exp(s - s.amax(-1, keepdim=True))
+                a = (e / e.sum(-1, keepdim=True)) @ v
             elif ATTN == "splash":
                 a = torch.tpu.ops.splash_sdpa(q, k, v, is_causal=True, scale=q.shape[-1] ** -0.5)
                 # splash's real output strides differ from what it reports to Dynamo, so a reshape after a
@@ -144,6 +151,7 @@ def main():
             with torch.tpu.compiler.custom_compiler_options({"xla_optimization_level": opt_level}):
                 return _inner(b)
 
+    PIN = os.environ.get("H2D_PIN") == "1"
     # DEVICE_BATCHES=1: put every batch on the device up front, so the loop has no host->device copy.
     if os.environ.get("DEVICE_BATCHES") == "index":
         # all batches on the device, each step picked with a device index tensor (no view, no clone)
@@ -155,6 +163,9 @@ def main():
         # clone: a view dev_b[i] has a different storage offset every step, which makes Dynamo
         # (torch.compile, SingleTraceTrainer) recompile each step until it hits the limit.
         get = lambda i: dev_b[i].clone()
+    elif os.environ.get("H2D") == "nonblocking":
+        # the host-to-device copy issued without waiting (pinned host memory, non_blocking=True)
+        get = lambda i: torch.from_numpy(tb[i]).pin_memory().to(DEV, non_blocking=True) if PIN else torch.from_numpy(tb[i]).to(DEV, non_blocking=True)
     else:
         get = lambda i: torch.from_numpy(tb[i]).to(DEV)
 

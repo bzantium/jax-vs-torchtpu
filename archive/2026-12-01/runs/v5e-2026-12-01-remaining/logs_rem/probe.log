@@ -19,7 +19,7 @@ I0000 00:00:1796123614.605359   49112 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796123614.610928   49112 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796123614.640734   49112 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796123614.640773   49112 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796123614.641233   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_34/c632dda23c9a.xplane.pb
+I0000 00:00:1796123614.641233   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_34/<host>.xplane.pb
 I0000 00:00:1796123614.641241   49112 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:13:34 49112:49112 SyncActivityProfilerHandler.cpp:46] profiler_stop
 [W1201 11:13:34.633368435 collection.cpp:1264] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
@@ -33,7 +33,7 @@ I0000 00:00:1796123618.363577   49112 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796123618.382108   49112 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796123618.431711   49112 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796123618.431780   49112 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796123618.432677   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_38/c632dda23c9a.xplane.pb
+I0000 00:00:1796123618.432677   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_38/<host>.xplane.pb
 I0000 00:00:1796123618.432684   49112 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:13:38 49112:49112 SyncActivityProfilerHandler.cpp:46] profiler_stop
      0.696 tt_jit_add                                              xla_ops= 41 [('slice-start', 8), ('slice-done', 8), ('copy-start', 5), ('fusion', 5)]
@@ -46,7 +46,7 @@ I0000 00:00:1796123626.032113   49112 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796123626.039644   49112 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796123626.069306   49112 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796123626.069327   49112 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796123626.069796   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_46/c632dda23c9a.xplane.pb
+I0000 00:00:1796123626.069796   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_46/<host>.xplane.pb
 I0000 00:00:1796123626.069803   49112 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:13:46 49112:49112 SyncActivityProfilerHandler.cpp:46] profiler_stop
      0.036 tt_jit_fused_rms_norm                                   xla_ops=  9 [('copy-start', 2), ('fusion', 2), ('copy-done', 2), ('add_rsqrt_fusion', 1)]
@@ -82,7 +82,7 @@ I0000 00:00:1796123629.697189   49112 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796123629.726559   49112 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796123629.783557   49112 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796123629.783594   49112 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796123629.784814   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_49/c632dda23c9a.xplane.pb
+I0000 00:00:1796123629.784814   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_49/<host>.xplane.pb
 I0000 00:00:1796123629.784822   49112 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:13:49 49112:49112 SyncActivityProfilerHandler.cpp:46] profiler_stop
      0.731 tt_jit_add                                              xla_ops= 49 [('slice-start', 12), ('slice-done', 12), ('fusion', 7), ('custom-call', 5)]
@@ -97,7 +97,7 @@ I0000 00:00:1796123630.006927   49112 tpu_profiler_plugin.cc:448] Successfully c
 I0000 00:00:1796123630.024770   49112 profiler_session.cc:134] Profiler session collecting data.
 I0000 00:00:1796123630.070920   49112 tpu_profiler_plugin.cc:501] TpuKinetoProfilerSession::stop() CollectData status: OK
 I0000 00:00:1796123630.070938   49112 tpu_profiler_plugin.cc:503] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
-I0000 00:00:1796123630.071854   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_50/c632dda23c9a.xplane.pb
+I0000 00:00:1796123630.071854   49112 tpu_profiler_plugin.cc:543] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_01_11_13_50/<host>.xplane.pb
 I0000 00:00:1796123630.071862   49112 profiler_session.cc:217] Profiler session tear down.
 USDT:2026-12-01 11:13:50 49112:49112 SyncActivityProfilerHandler.cpp:46] profiler_stop
      0.066 tt_jit_mul                                              xla_ops=  6 [('copy-start', 1), ('custom-call', 1), ('power_reduce_fusion', 1), ('rsqrt_convert_fusion', 1)]

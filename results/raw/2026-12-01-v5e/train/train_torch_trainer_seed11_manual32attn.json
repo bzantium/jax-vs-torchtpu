@@ -27,7 +27,7 @@
    "DATA_SEED": "11",
    "MODE": "trainer",
    "RUN_TAG": "_seed11_manual32attn",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor__ofpoe2g"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   },
   "device_batches": false
  },

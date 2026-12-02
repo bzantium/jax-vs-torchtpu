@@ -1,0 +1,156 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796222725.003283   44027 pjrt_api.cc:119] GetPjrtApi was found for TPU at /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+[W1202 14:45:25.803885083 env_vars.h:456] Warning: //TorchTpu/ApiStage/ExperimentalApi// the TORCH_TPU_DEFER_AND_FUSE environment variable is an experimental feature and may change or be removed without notice. (function operator())
+I0000 00:00:1796222725.937321   44027 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1796222725.938685   44027 libtpu_version.cc:63] Setting libtpu version to: 0.0.53.2
+I0000 00:00:1796222725.947156   44027 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.117. The framework PJRT API version is 0.117.
+I0000 00:00:1796222726.717163   44027 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+/content/jvt/bench/bench_torch.py:67: UserWarning: //TorchTpu/ApiStage/ExperimentalApi// allow_excess_precision is experimental and subject to change: allow_excess_precision is experimental and may change or be removed without notice.
+  return bool(torch.tpu.allow_excess_precision)
+torch 2.15.0+cpu mode fuse attn sdpa
+I0000 00:00:1796222726.973231   44207 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1796222726.973254   44207 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+/content/jvt/bench/train_torch.py:168: DeprecationWarning: The argument 'device' of Tensor.pin_memory() is deprecated. Please do not pass this argument. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/Memory.cpp:46.)
+  get = lambda i: torch.from_numpy(tb[i]).pin_memory().to(DEV, non_blocking=True) if PIN else torch.from_numpy(tb[i]).to(DEV, non_blocking=True)
+/content/jvt/bench/train_torch.py:168: DeprecationWarning: The argument 'device' of Tensor.is_pinned() is deprecated. Please do not pass this argument. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/Memory.cpp:31.)
+  get = lambda i: torch.from_numpy(tb[i]).pin_memory().to(DEV, non_blocking=True) if PIN else torch.from_numpy(tb[i]).to(DEV, non_blocking=True)
+step 50 loss 3.1423
+step 100 loss 2.7579
+step 150 loss 2.5582
+step 200 loss 2.4747
+step 250 loss 2.4459
+step 300 loss 2.3791
+step 350 loss 2.2778
+step 400 loss 2.1187
+step 450 loss 2.0417
+step 500 loss 1.9531
+step 550 loss 1.7947
+step 600 loss 1.7518
+step 650 loss 1.6212
+step 700 loss 1.6340
+step 750 loss 1.5402
+step 800 loss 1.4581
+step 850 loss 1.4423
+step 900 loss 1.4058
+step 950 loss 1.3845
+USDT:2026-12-02 14:45:56 44027:44027 SyncActivityProfilerHandler.cpp:39] profiler_start
+I0000 00:00:1796222756.525040   44027 profiler_session.cc:171] Profiler session initializing.
+I0000 00:00:1796222756.525163   44027 profiler_session.cc:186] Profiler session started.
+I0000 00:00:1796222756.534808   44027 tpu_profiler_plugin.cc:449] Successfully created Tpu ProfilerSession!
+I0000 00:00:1796222756.687910   44027 profiler_session.cc:134] Profiler session collecting data.
+I0000 00:00:1796222756.978082   44027 tpu_profiler_plugin.cc:502] TpuKinetoProfilerSession::stop() CollectData status: OK
+I0000 00:00:1796222756.978126   44027 tpu_profiler_plugin.cc:504] TpuKinetoProfilerSession::stop() Collected XSpace planes: 7
+I0000 00:00:1796222756.997130   44027 tpu_profiler_plugin.cc:544] Successfully wrote XPlane to /tmp/plugins/profile/2026_12_02_14_45_56/<host>.xplane.pb
+I0000 00:00:1796222756.997152   44027 profiler_session.cc:217] Profiler session tear down.
+USDT:2026-12-02 14:45:56 44027:44027 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[W1202 14:45:57.003593123 collection.cpp:1188] Warning: Detected an event which was likely passed to kineto by the PyTorch profiler, but is not present in the set of known events: PJRT_LoadedExecutable_Execute This most likely means that Kineto has not maintained address stability for this event. Please report this to the PyTorch team. (function operator())
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/train_torch_fuse_seed11_h2dnb.json {
+ "_meta": {
+  "git_sha": "58164e7",
+  "python": "3.13.18",
+  "time": "2026-12-02T14:45:59",
+  "env": {
+   "DATA_SEED": "11",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "fuse",
+   "RUN_TAG": "_seed11_h2dnb",
+   "H2D": "nonblocking",
+   "TORCH_TPU_DEFER_AND_FUSE": "1",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "44027"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "val_loss": 1.5967978477478026,
+ "first_step_ms": 4162.039947000267,
+ "step_ms": 23.45899635707125,
+ "dispatch_ms_per_step": 15.533510281848258,
+ "tokens_per_s": 698410.1003562912,
+ "tflops": 49.63865420342216,
+ "mfu": 0.2519728639767623,
+ "attn": "sdpa",
+ "allow_excess_precision": false,
+ "adamw_fused": false,
+ "optim_defaults": {
+  "foreach": "None",
+  "capturable": "False",
+  "fused": "None"
+ },
+ "eager_opt_level": null,
+ "trace_ok": true,
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 169.0,
+  "unique_modules": 20,
+  "device_ms_per_step": 21.45600546875,
+  "step_span_ms": 25.748931835937498,
+  "busy_pct": 83.32774969252934,
+  "gaps_in_step_ms": 4.2929263671874995,
+  "gap_between_ms": 1.79587890625,
+  "top_modules": [
+   [
+    "tt_jit_scaled_dot_product_fused_attention_overrideable_as_strided",
+    6.0,
+    5.6921
+   ],
+   [
+    "tt_jit_mm",
+    39.0,
+    4.5441
+   ],
+   [
+    "tt_jit_cat",
+    6.0,
+    3.6438
+   ],
+   [
+    "tt_jit_add",
+    20.0,
+    2.3159
+   ],
+   [
+    "tt_jit_mul",
+    40.0,
+    1.9009
+   ],
+   [
+    "tt_jit_gelu_backward",
+    6.0,
+    1.4763
+   ]
+  ]
+ },
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/trace_train_torch_fuse_seed11_h2dnb",
+ "first_call_ms": 4162.039947000267,
+ "loss@0,100,500,last": [
+  4.903687000274658,
+  2.75793194770813,
+  1.9530547857284546,
+  1.3425943851470947
+ ]
+}
+I0000 00:00:1796222760.482165   44027 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1796222760.482197   44027 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=169757
+num_cache_hits=169692 {99.9%}
+num_compilations=65
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+

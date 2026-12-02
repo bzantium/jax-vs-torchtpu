@@ -1,0 +1,46 @@
+{
+ "compile/fwd/4096": {
+  "ms": 0.7654050000382995,
+  "p10": 0.7396351001261792,
+  "p90": 0.8257750001575914,
+  "host_ms": 0.11433449981268495,
+  "ms_pipe": 0.41078649999235495,
+  "peak_mem_bytes": 43984384,
+  "first_ms": 1513.4831130003477,
+  "tflops_pipe": 167.28757331917896,
+  "tflops": 89.7818497822217,
+  "pct_peak_flops": 45.574543036660764,
+  "min_gbps": 43.83879383897544,
+  "pct_peak_bw": 5.352722080460982,
+  "intensity": 2048.0,
+  "ridge": 240.53724053724054,
+  "roofline_ms": 0.3488298311472081,
+  "pct_of_roofline": 45.57454303666076
+ },
+ "_meta": {
+  "git_sha": "40d0584",
+  "python": "3.13.18",
+  "time": "2026-12-02T10:06:46",
+  "env": {
+   "MLP_WLS": "fwd",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "MODE": "compile",
+   "MLP_TOKENS": "4096",
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>",
+   "TORCH_TPU_INTERNAL_TOPMOST_PID": "80537"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  }
+ }
+}

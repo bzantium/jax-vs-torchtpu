@@ -1,0 +1,3 @@
+# scripts/run_gelu_dump.sh: op counts in the largest after_optimizations module of dumps_gelu/mlp_compile_<layout>
+out_in	module_0015.bench_torch_L192_split0_fwd.cl_1030535615.after_optimizations.txt	tanh=0	exponential=1	divide=1	convolution=2
+in_out	module_0015.bench_torch_L190_split0_fwd.cl_1030535615.after_optimizations.txt	tanh=0	exponential=1	divide=1	convolution=2

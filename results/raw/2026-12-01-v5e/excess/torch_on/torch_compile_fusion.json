@@ -27,7 +27,7 @@
   "env": {
    "MODE": "compile",
    "ALLOW_EXCESS_PRECISION": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_6x0ge9dc"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }

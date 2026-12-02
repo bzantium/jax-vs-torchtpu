@@ -1,0 +1,90 @@
+/usr/local/lib/python3.13/dist-packages/jax/_src/cloud_tpu_init.py:90: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c "echo always > /sys/kernel/mm/transparent_hugepage/enabled")
+  warnings.warn(
+jax 0.12.1 [TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0)]
+step 50 loss 2.7450
+step 100 loss 2.5026
+step 150 loss 2.4304
+step 200 loss 2.3917
+step 250 loss 2.2738
+step 300 loss 2.0648
+step 350 loss 1.9304
+step 400 loss 1.8316
+step 450 loss 1.7174
+step 500 loss 1.6157
+step 550 loss 1.5844
+step 600 loss 1.5379
+step 650 loss 1.5022
+step 700 loss 1.4413
+step 750 loss 1.4149
+step 800 loss 1.4018
+step 850 loss 1.3755
+step 900 loss 1.3360
+step 950 loss 1.3544
+saved /content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/train_jax_seed1_bf16attn_relu_excess0.json {
+ "_meta": {
+  "git_sha": "d6c0534",
+  "python": "3.13.18",
+  "time": "2026-12-02T14:23:47",
+  "env": {
+   "ATTN": "bf16",
+   "LD_PRELOAD": "/usr/lib/x86_64-linux-gnu/libtcmalloc_minimal.so.4",
+   "ACT": "relu",
+   "RUN_TAG": "_seed1_bf16attn_relu_excess0",
+   "H2D": "nonblocking",
+   "XLA_FLAGS": "--xla_allow_excess_precision=false",
+   "LIBTPU_INIT_ARGS": " --xla_tpu_use_enhanced_launch_barrier=true"
+  },
+  "versions": {
+   "jax": "0.12.1",
+   "jaxlib": "0.12.1",
+   "libtpu": "0.0.53.2",
+   "torch": "2.15.0+cpu",
+   "torch-tpu": "0.3.0",
+   "optax": "0.2.8",
+   "numpy": "2.4.6"
+  },
+  "host": {
+   "cpu": "AMD EPYC 7B13",
+   "cores": 24
+  },
+  "device_batches": ""
+ },
+ "val_loss": 1.566096955537796,
+ "first_step_ms": 7312.65601899986,
+ "step_ms": 10.782576528585826,
+ "dispatch_ms_per_step": 7.325821947843005,
+ "tokens_per_s": 1519488.403960238,
+ "tflops": 107.99580276948193,
+ "mfu": 0.5482020445151367,
+ "attn": "bf16",
+ "trace": "/content/jvt/results/raw/v5e-torchtpu030-2026-12-02/train/trace_train_jax_seed1_bf16attn_relu_excess0",
+ "trace_stats": {
+  "steps": 5,
+  "uneven_steps": false,
+  "modules_per_step": 2.0,
+  "unique_modules": 2,
+  "device_ms_per_step": 10.7539416158,
+  "step_span_ms": 11.019832894999999,
+  "busy_pct": 97.58715688583045,
+  "gaps_in_step_ms": 0.26589127919999916,
+  "gap_between_ms": 0.5502479502500001,
+  "top_modules": [
+   [
+    "jit_train_step",
+    1.0,
+    10.753
+   ],
+   [
+    "jit_stage",
+    1.0,
+    0.0009
+   ]
+  ]
+ },
+ "loss@0,100,500,last": [
+  4.899126052856445,
+  2.5026378631591797,
+  1.6156939268112183,
+  1.325260877609253
+ ]
+}

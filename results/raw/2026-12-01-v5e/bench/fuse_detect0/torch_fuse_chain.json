@@ -63,7 +63,7 @@
    "MODE": "fuse",
    "TORCH_TPU_INTERNAL_DETECT_REPEATED_OPS": "0",
    "TORCH_TPU_DEFER_AND_FUSE": "1",
-   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_28jg5dlq"
+   "TORCHINDUCTOR_CACHE_DIR": "/tmp/inductor_<tmp>"
   }
  }
 }
