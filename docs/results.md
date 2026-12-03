@@ -907,3 +907,49 @@ Source: `results/excess_precision.tsv`, built from `results/raw/v5e-torchtpu030-
   `results/issue_checks.tsv`): the torch.compile chain takes 0.727 ms per queued call cold with
   the flag off, 0.381 ms cold with it on, and 0.732 ms with it on but a cache warmed with it off.
   Every torch process here starts with an empty cache.
+
+## Moved from the post
+
+The post ([Same Math, Different Programs](https://bzantium.github.io/posts/jax-vs-torchtpu/)) was
+edited for readability on 2026-12-03. No number or claim changed; the side checks below left the
+body and are kept here with their sources. Every TorchTPU row uses the `non_blocking` copy
+(`*_h2dnb`) unless it says otherwise.
+
+**SingleTraceTrainer section.** One setup was also slow: with every batch put on the device up
+front, the trainer's step took 27.2 ms (2 programs instead of 1) though the TPU's work per step
+stayed at 14.6 ms. I didn't find the cause; copying each batch from the host avoids it. Source:
+`devbatch` row in "GPT training" above (27.23 ms, 14.61 ms on the device).
+
+**libtpu's softmax rewrite.** With `--xla_tpu_enable_flash_attention=false` the Pallas calls were
+gone from the trainer's step and the copies tied to attention dropped from 36 to 24. The rewrite
+cost 2.5 ms of TPU time per step at sequence 256. At sequence 1024 it paid off slightly instead
+(74.9 ms with it, 75.5 without). Source: "libtpu's flash-attention rewrite off" in "GPT training"
+above, `analysis/{custom_calls,hlo_copies}_flashflag.txt`, rows `noflash*` and `s1024_*`.
+
+**The full sequence-256 table** (the post keeps three of these rows; bold marks the faster side):
+
+| GPT step, sequence 256 | `jax.jit` | SingleTraceTrainer |
+|---|---:|---:|
+| each framework's defaults | 12.7 ms | 14.7 ms |
+| defaults, libtpu's softmax rewrite off | 12.7 ms | **12.2 ms** |
+| attention scores in fp32 | **12.7 ms** | 15.8 ms |
+| written-out attention, each side's excess-precision default | **10.2 ms** | 12.5 ms |
+| written-out, excess precision on in both | **10.2 ms** | 12.2 ms |
+| written-out, excess precision off in both | **11.5 ms** | 12.5 ms |
+| written-out, ReLU instead of GELU in both | **10.2 ms** | 10.8 ms |
+| written-out ReLU, excess precision on in both | **10.2 ms** | 10.6 ms |
+| written-out ReLU, excess precision off in both | **10.8 ms** | **10.8 ms** |
+
+With written-out attention, JAX was 20-22% faster with excess precision on in JAX, and 8% faster
+with it off in both. Turning it on in TorchTPU barely moved the trainer (12.5 to 12.2 ms) while it
+moved JAX by 1.3 ms (the trainer by 0.3), and I don't know why; with it on in both, JAX stays 4%
+ahead on matched code. With attention, activation and excess precision all matched, they were
+level with excess precision off (10.8 ms each) and JAX was 4% ahead with it on. The fp32-score row
+upcasts q and k before the matmul in TorchTPU, which moves more bytes than JAX's bf16-in, fp32-out
+matmul, so it probably overstates the gap. Sources: the `non_blocking`, "Same written-out
+attention" and "Both defaults matched" bullets in "GPT training" above.
+
+**Excess precision and the compile cache.** A warm PyTorch compile cache ignores the
+`torch.tpu.allow_excess_precision` setting, because it reuses programs compiled under the old one
+(#7280). Source: "A warm PyTorch compile cache hides the flag" in "XLA allow_excess_precision"
+above, `results/issue_checks.tsv`.

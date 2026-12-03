@@ -5,6 +5,8 @@ previews. It draws the post's one idea as a relation the title doesn't say: the 
 step (the same math) becomes 1 XLA program in jax.jit and 444 in TorchTPU's strict eager mode.
 
   isometric    mint          four stacks of the same height (same math), cut into 1, 6, 169, 444
+                             on one baseline, each labeled with its ms per step (12.7, 46.9, 23.4,
+                             39.3), so the 6-program stack shows as the slowest
                              (above 40 programs one slab per 4, so the slabs stay visible)
                              (chosen: also written to cover.png, the post's cover-programs.png)
   split        indigo | ink  one block against 444 tiles, one per program
@@ -12,10 +14,13 @@ step (the same math) becomes 1 XLA program in jax.jit and 444 in TorchTPU's stri
 
 Program counts come from results/train.tsv (the GPT step, bf16, batch order 1). JAX's count
 there is 2 because of a tiny input-staging module; the step itself is one program, as in the post.
+ms per step come from the same file: JAX's default step and the TorchTPU modes with the
+non_blocking batch copy (variant h2dnb), the rows of the post's GPT table, read from the raw JSON.
 
   uv run python analysis/cover.py      # docs/figures/cover_<name>.png and cover_sheet.png
 """
 import csv
+import json
 import os
 
 import numpy as np
@@ -38,15 +43,29 @@ def programs():
     return n
 
 
+def step_ms():
+    """ms per GPT step by mode, as in the post's table: JAX's default step and the TorchTPU modes
+    with the non_blocking batch copy (variant h2dnb), batch order 1. Read from the raw JSON, not
+    results/train.tsv, whose two decimals round 39.346 up to 39.4."""
+    raw = os.path.join(ROOT, "results", "raw", "v5e-torchtpu030-2026-12-02", "train")
+    files = {"JAX jit": "train_jax_seed1.json", "torch.compile": "train_torch_compile_seed1_h2dnb.json",
+             "torch fuse": "train_torch_fuse_seed1_h2dnb.json",
+             "torch strict": "train_torch_strict_seed1_h2dnb.json"}  # fmt: skip
+    return {k: json.load(open(os.path.join(raw, f)))["step_ms"] for k, f in files.items()}
+
+
 def isometric():
-    """Four stacks of the same height (the same math), each cut into its programs."""
-    n = programs()
+    """Four stacks of the same height (the same math), each cut into its programs, on one
+    baseline, each labeled with its ms per step: the stack in 6 programs is the slowest, so the
+    count alone doesn't order the modes."""
+    n, ms = programs(), step_ms()
     fig, ax, s = pk.cover_canvas("mint")
-    stacks = [("jax.jit", n["JAX jit"]), ("torch.compile", n["torch.compile"]),
-              ("DeferAndFuse", n["torch fuse"]), ("strict eager", n["torch strict"])]  # fmt: skip
-    w, d, H = 13, 13, 36
-    for k, (name, m) in enumerate(stacks):
-        x, y = 40 + k * 28, 9.5 + k * 3
+    keys = ["JAX jit", "torch.compile", "torch fuse", "torch strict"]
+    names = ["jax.jit", "torch.compile", "DeferAndFuse", "strict eager"]
+    w, d, H = 13, 13, 28
+    for k, (key, name) in enumerate(zip(keys, names)):
+        m = n[key]
+        x, y = 35 + k * 30, 25
         col = s.accent2 if k == 0 else s.accent
         # one slab per program; above 40 programs one slab per 4 (a slab under 1 px wouldn't show),
         # always with a visible gap, so the stack reads finer as the count grows
@@ -56,11 +75,12 @@ def isometric():
         for i in range(slabs):
             pk.iso_box(ax, x, y + i * (h + gap), w, d, h, top=pk.shade(col, 0.4),
                        left=pk.shade(col, -0.15), right=col, zorder=3 + k)  # fmt: skip
-        pk.cover_label(ax, s, x, y - 5, name, size=11, ha="center", color=s.ink)
-        ax.text(x, y + H + w + 5, f"{m}", fontsize=24, weight="bold", color=s.ink,
+        ax.text(x, y + H + w + 3, f"{m}", fontsize=22, weight="bold", color=s.ink,
                 fontfamily=pk.SANS, ha="center", va="center", zorder=6)  # fmt: skip
-    pk.cover_message(ax, s, 10, 83, f"The same training step: 1 program or {n['torch strict']}",
-                     size=20, va="top")  # fmt: skip
+        pk.cover_label(ax, s, x, y - 8.5, name, size=11, ha="center", color=s.ink)
+        ax.text(x, y - 13.5, f"{ms[key]:.1f} ms", fontsize=17, weight="bold", color=s.ink,
+                fontfamily=pk.SANS, ha="center", va="center", zorder=6)  # fmt: skip
+    pk.cover_message(ax, s, 10, 83, "1 program or 444, yet 6 ran slowest", size=20, va="top")
     return fig
 
 
