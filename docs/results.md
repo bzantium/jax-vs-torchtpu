@@ -953,3 +953,58 @@ attention" and "Both defaults matched" bullets in "GPT training" above.
 `torch.tpu.allow_excess_precision` setting, because it reuses programs compiled under the old one
 (#7280). Source: "A warm PyTorch compile cache hides the flag" in "XLA allow_excess_precision"
 above, `results/issue_checks.tsv`.
+
+### Second readability pass (2026-12-03)
+
+**Why the blocking copy waits** (SingleTraceTrainer section). In TorchTPU 0.3.0 a blocking copy
+from the host records the transfer and then synchronizes the whole stream, the way a CUDA stream
+behaves ([`cpu_to_tpu.cc`](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/csrc/ops/copy_from/cpu_to_tpu.cc#L165-L177),
+from commit [7862132e](https://github.com/google-pytorch/torch_tpu/commit/7862132e494be3f7aba40760227f651344d745cd),
+"Define and apply eager blocking semantics"). That the blocking copy is the cause comes from
+reading the code; that `non_blocking=True` removes the wait is measured. Source: docs/notes.md,
+"Why `.to("tpu")` now blocks the host every step"; host time per step in "GPT training" above.
+
+**How the trainer's attention becomes a custom call.** While it traces, SingleTraceTrainer limits
+`F.scaled_dot_product_attention` to TorchTPU's StableHLO lowering
+([`single_trace_trainer.py`](https://github.com/google-pytorch/torch_tpu/blob/68fdc954ae6a0f3c3becacc31d5bbd1bd30fce5a/src/torch_tpu/_internal/optimizers/single_trace_trainer.py#L102-L105)),
+so TorchTPU's own FlashAttention kernel never runs in it. In 0.3.0 that lowering writes the softmax
+as `exp / sum` ([3bafaf87](https://github.com/google-pytorch/torch_tpu/commit/3bafaf878f9d931c9ccb5539cdc6cef1844c9cff)),
+the form that, in the commit's words, enables XLA's `MatchSoftmax` ("online-softmax") fusion.
+That pass lives in libtpu, the TPU compiler: it replaces the matmul-softmax-matmul pattern with
+libtpu's own Pallas attention kernel, an opaque `tpu_custom_call` that XLA doesn't fuse into its
+neighbors. The trainer's compiled step has 6 such calls, one per layer. Source: docs/notes.md, "Why
+the trainer's attention now runs a custom kernel"; `analysis/custom_calls_flashflag.txt`.
+
+**Shares of the same-code gap.** With excess precision off in both, JAX was still 8% faster; with
+ReLU in both (excess precision at each side's default) the gap fell to 6%. The two defaults
+overlap, so their shares don't add up. The GELU lowering was the same in every mode dumped,
+torch.compile included. Source: the full sequence-256 table above and the "Same written-out
+attention" bullet in "GPT training".
+
+**Excess precision on the 128-operation chain.** On the fused chain JAX took 0.36 ms on the TPU
+and torch.compile 0.71 ms, and flipping the flag on each side
+(`XLA_FLAGS=--xla_allow_excess_precision=false` in JAX, `torch.tpu.allow_excess_precision = True`
+in TorchTPU) swapped the two times. Source: "XLA allow_excess_precision" above.
+
+**Sequence 1024 and splash attention.** Longer sequences make the attention kernel matter more.
+At sequence 1024 (width 768, 12 heads, 6 layers, batch 16 for 16,384 tokens per step, 300 steps):
+
+| GPT step, sequence 1024 | `jax.jit` | SingleTraceTrainer |
+|---|---:|---:|
+| each side's default attention | 78.6 ms (33% MFU) | **74.9 ms** (35%) |
+| written-out attention on each side, scores in bf16 | **65.4 ms** (40%) | 80.6 ms (32%) |
+| JAX's Pallas splash attention, trainer's SDPA | **45.7 ms** (57%) | 74.9 ms (35%) |
+
+With splash attention JAX's step was 1.64 times as fast as the trainer's best, and splash doesn't
+run inside SingleTraceTrainer yet. At sequence 256 it had made JAX slower (13.7 against 12.7 ms),
+so where it starts to pay off lies in between. Source: "A larger GPT: seq 1024" and "Splash
+attention on both sides" above.
+
+**Training losses.** Over the last 100 steps of the GPT run, three batch orders gave losses of
+1.38-1.45 in JAX and in SingleTraceTrainer, and DeferAndFuse landed in that range on the two orders
+it ran on. torch.compile did on order 1 but ended at 1.50 on order 11, where JAX and the trainer
+gave 1.40 (one run each, so it can't be told from noise). Strict eager ended higher, at 1.55 (1.41
+when compiled at `-O2`); not investigated. Source: the "Losses" bullet in "GPT training" above;
+figure `docs/figures/loss_curves.png`.
+
+![bf16 GPT training loss over 1,000 steps: JAX jit and SingleTraceTrainer curves overlap within the spread of three batch orders](figures/loss_curves.png)

@@ -4,9 +4,10 @@ The cover carries no title: the title is printed next to it on the post, on card
 previews. It draws the post's one idea as a relation the title doesn't say: the same training
 step (the same math) becomes 1 XLA program in jax.jit and 444 in TorchTPU's strict eager mode.
 
-  isometric    mint          four stacks of the same height (same math), cut into 1, 6, 169, 444
-                             on one baseline, each labeled with its ms per step (12.7, 46.9, 23.4,
-                             39.3), so the 6-program stack shows as the slowest
+  isometric    mint          five stacks of the same height (same math), cut into 1, 1, 6, 169, 444
+                             (jax.jit, SingleTraceTrainer, torch.compile, DeferAndFuse, strict
+                             eager) on one baseline, each labeled with its ms per step (12.7, 14.7,
+                             46.9, 23.4, 39.3), so the 6-program stack shows as the slowest
                              (above 40 programs one slab per 4, so the slabs stay visible)
                              (chosen: also written to cover.png, the post's cover-programs.png)
   split        indigo | ink  one block against 444 tiles, one per program
@@ -40,6 +41,7 @@ def programs():
     n = {k: round(float(pick[k]["modules_per_step"])) for k in
          ("torch.compile", "torch fuse", "torch strict")}  # fmt: skip
     n["JAX jit"] = 1  # 2 in the profile: the step plus a tiny input-staging module
+    n["torch trainer"] = round(float(pick["torch trainer"]["modules_per_step"]))
     return n
 
 
@@ -50,6 +52,7 @@ def step_ms():
     raw = os.path.join(ROOT, "results", "raw", "v5e-torchtpu030-2026-12-02", "train")
     files = {"JAX jit": "train_jax_seed1.json", "torch.compile": "train_torch_compile_seed1_h2dnb.json",
              "torch fuse": "train_torch_fuse_seed1_h2dnb.json",
+             "torch trainer": "train_torch_trainer_seed1_h2dnb.json",
              "torch strict": "train_torch_strict_seed1_h2dnb.json"}  # fmt: skip
     return {k: json.load(open(os.path.join(raw, f)))["step_ms"] for k, f in files.items()}
 
@@ -60,12 +63,12 @@ def isometric():
     count alone doesn't order the modes."""
     n, ms = programs(), step_ms()
     fig, ax, s = pk.cover_canvas("mint")
-    keys = ["JAX jit", "torch.compile", "torch fuse", "torch strict"]
-    names = ["jax.jit", "torch.compile", "DeferAndFuse", "strict eager"]
-    w, d, H = 13, 13, 28
+    keys = ["JAX jit", "torch trainer", "torch.compile", "torch fuse", "torch strict"]
+    names = ["jax.jit", "SingleTraceTrainer", "torch.compile", "DeferAndFuse", "strict eager"]
+    w, d, H = 12, 12, 28
     for k, (key, name) in enumerate(zip(keys, names)):
         m = n[key]
-        x, y = 35 + k * 30, 25
+        x, y = 22 + k * 29, 25
         col = s.accent2 if k == 0 else s.accent
         # one slab per program; above 40 programs one slab per 4 (a slab under 1 px wouldn't show),
         # always with a visible gap, so the stack reads finer as the count grows
@@ -77,7 +80,7 @@ def isometric():
                        left=pk.shade(col, -0.15), right=col, zorder=3 + k)  # fmt: skip
         ax.text(x, y + H + w + 3, f"{m}", fontsize=22, weight="bold", color=s.ink,
                 fontfamily=pk.SANS, ha="center", va="center", zorder=6)  # fmt: skip
-        pk.cover_label(ax, s, x, y - 8.5, name, size=11, ha="center", color=s.ink)
+        pk.cover_label(ax, s, x, y - 8.5, name, size=9.5, ha="center", color=s.ink)
         ax.text(x, y - 13.5, f"{ms[key]:.1f} ms", fontsize=17, weight="bold", color=s.ink,
                 fontfamily=pk.SANS, ha="center", va="center", zorder=6)  # fmt: skip
     pk.cover_message(ax, s, 10, 83, "1 program or 444, yet 6 ran slowest", size=20, va="top")
