@@ -23,7 +23,6 @@ file here. Rebuild the TSVs (and the tables in docs/results.md) from raw JSON wi
 | `train_losses.json` | loss per step for every training run (for the plots) |
 | `parity.tsv` | step-0 gradient and AdamW parity of each TorchTPU mode against JAX |
 | `issue_checks.tsv` | checks behind each upstream issue in docs/known_issues.md (`analysis/issue_checks.py`) |
-| `probe/` | install and wheel probes (`scripts/probe_torchtpu_diff.sh`), the SDPA lowering checks |
 | `excess_precision.tsv` | chain, MLP forward and block step with XLA `allow_excess_precision` flipped on each side |
 | `env.tsv` | for every raw JSON of the main tag (`raw/v5e-torchtpu030-2026-12-02/`): git SHA, time, Python version and the non-default env vars it ran with |
 | `raw/<run>/` | the JSON each script wrote (`_meta`: git SHA, Python, env vars), and the logs |
@@ -32,20 +31,21 @@ Profiler traces and XLA dumps are not committed (hundreds of MB); `scripts/run_a
 regenerates them next to the JSON.
 
 Raw runs: `raw/v5e-torchtpu030-2026-12-02/` (TorchTPU 0.3.0, the numbers quoted everywhere),
-`raw/v5e-torchtpu030-ptmalloc-2026-12-02/` (a side pass without tcmalloc preloaded) and
-`raw/2026-12-01-v5e/` (the earlier TorchTPU 0.2.0 run). Earlier exploratory runs (single repeats,
-fp32 training, the first version of the scripts) are in [archive/2026-12-01](../archive/2026-12-01/).
+`raw/v5e-torchtpu030-ptmalloc-2026-12-02/` (a side pass without tcmalloc preloaded). The earlier
+TorchTPU 0.2.0 run ([`raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/results/raw/2026-12-01-v5e)) and the exploratory runs
+before it (single repeats, fp32 training, the first version of the scripts,
+[archive/2026-12-01](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/archive/2026-12-01)) are in git history. The 0.2.0-to-0.3.0 wheel probe is in
+[archive/research-post/probe](../archive/research-post/probe/).
 
 `scripts/run_fixes.sh` and `scripts/run_splash.sh` produced rows of the TorchTPU 0.2.0 run only;
-they are kept in [archive/2026-12-01/scripts](../archive/2026-12-01/scripts/).
+they are in git history ([archive/2026-12-01/scripts](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/archive/2026-12-01/scripts)).
 
 Known gaps in the records: the tag ran `run_excess.sh` with a block that has since been removed
 (it repeated run_all.sh's trainer `devbatch` run, `bench_jax.py fusion`, `bench_torch.py recompile`
 and `recompile64` with the same outputs), so `train/train_torch_trainer_seed1_devbatch.json`, the
 JAX fusion and the recompile JSON in `bench/` are from that second pass (logs `fix_*.log`,
 `train_trainer_devbatch.log`); the same code now runs them once in run_all.sh.
-`raw/2026-12-01-v5e/bench/torch_compile_block.json` has `_meta.git_sha` "rerun-compile-block", an
-unrecorded rerun on 2026-12-01 at 13:06 UTC. In the ptmalloc side pass
+In the ptmalloc side pass
 (`raw/v5e-torchtpu030-ptmalloc-2026-12-02/probe/`), `probe_detect0.json` and
 `probe_detectdefault.json` have no `_meta` (they were rerun with it only in the main tag); no
 sentence quotes them.

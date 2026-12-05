@@ -1,6 +1,0 @@
-{
- "first_ms": 829.798439000001,
- "step_ms": 5.161871000012752,
- "trace": "results/trace_torch_strict_block",
- "trace_ok": true
-}

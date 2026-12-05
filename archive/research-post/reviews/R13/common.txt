@@ -1,0 +1,16 @@
+Review round 13 of a blog post project, stage "draft". The project UPDATES an existing, merged but not yet announced post to a new software stack (JAX 0.12.1, libtpu 0.0.53.2, torch 2.15.0+cpu, torch_tpu 0.3.0, tcmalloc preloaded, one Colab TPU v5e-1); the post is revised in place, no comparison with the old stack. Results: results/raw/v5e-torchtpu030-2026-12-02/ (TSVs in results/, AUTO tables in docs/results.md; HLO dumps are not committed, summaries in results/raw/v5e-torchtpu030-2026-12-02/analysis/). The causes the post states from reading the torch_tpu code are in docs/notes.md ("What changed in torch_tpu 0.2.0 to 0.3.0, read from the code"); the user asked that the post say which parts are confirmed by measurement and which only by reading code. Decisions: end of docs/brief.md and docs/journal.md.
+
+Companion repo: the companion repo. Read docs/brief.md first (reader, promise, narrative style, and its last sections), then what your lens needs. The post draft: bzantium.github.io/_posts/2026-12-02-jax-vs-torchtpu.md. Figures: bzantium.github.io/img/posts/20261202/.
+
+Gaps already in the ledger (docs/ledger.md, any status) are not to be reported again, even reworded.
+
+Severity scale:
+- high: the promise or a headline claim isn't supported, a comparison is unfair or confounded, a number is wrong, a command doesn't run.
+- medium: an obvious question a knowledgeable reader would ask is unanswered, a claim says more than the data, a mechanism is asserted without evidence.
+- low: wording, a nicer figure, an extra the post doesn't need.
+For scope gaps: high: a section takes a large share of the post for a minor point; medium: a side question that should be parked; low: a small trim.
+kind is one of: experiment, text, figure, code, scope.
+
+Report only gaps you checked against the files yourself, with evidence a reader can find. Fewer real gaps beat many guesses. Do not edit any file, do not run anything on hardware, no network except read-only GitHub lookups if your lens needs them.
+
+Return ONLY a JSON object as your final message: {"gaps":[{"kind":..,"severity":..,"claim":"..","evidence":"..","action":"..","cost":".."}]}
