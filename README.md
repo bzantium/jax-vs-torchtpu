@@ -7,7 +7,7 @@ on the device. At fp32 both compute the same math (same step-0 loss, gradients w
 bf16 their defaults differ (attention precision, excess precision, the GELU lowering). How fast a
 step runs comes down to how many XLA programs it becomes and what goes into them. This is a benchmark and analysis repo, not a library. The
 write-up is the post [Same Math, Different Programs](https://bzantium.github.io/posts/jax-vs-torchtpu/).
-An earlier run on TorchTPU 0.2.0 is in git history ([`results/raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/results/raw/2026-12-01-v5e)).
+An earlier run on TorchTPU 0.2.0 is in git history ([`results/raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/e41c617c66f8b2ff864434fbf586a813055cd16b/results/raw/2026-12-01-v5e)).
 
 ## Results at a glance
 

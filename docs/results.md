@@ -727,7 +727,7 @@ Source: `results/train.tsv`, built from `results/raw/v5e-torchtpu030-2026-12-02/
   trainer by 0.12 ms. `excess1` and `excess1cold` give the same losses, which differ from the
   default run's (1.462 against 1.451 over the last 100 steps), so the flag reaches the program.
 - **JAX with TorchTPU's GELU form on the GPT** (`bf16attn_gelusig`) was not rerun on 0.3.0. The
-  earlier run diverged ([`results/raw/2026-12-01-v5e/train/`](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/results/raw/2026-12-01-v5e/train), in git history); the ReLU rows answer the question
+  earlier run diverged ([`results/raw/2026-12-01-v5e/train/`](https://github.com/bzantium/jax-vs-torchtpu/tree/e41c617c66f8b2ff864434fbf586a813055cd16b/results/raw/2026-12-01-v5e/train), in git history); the ReLU rows answer the question
   instead.
 - **Batches already on the device slow the trainer, not JAX** (`devbatch`, `dev_b[i].clone()`):
   the trainer's step is 27.23 ms, against 17.66 ms with the blocking copy and 14.66 ms with

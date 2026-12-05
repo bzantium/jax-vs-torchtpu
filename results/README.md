@@ -32,13 +32,13 @@ regenerates them next to the JSON.
 
 Raw runs: `raw/v5e-torchtpu030-2026-12-02/` (TorchTPU 0.3.0, the numbers quoted everywhere),
 `raw/v5e-torchtpu030-ptmalloc-2026-12-02/` (a side pass without tcmalloc preloaded). The earlier
-TorchTPU 0.2.0 run ([`raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/results/raw/2026-12-01-v5e)) and the exploratory runs
+TorchTPU 0.2.0 run ([`raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/e41c617c66f8b2ff864434fbf586a813055cd16b/results/raw/2026-12-01-v5e)) and the exploratory runs
 before it (single repeats, fp32 training, the first version of the scripts,
-[archive/2026-12-01](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/archive/2026-12-01)) are in git history. The 0.2.0-to-0.3.0 wheel probe is in
+[archive/2026-12-01](https://github.com/bzantium/jax-vs-torchtpu/tree/e41c617c66f8b2ff864434fbf586a813055cd16b/archive/2026-12-01)) are in git history. The 0.2.0-to-0.3.0 wheel probe is in
 [archive/research-post/probe](../archive/research-post/probe/).
 
 `scripts/run_fixes.sh` and `scripts/run_splash.sh` produced rows of the TorchTPU 0.2.0 run only;
-they are in git history ([archive/2026-12-01/scripts](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/archive/2026-12-01/scripts)).
+they are in git history ([archive/2026-12-01/scripts](https://github.com/bzantium/jax-vs-torchtpu/tree/e41c617c66f8b2ff864434fbf586a813055cd16b/archive/2026-12-01/scripts)).
 
 Known gaps in the records: the tag ran `run_excess.sh` with a block that has since been removed
 (it repeated run_all.sh's trainer `devbatch` run, `bench_jax.py fusion`, `bench_torch.py recompile`

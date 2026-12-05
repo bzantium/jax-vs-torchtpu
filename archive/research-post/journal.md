@@ -86,7 +86,7 @@
 ## Gate B follow-up, 2026-12-02
 
 - **User:** chose the isometric cover; approved the full fresh-clone run.
-- **Ran:** `git clone` of a bundle of experiments/followups at 0a28864 on the Colab runtime (the
+- **Ran:** `git clone` of a bundle of experiments/followups at b01bb63 on the Colab runtime (the
   repo is private), then the post's commands as written: run_all.sh my-run and the ten follow-up
   stages. Started 15:01 runtime time.
 - **Next:** compare results/raw/my-run against 2026-12-01-v5e and write the post's paragraph.
@@ -369,3 +369,7 @@ Runtime r-50315243 deleted at 23:57:57 KST (up 1 h 10 min from 22:47:52). Busy a
 (22:49-23:06 E32/E33, 23:12-23:18 E34, reruns for R14/R15 after 23:20), idle about 30 min, kept
 alive by a light cell in a second session; Colab did not reclaim it. Compute: 1.78 h (session 1)
 + 1.17 h = 2.95 h, against 3 h planned and the 6 h ceiling.
+
+## History rewrite (2026-12-05)
+
+History was rewritten on 2026-12-05 to remove personal emails from commit metadata (author and committer now the GitHub noreply address); `commit-map-2026-12-05.txt` maps old commit SHAs (as in raw `_meta.git_sha` and older notes) to new ones. Links to old SHAs in the docs were remapped.

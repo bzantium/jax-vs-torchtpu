@@ -3,7 +3,7 @@
 The post ([Same Math, Different Programs](https://bzantium.github.io/posts/jax-vs-torchtpu/),
 `_posts/2026-12-02-jax-vs-torchtpu.md`) is published and its TorchTPU 0.3.0 revision is merged, so
 this repo is cut down to what a reader needs to check and rerun it. Nothing here rewrites history;
-deleted files stay in git history (last on main at `1e4d07b`).
+deleted files stay in git history (last on main at `e41c617`).
 
 ## Reference trace
 

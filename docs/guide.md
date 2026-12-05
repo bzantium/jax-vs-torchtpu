@@ -23,7 +23,7 @@ Every run script sources `scripts/env_tpu.sh`, which preloads tcmalloc
 as torch_tpu 0.3.0 asks at import; `NO_TCMALLOC=1` turns it off. The host was an AMD EPYC 7B13 with 24 cores; every result file records its package versions and
 host in `_meta` (`results/env.tsv`). JAX and TorchTPU share the same libtpu, and only one process
 can hold the TPU at a time. Run one framework per process; `scripts/run_all.sh` does that. The
-2026-12-01 run ([`results/raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/results/raw/2026-12-01-v5e), now in git history) used JAX 0.11.2, torch 2.14.1, torch_tpu 0.2.0 and
+2026-12-01 run ([`results/raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/e41c617c66f8b2ff864434fbf586a813055cd16b/results/raw/2026-12-01-v5e), now in git history) used JAX 0.11.2, torch 2.14.1, torch_tpu 0.2.0 and
 libtpu 0.0.50 (the image's packages then).
 
 ## On Colab without a notebook

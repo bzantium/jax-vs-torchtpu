@@ -6,7 +6,7 @@ hardware, then show with experiments how each framework turns Python into TPU wo
 ## Status (2026-12-01)
 
 > This section and "Experiments" below are the state of the first run (TorchTPU 0.2.0); the paths
-> they name (RESULTS.md, runs/...) are in git history under [archive/2026-12-01/](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/archive/2026-12-01), and
+> they name (RESULTS.md, runs/...) are in git history under [archive/2026-12-01/](https://github.com/bzantium/jax-vs-torchtpu/tree/e41c617c66f8b2ff864434fbf586a813055cd16b/archive/2026-12-01), and
 > the scripts are `scripts/run_all.sh` with outputs in `results/raw/<run>/`. The TorchTPU 0.3.0
 > findings read from the code are in "What changed in torch_tpu 0.2.0 to 0.3.0" further down.
 
@@ -189,7 +189,7 @@ Run: `bash run_all.sh` on the TPU host; results land in results/ and logs/.
 ### Where torch.compile's written-out GPT step spends its device time
 
 - **Seen so far:** 21.4 ms step, 19.8 ms device, 99.8% busy, 5.8 ms copies; JAX 10.2 ms.
-- **Next experiment:** an op breakdown of that profile ([op_breakdown.py](https://github.com/bzantium/jax-vs-torchtpu/blob/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/archive/2026-12-01/scripts/op_breakdown.py), in git history).
+- **Next experiment:** an op breakdown of that profile ([op_breakdown.py](https://github.com/bzantium/jax-vs-torchtpu/blob/e41c617c66f8b2ff864434fbf586a813055cd16b/archive/2026-12-01/scripts/op_breakdown.py), in git history).
 - **Why parked:** the post's guidance for training is SingleTraceTrainer; torch.compile's step is
   context, not the comparison.
 - **Own post?** No, a line in known_issues.md once broken down.

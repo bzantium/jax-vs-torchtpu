@@ -14,3 +14,4 @@ Later state changes (Published, Announced) go to `brief.md`.
 | `reviews/R10`, `R12`-`R16` | merged findings and skeptic verdicts per round, with the lens prompts | the review records |
 | `probe/` | `probe_torchtpu_diff.sh` and its output (`torchtpu030/`: upstream changelog, wheel diff, 0.2.0 SDPA lowering) | the starting point for the next TorchTPU version; the script reads the 0.2.0 run, now in git history, and writes to `results/probe/` |
 | `trim.md` | the keep, archive and delete table of the post-final trim | the decisions behind the current layout |
+| `commit-map-2026-12-05.txt` | old to new commit SHAs from the 2026-12-05 history rewrite (personal emails removed) | resolves `_meta.git_sha` in raw results and SHAs in older notes |
