@@ -1,4 +1,0 @@
-{
- "jit": "results_followup/trace_jax_jit_chain",
- "eager": "results_followup/trace_jax_eager_chain"
-}

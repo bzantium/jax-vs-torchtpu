@@ -9,7 +9,7 @@ written by hand. Raw JSON (with git SHA, versions and env vars per file) is in `
 Common setup unless a row says otherwise: one TPU v5e chip (Colab v5e-1), JAX/jaxlib 0.12.1,
 TorchTPU 0.3.0 on torch 2.15.0+cpu, libtpu 0.0.53.2, Python 3.13.18, tcmalloc preloaded in every
 process (`scripts/env_tpu.sh`), bf16 inputs. Each framework/mode runs in its own
-process. The tag ran on two Colab runtimes of the same type (docs/journal.md): session 1 (rows with
+process. The tag ran on two Colab runtimes of the same type (archive/research-post/journal.md): session 1 (rows with
 `_meta.git_sha` 40d0584 or ca275c9, including the trainer `seed1_h2dnb` and `seed1_h2dpin` and the
 strict `seed1_h2dnb` rows) and session 2 (1924c33 and later: the other `*_h2dnb` rows, `*noflash*`,
 `*manualbf16*`, matched-defaults, `*_drift` and seq-1024 seed 11/12 rows; `env.tsv` gives the SHA
@@ -727,7 +727,7 @@ Source: `results/train.tsv`, built from `results/raw/v5e-torchtpu030-2026-12-02/
   trainer by 0.12 ms. `excess1` and `excess1cold` give the same losses, which differ from the
   default run's (1.462 against 1.451 over the last 100 steps), so the flag reaches the program.
 - **JAX with TorchTPU's GELU form on the GPT** (`bf16attn_gelusig`) was not rerun on 0.3.0. The
-  earlier run diverged (`results/raw/2026-12-01-v5e/train/`); the ReLU rows answer the question
+  earlier run diverged ([`results/raw/2026-12-01-v5e/train/`](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/results/raw/2026-12-01-v5e/train), in git history); the ReLU rows answer the question
   instead.
 - **Batches already on the device slow the trainer, not JAX** (`devbatch`, `dev_b[i].clone()`):
   the trainer's step is 27.23 ms, against 17.66 ms with the blocking copy and 14.66 ms with

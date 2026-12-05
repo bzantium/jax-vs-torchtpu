@@ -1,0 +1,19 @@
+Review round 10 of a blog post project, stage "plan". This round plans an UPDATE of an existing, merged (but not yet announced) post: rerunning it on TorchTPU 0.3.0 instead of 0.2.0. Judge the update plan: the section "Update: TorchTPU 0.3.0" at the end of docs/brief.md and the section "Update: TorchTPU 0.3.0 (round 10 on)" at the end of docs/plan.md. The earlier rows E1-E22 are done and are context only.
+
+Companion repo: the companion repo. Read docs/brief.md first (reader, promise, hypotheses, narrative style, and the Update section), then what your lens needs among docs/plan.md, docs/results.md, results/, results/env.tsv, results/probe/torchtpu030/ (the CPU probes for the update, including the upstream CHANGELOG), scripts/, bench/, analysis/. The post: bzantium.github.io/_posts/2026-12-02-jax-vs-torchtpu.md. Unpacked wheels of torch_tpu 0.2.0 and 0.3.0 are in .cache/src/<version>/torch_tpu (read-only data; do not execute anything from there).
+
+Gaps already in the ledger (any status) are in docs/ledger.md; do not report these again, even reworded.
+
+Severity scale:
+- high: the promise or a headline claim isn't supported, a comparison is unfair or confounded, a number is wrong, a command doesn't run.
+- medium: an obvious question a knowledgeable reader would ask is unanswered (a missing baseline, size, load or repeat), a claim says more than the data, a mechanism is asserted without evidence.
+- low: wording, a nicer figure, an extra that the post doesn't need.
+For scope gaps (work that drifted from the promise):
+- high: a thread spends a large share of the compute cap, or a section a large share of the post, on a minor point; or experiments no post sentence uses are still being run.
+- medium: a follow-up more than two levels deep on one question, or a side question that should be parked.
+- low: a small trim.
+kind is one of: experiment (needs a new or repeated measurement), text (the post's wording or structure), figure (a chart, diagram or cover), code (the companion repo's code, scripts, README or commands), scope (work to close, cut or park because it has drifted from the promise).
+
+Report only gaps you checked against the files yourself, with evidence a reader can find. Fewer real gaps beat many guesses. Do not edit any file, do not run anything on hardware, do not use the network except read-only GitHub/PyPI lookups if your lens needs them.
+
+Return ONLY a JSON object as your final message: {"gaps":[{"kind":..,"severity":..,"claim":"..","evidence":"..","action":"..","cost":".."}]}
