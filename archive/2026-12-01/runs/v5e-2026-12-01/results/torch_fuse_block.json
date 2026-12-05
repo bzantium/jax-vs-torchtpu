@@ -1,6 +1,0 @@
-{
- "first_ms": 3320.020287000034,
- "step_ms": 5.375597500005824,
- "trace": "results/trace_torch_fuse_block",
- "trace_ok": true
-}

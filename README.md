@@ -7,7 +7,7 @@ on the device. At fp32 both compute the same math (same step-0 loss, gradients w
 bf16 their defaults differ (attention precision, excess precision, the GELU lowering). How fast a
 step runs comes down to how many XLA programs it becomes and what goes into them. This is a benchmark and analysis repo, not a library. The
 write-up is the post [Same Math, Different Programs](https://bzantium.github.io/posts/jax-vs-torchtpu/).
-An earlier run on TorchTPU 0.2.0 is kept under `results/raw/2026-12-01-v5e/`.
+An earlier run on TorchTPU 0.2.0 is in git history ([`results/raw/2026-12-01-v5e/`](https://github.com/bzantium/jax-vs-torchtpu/tree/1e4d07b149c78ffacf0da8dcff3c2eda61fc0971/results/raw/2026-12-01-v5e)).
 
 ## Results at a glance
 
@@ -104,6 +104,25 @@ bash scripts/figures.sh results/raw/$TAG                  # docs/figures, light 
 ```
 
 
+## What's here
+
+Where each part of the [post](https://bzantium.github.io/posts/jax-vs-torchtpu/) comes from. Every
+number is in [docs/results.md](docs/results.md), built from `results/*.tsv` by `analysis/summary.py`;
+raw JSON is under `results/raw/v5e-torchtpu030-2026-12-02/` ([results/README.md](results/README.md)).
+
+| Post section | `docs/results.md` section | Scripts | Raw folder |
+|---|---|---|---|
+| One chip, six execution modes; From 10.2 to 46.9 ms on the same GPT | GPT training | `bench/train_jax.py`, `bench/train_torch.py`, `scripts/run_all.sh` | `train/` |
+| One program per operator; One program per function: jax.jit | E1, E6, E7 | `bench/bench_jax.py`, `bench/bench_torch.py`, `analysis/timeline.py` | `bench/` |
+| Deferring work: DeferAndFuse | Where DeferAndFuse cuts graphs | `bench/probe_fuse.py`, `bench/probe_fanout.py` | `probe/` |
+| Capturing graphs: torch.compile | E5, Checks | `scripts/run_checks.sh`, `scripts/run_investigate.sh`, `scripts/run_compiled_autograd.sh` | `checks/`, `investigate/`, `compiled_autograd/` |
+| One program per step: SingleTraceTrainer | MLP sweep, GPT training | `bench/mlp_jax.py`, `bench/mlp_torch.py`, `scripts/run_h2d.sh`, `scripts/run_nonblocking.sh` | `mlp/`, `train/` |
+| What is left at one program: attention and defaults | Splash attention, [A larger GPT](docs/results.md#a-larger-gpt-seq-1024), [XLA allow_excess_precision](docs/results.md#xla-allow_excess_precision), Numerical parity | `scripts/run_attn_precision.sh`, `run_scale.sh`, `run_excess.sh`, `run_samecode.sh`, `run_flashflag.sh`, `bench/parity_*.py` | `train_scale/`, `excess/`, `parity/`, `train/` |
+
+Figures: `scripts/figures.sh` runs `analysis/plots.py`, `diagrams.py`, `animations.py` and `cover.py`
+into `docs/figures/`. The upstream issues are rechecked by `analysis/issue_checks.py`
+(`results/issue_checks.tsv`, [docs/known_issues.md](docs/known_issues.md)).
+
 ## Layout
 
 | Path | What |
@@ -112,8 +131,8 @@ bash scripts/figures.sh results/raw/$TAG                  # docs/figures, light 
 | `scripts/` | `run_all.sh` and the follow-up stages, `colab.py` (file transfer to a Colab runtime), `figures.sh` |
 | `analysis/` | `summary.py` (raw JSON to TSVs and docs tables), `issue_checks.py`, HLO counters (`hlo_copies.py`, `hlo_dtypes.py`, `score_dtypes.py`), `parity.py`, `timeline.py`, `plots.py`, `cover.py`, `diagrams.py`, `animations.py` |
 | `results/` | TSVs behind every number, `env.tsv` (git SHA and env vars per result file), raw JSON per run ([README](results/README.md)) |
-| `docs/` | `results.md`, `known_issues.md`, `guide.md`, `notes.md` (TPU and framework background), figures; during the 0.3.0 update also the research loop's working files (`brief.md`, `plan.md`, `ledger.md`, `journal.md`, `gate_a.md`, `reviews/`) |
-| `archive/` | the first exploratory runs and their report (`2026-12-01/`); the research loop's state, moved back to `docs/` during the TorchTPU 0.3.0 update (`research-post/`) |
+| `docs/` | `results.md`, `known_issues.md`, `guide.md`, `notes.md` (TPU and framework background), figures |
+| `archive/research-post/` | the research loop's state (brief, plan, ledger, journal, reviews) and the 0.2.0-to-0.3.0 probe ([INDEX](archive/research-post/INDEX.md)) |
 
 Profiler traces and HLO dumps are not committed (hundreds of MB); the scripts write them next to
 the raw JSON.

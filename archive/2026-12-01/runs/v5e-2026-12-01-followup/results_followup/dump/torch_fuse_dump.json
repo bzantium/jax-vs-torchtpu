@@ -1,6 +1,0 @@
-{
- "dir": "/content/bench/dumps_followup/opts_fuse",
- "ok": "RuntimeError(\"failed to compile MLIR module -- the XLA compiler failed with: while setting option xla_dump_hlo_as_text, 'true' is not a valid bool value\")",
- "files": 0,
- "modules_after_opt": 0
-}

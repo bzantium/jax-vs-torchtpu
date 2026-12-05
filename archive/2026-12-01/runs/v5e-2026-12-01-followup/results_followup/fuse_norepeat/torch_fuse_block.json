@@ -1,6 +1,0 @@
-{
- "first_ms": 3388.8865879998775,
- "step_ms": 5.182524000019839,
- "trace": "results_followup/fuse_norepeat/trace_torch_fuse_block",
- "trace_ok": true
-}

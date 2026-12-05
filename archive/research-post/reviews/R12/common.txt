@@ -1,0 +1,19 @@
+Review round 12 of a blog post project, stage "experiments". The project UPDATES an existing, merged (not yet announced) post to a new software stack: JAX 0.12.1, libtpu 0.0.53.2, torch 2.15.0+cpu, torch_tpu 0.3.0, tcmalloc preloaded, on one Colab TPU v5e-1. The new results are in results/raw/v5e-torchtpu030-2026-12-02/ (main tag) and results/raw/v5e-torchtpu030-ptmalloc-2026-12-02/ (a side run without the tcmalloc preload; bench, probe, mlp, train stages only). The tables in docs/results.md and results/*.tsv are rebuilt from the main tag; the hand-written prose in docs/results.md still describes the old 2026-12-01 run (flagged at its top). The old run is results/raw/2026-12-01-v5e/. The user has approved a narrowed promise and a changed conclusion: see the end of docs/brief.md ("Outcomes on the new stack" and "User decision after the round 11 stop") and docs/journal.md "Round 11". An attribution run (E30, torch 2.14.1 under torch_tpu 0.3.0) is planned but has not run yet. HLO dumps and profiler traces are not in the repo; summaries computed from them on the TPU host are in results/raw/v5e-torchtpu030-2026-12-02/analysis/.
+
+Companion repo: the companion repo. Read docs/brief.md first, then what your lens needs among docs/plan.md, docs/journal.md, docs/results.md, results/, results/env.tsv, scripts/, bench/, analysis/. The post (not yet revised, still describes TorchTPU 0.2.0): bzantium.github.io/_posts/2026-12-02-jax-vs-torchtpu.md. Judge what the new results support for the revised post.
+
+Gaps already in the ledger (any status) are in docs/ledger.md; do not report these again, even reworded.
+
+Severity scale:
+- high: the promise or a headline claim isn't supported, a comparison is unfair or confounded, a number is wrong, a command doesn't run.
+- medium: an obvious question a knowledgeable reader would ask is unanswered (a missing baseline, size, load or repeat), a claim says more than the data, a mechanism is asserted without evidence.
+- low: wording, a nicer figure, an extra that the post doesn't need.
+For scope gaps (work that drifted from the promise):
+- high: a thread spends a large share of the compute cap, or a section a large share of the post, on a minor point; or experiments no post sentence uses are still being run.
+- medium: a follow-up more than two levels deep on one question, or a side question that should be parked.
+- low: a small trim.
+kind is one of: experiment (needs a new or repeated measurement), text (the post's wording or structure), figure (a chart, diagram or cover), code (the companion repo's code, scripts, README or commands), scope (work to close, cut or park because it has drifted from the promise).
+
+Report only gaps you checked against the files yourself, with evidence a reader can find. Fewer real gaps beat many guesses. Do not edit any file, do not run anything on hardware, do not use the network.
+
+Return ONLY a JSON object as your final message: {"gaps":[{"kind":..,"severity":..,"claim":"..","evidence":"..","action":"..","cost":".."}]}
